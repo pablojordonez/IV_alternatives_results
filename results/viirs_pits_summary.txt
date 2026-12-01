@@ -1,0 +1,51 @@
+LALOMA: pixels within 4 km after town mask 238, 8 km 946
+DESCANSO: pixels within 4 km after town mask 240, 8 km 950
+CALENT: pixels within 4 km after town mask 236, 8 km 950
+JAGUA: pixels within 4 km after town mask 213, 8 km 887
+CNR: pixels within 4 km after town mask 216, 8 km 891
+CERREJON: pixels within 4 km after town mask 241, 8 km 911
+
+months with files: 84 of 84
+mean radiance (4 km) by mine and year:
+mine  CALENT  CERREJON   CNR  DESCANSO  JAGUA  LALOMA
+year                                                 
+2012    5.16      3.41  1.91      1.18   2.89    4.86
+2013    8.70      4.00  2.35      2.39   4.90    6.04
+2014    7.67      3.68  1.99      2.69   6.02    6.00
+2015    6.58      3.36  1.67      2.61   6.76    5.86
+2016    5.27      2.96  1.80      2.81   7.76    5.58
+2017    6.36      2.82  1.51      2.92   7.90    5.10
+2018    6.66      3.61  1.88      3.79   7.84    5.06
+share of kept pixels (4 km), mean by mine: mine; CALENT      0.979; CERREJON    0.997; CNR         0.979; DESCANSO    0.990; JAGUA       0.951; LALOMA      0.976
+
+[4 km] bD (Drummond strike) = -0.258; bC (Cerrejon strike) = -0.148
+  Drummond: real -0.258, rank 6/70 (most negative 10% = rank <= 6); placebo p10 -0.224, median +0.025, min -0.493 -> VALID
+  Cerrejon: real -0.148, rank 30/74 (most negative 10% = rank <= 7); placebo p10 -0.445, median -0.036, min -0.686 -> (descriptive)
+
+[8 km] bD (Drummond strike) = -0.037; bC (Cerrejon strike) = -0.469
+  Drummond: real -0.037, rank 25/70 (most negative 10% = rank <= 6); placebo p10 -0.108, median -0.018, min -0.184 -> (descriptive)
+  Cerrejon: real -0.469, rank 8/74 (most negative 10% = rank <= 7); placebo p10 -0.444, median -0.052, min -0.798 -> (descriptive)
+
+month-and-mine-demeaned ln light, 2013-01..2013-12:
+mine     CALENT  CERREJON   CNR  DESCANSO  JAGUA  LALOMA
+month                                                   
+2013-01    0.18      0.21  0.16     -0.28  -0.31    0.04
+2013-02    0.20     -0.12  0.29     -0.07  -0.32    0.01
+2013-03    0.30      0.04  0.20     -0.13  -0.40   -0.01
+2013-04    0.10      0.15  0.19      0.04  -0.43   -0.05
+2013-05   -0.01      0.26  0.16      0.11  -0.35   -0.17
+2013-06    0.18     -0.26  0.17     -0.08  -0.28    0.27
+2013-07    0.20      0.03  0.12     -0.17  -0.22    0.04
+2013-08    0.21      0.02  0.09     -0.18  -0.13   -0.02
+2013-09    0.23      0.33  0.10     -0.23  -0.24   -0.20
+2013-10    0.22      0.15 -0.05     -0.22  -0.15    0.05
+2013-11    0.26     -0.25  0.34     -0.33  -0.09    0.07
+2013-12    0.16      0.10  0.03     -0.08  -0.18   -0.02
+
+within-mine corr(quarterly ln light, royalty Mt), 2012Q1-2018Q4:
+  LALOMA: +0.04 (Mt mean 3.53)
+  DESCANSO: +0.55 (Mt mean 3.37)
+  CALENT: +0.23 (Mt mean 2.61)
+  JAGUA: +0.18 (Mt mean 1.50)
+  CNR: +0.04 (Mt mean 0.80)
+  CERREJON: +0.14 (Mt mean 8.28)

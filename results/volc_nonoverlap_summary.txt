@@ -1,0 +1,16 @@
+p1: nearest real volcano 270 km; to Paipa plant 102 km
+p2: nearest real volcano 291 km; to Paipa plant 342 km
+p3: nearest real volcano 276 km; to Paipa plant 197 km
+p4: nearest real volcano 427 km; to Paipa plant 325 km
+ruiz: 7 vent cells; shock SD 0.288 DU, missing months 2
+p1: 4 vent cells; shock SD 0.138 DU, missing months 4
+p2: 4 vent cells; shock SD 0.102 DU, missing months 4
+p3: 4 vent cells; shock SD 0.073 DU, missing months 1
+p4: 4 vent cells; shock SD 0.077 DU, missing months 0
+check: corr(Es_ruiz here, v2 Es_ruiz) = 1.0000
+ruiz: overlapping munis 20 (max distance 48 km); non-overlapping within 100 km 106, at 100-200 km 246
+p1: overlapping munis 17 (max distance 34 km); non-overlapping within 100 km 92, at 100-200 km 248
+p2: overlapping munis 2 (max distance 18 km); non-overlapping within 100 km 31, at 100-200 km 142
+p3: overlapping munis 1 (max distance 11 km); non-overlapping within 100 km 26, at 100-200 km 188
+p4: overlapping munis 9 (max distance 37 km); non-overlapping within 100 km 39, at 100-200 km 115
+saved (120960, 17)

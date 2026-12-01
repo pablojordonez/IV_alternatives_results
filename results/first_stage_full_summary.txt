@@ -1,0 +1,89 @@
+cells: 512 | not estimable: 168
+sample
+abu     8
+bog    40
+buc    64
+cal    56
+
+== clustering tw: estimable 168 | F>=10: 5 (pos 0, neg 5) | p<0.05: 25 (pos 5, neg 20)
+         n  medF   maxF  nF10  npos  mean_pm   nz_med
+sample                                               
+abu     28  0.50   6.78     0    12    18.36     33.0
+all     32  1.20  19.62     2    16    13.77  17394.0
+bog      8  2.91   6.25     0     0    15.76     11.5
+cal      4  3.98   5.63     0     4    14.11     12.0
+hi      32  1.25   6.96     0    15    14.61    452.5
+lo      32  0.73   5.61     0    16    13.41  15202.5
+mid     32  0.92  16.16     3    13    13.76   1750.0
+F>=10 cells:
+sample fe              z      b    se      F     p    nz
+   all F1 weak_days_12_g -0.080 0.018 19.625 0.000 28417
+   mid F2  inv_days_12_g -0.175 0.043 16.163 0.000  1710
+   mid F1  inv_days_12_g -0.214 0.054 15.885 0.000  1710
+   mid F1 weak_days_12_g -0.126 0.035 13.187 0.000  5370
+   all F1   weak_days_12 -0.058 0.017 11.884 0.001 24193
+
+== clustering mu: estimable 176 | F>=10: 23 (pos 7, neg 16) | p<0.05: 70 (pos 37, neg 33)
+         n  medF    maxF  nF10  npos  mean_pm   nz_med
+sample                                                
+abu     28  0.70    5.70     0    12    18.36     33.0
+all     32  7.22   93.77     9    16    13.77  17394.0
+bog     16  2.28    6.68     0     3    15.76     11.5
+cal      4  6.35    9.47     0     4    14.11     12.0
+hi      32  2.39   24.26     4    15    14.61    452.5
+lo      32  3.98   23.26     5    16    13.41  15202.5
+mid     32  1.31  136.36     5    13    13.76   1750.0
+F>=10 cells:
+sample fe              z      b    se       F     p    nz
+   mid F1  inv_days_12_g -0.214 0.018 136.361 0.000  1710
+   all F1 weak_days_12_g -0.080 0.008  93.766 0.000 28417
+   mid F2  inv_days_12_g -0.175 0.022  64.274 0.000  1710
+   mid F1 weak_days_12_g -0.126 0.016  61.337 0.000  5370
+   all F1   weak_days_12 -0.058 0.008  54.516 0.000 24193
+   all F1  inv_days_12_g -0.082 0.012  46.722 0.000 14883
+   all F1 weak_days_06_g -0.054 0.010  31.921 0.000 21851
+   all F1    inv_days_12 -0.065 0.012  30.344 0.000 13542
+   mid F2 weak_days_12_g -0.081 0.015  29.105 0.000  5370
+    hi F3   weak_days_12  0.046 0.009  24.259 0.000  1409
+    lo F1 weak_days_12_g -0.041 0.009  23.257 0.000 21820
+    hi F3    inv_days_12  0.215 0.046  21.468 0.000   389
+    hi F1  inv_days_06_g -1.268 0.277  20.967 0.000    49
+   mid F4  inv_days_12_g -0.085 0.019  19.779 0.000  1710
+    lo F1   weak_days_12 -0.034 0.008  17.353 0.000 19511
+    lo F3  inv_days_06_g  0.048 0.013  14.433 0.000  9499
+    lo F3  inv_days_12_g  0.041 0.011  14.138 0.000 13047
+   all F3  inv_days_06_g  0.045 0.012  13.103 0.000  9907
+   all F2 weak_days_12_g -0.027 0.008  12.188 0.000 28417
+   all F3   weak_days_06  0.026 0.007  11.918 0.001 19905
+    lo F3    inv_days_12  0.035 0.010  11.259 0.001 12264
+   all F1   weak_days_06 -0.035 0.011  10.678 0.001 19905
+    hi F1 weak_days_06_g -0.167 0.052  10.546 0.001   516
+
+== full sample, two-way: F by instrument x FE ==
+ fe                 F1    F2    F3    F4
+z                                      
+inv_days_06      1.88  1.06  1.17  0.79
+inv_days_06_g    1.99  0.47  1.43  1.44
+inv_days_12      5.91  0.43  1.08  1.66
+inv_days_12_g    8.75  1.49  0.94  0.77
+weak_days_06     3.16  0.88  1.46  1.22
+weak_days_06_g   6.12  1.73  0.85  1.07
+weak_days_12    11.88  0.23  0.96  0.75
+weak_days_12_g  19.62  3.87  0.50  0.16
+
+ coef:
+ fe                 F1     F2     F3     F4
+z                                         
+inv_days_06    -0.040 -0.017  0.036  0.018
+inv_days_06_g  -0.045 -0.015  0.045  0.030
+inv_days_12    -0.065 -0.011  0.033  0.026
+inv_days_12_g  -0.082 -0.025  0.032  0.019
+weak_days_06   -0.035 -0.010  0.026  0.012
+weak_days_06_g -0.054 -0.017  0.021  0.014
+weak_days_12   -0.058 -0.005  0.020  0.010
+weak_days_12_g -0.080 -0.027  0.015  0.005
+
+== vs prelim (54 months), estimable in both: 344
+sign same: 0.753 | corr b: 0.78
+tw median F prelim -> full: 0.77 -> 0.98 | F>=10: 2 -> 5
+mu median F prelim -> full: 2.19 -> 2.78 | F>=10: 29 -> 23

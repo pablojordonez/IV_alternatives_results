@@ -1,0 +1,58 @@
+FIRMS detections 2005-2018 (bbox, type 0, conf >= 30): 1,097,931; by tag: {'OTH': 425447, 'VEN': 424923, 'ORI': 182222, 'AMZ': 65339}
+detections per year: 2005:84819 2006:76143 2007:107307 2008:75572 2009:81829 2010:77251 2011:50706 2012:60155 2013:77810 2014:83370 2015:76219 2016:92072 2017:63906 2018:90772
+active 0.1-deg cells: 17,792
+
+Regional FRP (GW-month), mean by calendar month 2005-09:
+        1      2      3      4     5     6    7    8     9     10    11    12
+VEN  139.5  202.0  335.8  239.2  74.9  11.5  3.9  4.9  11.4  10.8  27.7  69.0
+ORI   82.8  140.7   88.1   20.6   4.2   2.9  5.9  7.2   9.2  11.6  23.6  55.5
+AMZ   28.5  161.2   12.7    1.3   0.3   0.1  0.6  2.1   5.6   2.2   1.4   3.9
+corr of regional anomalies 2005-09:
+      VEN   ORI   AMZ
+VEN  1.00  0.52  0.33
+ORI  0.52  1.00  0.91
+AMZ  0.33  0.91  1.00
+corr of regional anomalies 2010-18:
+      VEN   ORI   AMZ
+VEN  1.00  0.50  0.18
+ORI  0.50  1.00  0.65
+AMZ  0.18  0.65  1.00
+MERGE RULE: ORI and AMZ corr 0.91 > 0.7 -> merged into ORI_AMZ
+regions after merge rule: ['VEN', 'ORI_AMZ']; corr 2005-09:
+          VEN  ORI_AMZ
+VEN      1.00     0.43
+ORI_AMZ  0.43     1.00
+
+Weather links of regional anomalies (descriptive):
+  VEN: corr MEI +0.19; corr Colombian rain t-1 -0.14, t -0.38, t+1 -0.18; autocorr lag 1 +0.47
+  ORI_AMZ: corr MEI +0.03; corr Colombian rain t-1 +0.07, t -0.16, t+1 -0.03; autocorr lag 1 -0.21
+
+Exposure (2005-2009 NNLS):
+  s_VEN: share at zero 0.14; median 0.0013 ug/m3 per GW; p90 0.0038
+  s_ORI_AMZ: share at zero 0.05; median 0.0044 ug/m3 per GW; p90 0.0074
+  g_local share at zero 0.19
+  E_i (ug/m3 per 1-SD month in every region): median 0.403, p10 0.160, p90 0.600
+
+(a) STABILITY corr(E 2005-07, E 2008-09) = 0.108 (Spearman 0.165); rule >= 0.5 -> FAIL
+    per region s_VEN: corr split halves 0.355
+    per region s_ORI_AMZ: corr split halves -0.107
+
+(b) GEOGRAPHY pop-weighted medians by natural region: E, partial R2 (distant net of local), R2 local only, n
+    Amazonia   E 0.000  partialR2 0.000  R2loc 0.209  n 59
+    Andina     E 0.469  partialR2 0.081  R2loc 0.230  n 629
+    Caribe     E 0.214  partialR2 0.145  R2loc 0.072  n 195
+    Orinoquia  E 0.499  partialR2 0.017  R2loc 0.227  n 59
+    Pacifico   E 0.264  partialR2 0.103  R2loc 0.238  n 178
+    rule (Orinoquia and Amazonia each > Andina and Pacifico) -> FAIL
+    regions present: ['Amazonia', 'Andina', 'Caribe', 'Orinoquia', 'Pacifico']
+    by longitude band (pop-weighted median E): (-80, -76]: 0.264; (-76, -74]: 0.424; (-74, -72]: 0.483; (-72, -70]: 0.730; (-70, -66]: 0.454
+
+EXPOSURE VERDICT: NOT USABLE
+
+Out-of-sample 2010-18 (descriptive): pooled corr(z, MERRA smoke anomaly) = 0.301; slope through origin 1.204
+    Orinoquia  corr 0.361
+    Amazonia   corr 0.171
+    Andina     corr 0.341
+    Caribe     corr 0.228
+    Pacifico   corr 0.413
+saved smoke_iv_vars (120960, 7)

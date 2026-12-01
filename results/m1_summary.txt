@@ -1,0 +1,15 @@
+municipalities within 150 km: 86; within 25 km: 7; within 50 km: 15
+muni_id            nom_mpio  d_min  d_drum
+  20400 LA JAGUA DE IBIRICO    4.2    19.8
+  44378           HATONUEVO    6.8   169.3
+  44078           BARRANCAS   14.4   156.8
+  44035             ALBANIA   14.8   185.4
+  20045            BECERRIL   15.2    25.1
+  20250             EL PASO   20.4    26.9
+  44279             FONSECA   24.2   147.0
+  20178          CHIRIGUANÁ   25.9    25.9
+  44098         DISTRACCIÓN   26.5   146.0
+  20228            CURUMANÍ   41.9    41.9
+  20013     AGUSTÍN CODAZZI   44.9    44.9
+  44650  SAN JUAN DEL CESAR   45.3   127.6
+z10: mean 0.1668, SD 0.5950, within-muni SD 0.0782; max 5.041

@@ -1,0 +1,20 @@
+
+=== Bogota: elev 2552 m, p_sfc(elev) 742 hPa, ERA5 ground 734 hPa (~2641 m) ===
+2015-04-22 06UTC  t2m  11.7C @ sp 744 hPa | T(C) by level: 800: 14.8 775: 13.5 750: 12.0 700:  9.7 650:  6.0 600:  2.7
+2015-04-22 12UTC  t2m  10.8C @ sp 744 hPa | T(C) by level: 800: 14.6 775: 13.2 750: 11.7 700:  9.0 650:  5.0 600:  2.2
+
+=== Medellin: elev 1470 m, p_sfc(elev) 849 hPa, ERA5 ground 799 hPa (~1959 m) ===
+2015-03-10 06UTC  t2m  15.9C @ sp 803 hPa | T(C) by level: 850: 20.6 825: 18.5 800: 16.4 775: 15.5 750: 13.8 700: 10.2 650:  6.7 600:  3.1
+2015-03-10 12UTC  t2m  16.0C @ sp 803 hPa | T(C) by level: 850: 19.7 825: 17.5 800: 15.5 775: 14.9 750: 13.9 700: 10.7 650:  7.0 600:  3.4
+2015-03-17 06UTC  t2m  16.4C @ sp 805 hPa | T(C) by level: 850: 18.6 825: 17.0 800: 15.2 775: 13.6 750: 12.2 700:  9.5 650:  6.1 600:  2.7
+2015-03-17 12UTC  t2m  17.9C @ sp 805 hPa | T(C) by level: 850: 18.0 825: 16.3 800: 14.7 775: 13.4 750: 12.3 700:  9.5 650:  6.4 600:  2.7
+2015-04-07 06UTC  t2m  15.2C @ sp 804 hPa | T(C) by level: 850: 18.9 825: 17.0 800: 15.2 775: 14.4 750: 13.3 700: 10.2 650:  6.6 600:  2.9
+2015-04-07 12UTC  t2m  15.4C @ sp 804 hPa | T(C) by level: 850: 19.4 825: 17.0 800: 15.0 775: 14.4 750: 13.6 700: 10.6 650:  7.1 600:  3.5
+
+Bogota Feb-Apr 2015 (89 days): inversion days spec 06/12 = 0/0, opt2 = 0/0; weak-stability opt2 06/12 = 0/0; min lapse opt2 12UTC 3.35 K/km on 2015-02-16
+
+Medellin Feb-Apr 2015 (89 days): inversion days spec 06/12 = 0/0, opt2 = 0/0; weak-stability opt2 06/12 = 0/2; min lapse opt2 12UTC 1.76 K/km on 2015-04-10
+
+Surface layer (ERA5 t2m vs first level above ERA5 ground), Feb-Apr 2015, 12 UTC:
+  Bogota: level 700 hPa vs t2m: 0 of 89 mornings have T(level) > t2m
+  Medellin: level 775 hPa vs t2m: 3 of 89 mornings have T(level) > t2m

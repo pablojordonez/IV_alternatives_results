@@ -1,0 +1,34 @@
+normal size Q_m (Mt/quarter): LALOMA 4.83, DESCANSO 1.96, CALENT 2.47, JAGUA 1.49, FRANCIA 0.68
+
+station weights exp(-d/10) x Q (Mt/quarter):
+                                        name  LALOMA  DESCANSO  CALENT  JAGUA  FRANCIA
+322.0                       ZM07_PLAN_BONITO   2.356     0.682   2.114  0.141    0.446
+318.0                         ZM03_LA_LOMA_2   1.929     0.385   0.792  0.057    0.327
+333.0                     ZM20 Costa Hermosa   1.883     0.428   0.848  0.058    0.357
+326.0                        ZM13_EL_HATILLO   1.781     0.596   1.070  0.065    0.463
+316.0                    ZM01_LA_LOMA_CENTRO   1.657     0.349   0.680  0.049    0.285
+230.0  P_ESTACION DE MONITOREO MATA DE INDIO   1.514     0.450   1.088  0.314    0.196
+321.0                          ZM06_BOQUERON   1.514     0.450   1.088  0.314    0.196
+330.0                          ZM17_EL_PRADO   1.472     0.823   1.636  0.176    0.295
+320.0                         ZM05_LA_AURORA   1.305     0.094   0.279  0.072    0.085
+231.0      P_ESTACION DE MONITOREO MINGUILLO   1.137     0.120   0.359  0.366    0.078
+319.0                        ZM04_La_Palmita   1.137     0.120   0.359  0.366    0.078
+323.0                      ZM09_LA_JAGUA_VIA   0.658     0.135   0.326  0.992    0.061
+317.0                   ZM02_LA_JAGUA_CENTRO   0.633     0.125   0.306  1.011    0.057
+232.0   P_ESTACION DE MONITOREO RINCON HONDO   0.614     0.044   0.137  0.083    0.037
+325.0                      ZM12_RINCON_HONDO   0.614     0.044   0.137  0.083    0.037
+328.0                        ZM15_CHIRIGUANA   0.361     0.027   0.078  0.024    0.025
+331.0                 ZM18_MOVIL_1_NORCARBON   0.351     0.079   0.179  1.144    0.033
+332.0                          ZM19_BECERRIL   0.260     0.159   0.221  0.334    0.039
+334.0                       ZM21 La Victoria   0.233     0.068   0.136  0.751    0.024
+335.0                       ZM22 CasacarÃÂ¡   0.123     0.159   0.135  0.080    0.026
+324.0                         ZM11_MINGUILLO   0.085     0.198   0.102  0.013    0.027
+308.0                           V1 Seminario   0.000     0.000   0.000  0.000    0.000
+309.0                            V4 Bomberos   0.000     0.000   0.000  0.000    0.000
+
+station-months 1418, stations 23
+Z: nonzero station-months 224, max 3.485
+Z_new: nonzero station-months 224, max 2.390
+Z04: nonzero station-months 31, max 2.390
+Z05: nonzero station-months 193, max 0.463
+Z08: nonzero station-months 51, max 3.038

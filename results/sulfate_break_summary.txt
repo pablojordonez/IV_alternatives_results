@@ -1,0 +1,43 @@
+groups: C 11, buffer (<75 km of C, dropped) 188, T 921
+population share: C 0.24, T 0.68
+PM25: munis with complete 2010-2018 series 1120 of 1120
+
+Annual pop-weighted means by group (SO4 ug/m3 | PM25 ug/m3)
+  2005  SO4 C   1.19 T   1.03   PM25    .      .  
+  2006  SO4 C   1.08 T   0.99   PM25    .      .  
+  2007  SO4 C   1.16 T   1.03   PM25    .      .  
+  2008  SO4 C   1.33 T   1.12   PM25    .      .  
+  2009  SO4 C   1.16 T   1.11   PM25    .      .  
+  2010  SO4 C   1.17 T   1.12   PM25 C  18.45 T  14.26
+  2011  SO4 C   1.08 T   0.95   PM25 C  16.39 T  12.20
+  2012  SO4 C   1.01 T   0.94   PM25 C  18.66 T  13.85
+  2013  SO4 C   1.10 T   1.00   PM25 C  19.24 T  13.81
+  2014  SO4 C   1.10 T   1.02   PM25 C  21.33 T  14.51
+  2015  SO4 C   0.92 T   0.87   PM25 C  18.89 T  14.15
+  2016  SO4 C   1.07 T   0.97   PM25 C  21.52 T  15.87
+  2017  SO4 C   0.99 T   0.89   PM25 C  18.73 T  13.97
+  2018  SO4 C   0.98 T   0.82   PM25 C  18.62 T  14.01
+
+=== Test A, SO4: T 921 munis, C 11 munis ===
+  F1 unw  : b(2013-01, +-36) = -0.0644 (se 0.0122, p 0.000; -0.15 SD of pre level)  b(+-24) = -0.0572, rank 9/61 (most negative = 1)  -> no break
+        placebo-date b(+-24): min -0.0814, p10 -0.0593, median -0.0327, max +0.0631
+  F1 pop-w: b(2013-01, +-36) = +0.0094 (se 0.0379, p 0.805; +0.02 SD of pre level)  b(+-24) = +0.0114, rank 36/61 (most negative = 1)  -> no break
+        placebo-date b(+-24): min -0.0875, p10 -0.0786, median +0.0085, max +0.0533
+  F3 unw  : b(2013-01, +-36) = -0.0644 (se 0.0122, p 0.000; -0.15 SD of pre level)  b(+-24) = -0.0572, rank 9/61 (most negative = 1)  -> no break
+        placebo-date b(+-24): min -0.0814, p10 -0.0593, median -0.0327, max +0.0631
+  F3 pop-w: b(2013-01, +-36) = +0.0094 (se 0.0379, p 0.805; +0.02 SD of pre level)  b(+-24) = +0.0114, rank 36/61 (most negative = 1)  -> no break
+        placebo-date b(+-24): min -0.0875, p10 -0.0786, median +0.0085, max +0.0533
+
+=== Test A, PM25: T 921 munis, C 11 munis ===
+  F1 unw  : b(2013-01, +-36) = -0.4258 (se 0.1558, p 0.006; -0.10 SD of pre level)  b(+-24) = -0.1511, rank 13/61 (most negative = 1)  -> no break
+        placebo-date b(+-24): min -2.0703, p10 -1.5612, median +0.5696, max +1.3795
+  F1 pop-w: b(2013-01, +-36) = -1.2678 (se 0.4059, p 0.002; -0.31 SD of pre level)  b(+-24) = -1.6316, rank 5/61 (most negative = 1)  -> BREAK
+        placebo-date b(+-24): min -2.1363, p10 -1.5586, median +0.2843, max +0.9313
+  F3 unw  : b(2013-01, +-36) = -0.4258 (se 0.1558, p 0.006; -0.10 SD of pre level)  b(+-24) = -0.1511, rank 13/61 (most negative = 1)  -> no break
+        placebo-date b(+-24): min -2.0703, p10 -1.5612, median +0.5696, max +1.3795
+  F3 pop-w: b(2013-01, +-36) = -1.2678 (se 0.4059, p 0.002; -0.31 SD of pre level)  b(+-24) = -1.6316, rank 5/61 (most negative = 1)  -> BREAK
+        placebo-date b(+-24): min -2.1363, p10 -1.5586, median +0.2843, max +0.9313
+
+=== Test B: national T series, break + trend, placebo dates (descriptive) ===
+  SO4: b(2013-01) = +0.1851, rank 92/97; placebo min -0.2505 (at 2010-10), median +0.0260, max +0.2052
+  PM25: b(2013-01) = -1.0443, rank 18/61; placebo min -3.7734 (at 2016-05), median -0.0694, max +2.7035
