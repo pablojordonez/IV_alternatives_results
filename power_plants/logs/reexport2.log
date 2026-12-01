@@ -1,0 +1,94 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user 12-core network, expiring  5 Jan 2027
+Serial number: 501909305473
+  Licensed to: IDB
+               Inter-American Development Bank
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do C:/Users/PABLOORD/AppData/Local/Temp/claude/c--Users-PABLOORD-OneDrive---I
+> nter-American-Development-Bank-Group-Documents-30-Papers-EDE---Air-pollution-
+> and-health/fa47ee00-75c0-4f9a-8d1f-f353deaa12f4/scratchpad/reexport2.do 
+
+. clear all
+
+. global outdir "C:\Users\PABLOORD\OneDrive - Inter-American Development Bank G
+> roup\Documents\30_Papers\EDE - Air pollution and health\Code\02_analysis\01_m
+> ain_regressions"
+
+. use "$outdir/satpm25_master_grid.dta", clear
+
+. di "rows = " _N
+rows = 14080
+
+. tab family
+
+     family |      Freq.     Percent        Cum.
+------------+-----------------------------------
+       cl50 |      1,600       11.36       11.36
+       fx50 |      1,600       11.36       22.73
+     idw100 |      1,600       11.36       34.09
+      idw50 |      1,600       11.36       45.45
+  idwtot100 |        960        6.82       52.27
+   idwtot50 |        960        6.82       59.09
+      pk100 |      1,600       11.36       70.45
+       pk50 |      1,600       11.36       81.82
+       sh50 |      1,600       11.36       93.18
+      tot50 |        960        6.82      100.00
+------------+-----------------------------------
+      Total |     14,080      100.00
+
+. export delimited using "$outdir/satpm25_master_grid_all10.csv", replace
+(file C:\Users\PABLOORD\OneDrive - Inter-American Development Bank
+    Group\Documents\30_Papers\EDE - Air pollution and
+    health\Code\02_analysis\01_main_regressions/satpm25_master_grid_all10.csv
+    not found)
+file C:\Users\PABLOORD\OneDrive - Inter-American Development Bank Group\Documen
+> ts\30_Papers\EDE - Air pollution and health\Code\02_analysis\01_main_regressi
+> ons/satpm25_master_grid_all10.csv saved
+
+. preserve
+
+. collapse (count) n=coef (mean) share_pos=pos share_sig05=sig05 share_sig10=si
+> g10 ///
+>         (p50) med_coef=coef med_kpf=kpf med_hansenp=hansenp ///
+>         (mean) share_F10=strong_iv share_overid=overid_ok share_endog=endog /
+> //
+>         (min) min_kpf=kpf (max) max_hansenp=hansenp, ///
+>         by(estimator sample family condition)
+
+. gsort estimator sample family condition
+
+. export delimited using "$outdir/satpm25_master_grid_all10_summary.csv", repla
+> ce
+(file C:\Users\PABLOORD\OneDrive - Inter-American Development Bank
+    Group\Documents\30_Papers\EDE - Air pollution and
+    health\Code\02_analysis\01_main_regressions/satpm25_master_grid_all10_sum
+    > mary.csv not found)
+file C:\Users\PABLOORD\OneDrive - Inter-American Development Bank Group\Documen
+> ts\30_Papers\EDE - Air pollution and health\Code\02_analysis\01_main_regressi
+> ons/satpm25_master_grid_all10_summary.csv saved
+
+. di "summary rows = " _N
+summary rows = 160
+
+. restore
+
+. 
+end of do-file

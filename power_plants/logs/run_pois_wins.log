@@ -1,0 +1,1111 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user 12-core network, expiring  5 Jan 2027
+Serial number: 501909305473
+  Licensed to: IDB
+               Inter-American Development Bank
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do run_pois_wins.do 
+
+. do "127 DO_master_grid_levels.do" pois wins
+
+. /* ////////////////////////////////////////////////////////////////////////
+> MASTER GRID — outcomes in levels, 2SLS and Poisson, forced sample identity
+> 
+> Usage:  do "127 DO_master_grid_levels.do" <est> <samp>
+>           <est>  = sls | pois
+>           <samp> = raw | wins
+> Run the four combinations as parallel jobs; combine with script 128.
+> 
+> SPECIFICATION
+>   1. Outcome in LEVELS only.
+>        2SLS    : tp_<outcome>            (per-capita rate, untransformed)
+>        Poisson : <outcome> raw count with exposure(totpop)
+>      The pollution regressor is also untransformed, matching form="level" in
+>      scripts 124/125. No IHS anywhere.
+>   2. Both estimators. Poisson is the control-function two-step of scripts
+>      116-120: linear first stage, residual entered in ppmlhdfe.
+>   3. Instrument families - every capacity/weighting definition tried so far,
+>      plus a NEW inverse-distance-weighted one:
+>        pk100     perc_cap_kw_*        time-varying shares, 100 km (PUBLISHED)
+>        pk50      b2_perc_cap_kw_*     time-varying shares, 50 km
+>        fx50      b2_fixcapgw_*        fixed buckets, 50 km (DOUBLE COUNTS)
+>        cl50      cl_*                 clean fixed split, GW, 50 km
+>        sh50      sh_*                 clean fixed split, shares, 50 km
+>        idw100    idw_*                NEW: sum over plants within 100 km of
+>                                       (clean fuel capacity / distance), GW/km
+> ,
+>                                       strictly time-invariant
+>        tot50     b2_fixcap_gw         total fixed capacity, 50 km
+>        idwtot100 idw_tot              NEW: IDW total capacity, 100 km
+>      x 5 flow combinations for the three-component families, 3 for the totals
+>      = 36 instrument specifications.
+>   4. Fixed effects: G1, G3, G4, G5, G6. G2 (the published set) is EXCLUDED.
+>   5. Pollution: satpm25_area and satpm25_pop.
+>   6. Samples: raw, and winsorized at the 1st/99th percentile (outcomes and th
+> e
+>      pollution regressor). Winsorizing replaces values, never drops rows, so
+>      both samples contain exactly the same observations by construction.
+>   7. FORCED SAMPLE IDENTITY. The dataset is cut once, up front, to the common
+>      support on which EVERY instrument family, control, outcome and pollution
+>      measure is non-missing, and every regression runs on that fixed set.
+>      nobs is recorded for every cell; script 128 asserts equality within each
+>      sample definition and flags any cell that deviates.
+>   8. Diagnostics per cell: Kleibergen-Paap rk Wald F, Hansen J + df + p, N,
+>      and for Poisson cells the control-function residual coefficient and p.
+> 
+> >>> WHAT FORCING SAMPLE IDENTITY COSTS <<<
+> The 50 km families exist for only 248 of 586 municipalities, so the common
+> support is 27,368 muni-months / 248 municipalities. The 100 km families
+> (pk100, idw100, idwtot100) are therefore evaluated on the 50 km sample rather
+> than on their natural 586-municipality one. That is the point - it makes the
+> families comparable - but pk100 results here are NOT comparable to script 121
+> ,
+> which ran the same instrument on 586 municipalities.
+> 
+> >>> POISSON STANDARD ERRORS ARE NAIVE <<<
+> The second step treats the first-stage residual as data. Insignificance is
+> therefore robust (correct SEs are larger); significance is not established
+> without a bootstrap.
+> 
+> Output: satpm25_master_<est>_<samp>.dta / .csv
+> 
+> Created: 2026-09-10
+> ///////////////////////////////////////////////////////////////////////// */
+. 
+. clear all
+
+. set more off
+
+. set maxvar 50000
+
+
+. 
+. local est  "`1'"
+
+. local samp "`2'"
+
+. if "`est'"=="" local est "sls"
+
+. if "`samp'"=="" local samp "raw"
+
+. assert inlist("`est'","sls","pois")
+
+. assert inlist("`samp'","raw","wins")
+
+. 
+. global datadir "C:\Users\PABLOORD\OneDrive - Inter-American Development Bank 
+> Group\Documents\30_Papers\EDE - Air pollution and health\Data"
+
+. global outdir  "C:\Users\PABLOORD\OneDrive - Inter-American Development Bank 
+> Group\Documents\30_Papers\EDE - Air pollution and health\Code\02_analysis\01_
+> main_regressions"
+
+. 
+. di as result "=========== MASTER GRID | estimator=`est' | sample=`samp' =====
+> ======"
+=========== MASTER GRID | estimator=pois | sample=wins ===========
+
+. 
+. 
+. ///// 1. Clean plant capacity, 50 km aggregates, and the NEW 100 km IDW /////
+> 
+. use "$datadir\16. Installed_capacity\kw_effect_capacity_2000_2018.dta", clear
+(Data with the effective capacity in kW, for each pp)
+
+. drop if _fillin==1
+(26,248 observations deleted)
+
+. gen byte m_gas    = (effect_cap_kw_gas>0    & !missing(effect_cap_kw_gas))
+
+. gen byte m_coal   = (effect_cap_kw_coal>0   & !missing(effect_cap_kw_coal))
+
+. gen byte m_diesel = (effect_cap_kw_diesel>0 & !missing(effect_cap_kw_diesel))
+
+. collapse (sum) n_gas=m_gas n_coal=m_coal n_diesel=m_diesel ///
+>          (median) cap_kw_stable=effect_cap_kw, by(pp)
+
+. gen n_tot = n_gas + n_coal + n_diesel
+
+. drop if n_tot==0
+(199 observations deleted)
+
+. drop if missing(cap_kw_stable) | cap_kw_stable<=0
+(0 observations deleted)
+
+. gen capf_gas    = cap_kw_stable*(n_gas   /n_tot)
+
+. gen capf_coal   = cap_kw_stable*(n_coal  /n_tot)
+
+. gen capf_diesel = cap_kw_stable*(n_diesel/n_tot)
+
+. tempfile ppclean
+
+. save `ppclean'
+file C:\Users\PABLOORD\AppData\Local\Temp\ST_ab38_000002.tmp saved as .dta
+    format
+
+. 
+. use "$datadir\8. Muni_temp_gen\1.Buffer_from_stata\1.GIS\muni_pp.dta", clear
+
+. keep muni_id pp pp_dist
+
+. merge m:1 pp using `ppclean', gen(mf)
+(variable pp was str17, now str33 to accommodate using data's values)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                           188
+        from master                       162  (mf==1)
+        from using                         26  (mf==2)
+
+    Matched                             3,058  (mf==3)
+    -----------------------------------------
+
+. keep if mf==3
+(188 observations deleted)
+
+. drop mf
+
+. assert pp_dist > 0          // minimum observed is 2.26 km; guard the inversi
+> on
+
+. 
+.         // 50 km clean split
+. preserve
+
+. keep if pp_dist<=50
+(2,235 observations deleted)
+
+. collapse (sum) cl_gas=capf_gas cl_coal=capf_coal cl_diesel=capf_diesel ///
+>         cl_tot=cap_kw_stable, by(muni_id)
+
+. foreach v in cl_gas cl_coal cl_diesel cl_tot {
+  2.         replace `v' = `v'/1000000
+  3. }
+(130 real changes made)
+(144 real changes made)
+(64 real changes made)
+(250 real changes made)
+
+. gen sh_gas    = cl_gas   /cl_tot if cl_tot>0
+
+. gen sh_coal   = cl_coal  /cl_tot if cl_tot>0
+
+. gen sh_diesel = cl_diesel/cl_tot if cl_tot>0
+
+. tempfile clean50
+
+. save `clean50'
+file C:\Users\PABLOORD\AppData\Local\Temp\ST_ab38_000004.tmp saved as .dta
+    format
+
+. restore
+
+. 
+.         // NEW: inverse-distance-weighted capacity within 100 km, GW per km
+. keep if pp_dist<=100
+(0 observations deleted)
+
+. gen idw_gas    = capf_gas     /pp_dist
+
+. gen idw_coal   = capf_coal    /pp_dist
+
+. gen idw_diesel = capf_diesel  /pp_dist
+
+. gen idw_tot    = cap_kw_stable/pp_dist
+
+. collapse (sum) idw_gas idw_coal idw_diesel idw_tot, by(muni_id)
+
+. foreach v in idw_gas idw_coal idw_diesel idw_tot {
+  2.         replace `v' = `v'/1000000
+  3. }
+(453 real changes made)
+(410 real changes made)
+(176 real changes made)
+(591 real changes made)
+
+. tempfile idw100
+
+. save `idw100'
+file C:\Users\PABLOORD\AppData\Local\Temp\ST_ab38_000005.tmp saved as .dta
+    format
+
+. 
+. 
+. ///// 2. Assemble, then CUT ONCE to the common support /////
+> 
+. use "$datadir\10. Rips\data_for_analysis_satpm25_9_18.dta", clear
+(Analysis panel + satellite PM2.5 (V6.GL.03), 586 munis x 120 months)
+
+. merge m:1 muni_id using `clean50', gen(m1) keep(master match)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                        40,560
+        from master                    40,560  (m1==1)
+        from using                          0  (m1==2)
+
+    Matched                            29,760  (m1==3)
+    -----------------------------------------
+
+. merge m:1 muni_id using `idw100', gen(m2) keep(master match)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            70,320  (m2==3)
+    -----------------------------------------
+
+. xtset muni_id2 monyr
+
+Panel variable: muni_id2 (strongly balanced)
+ Time variable: monyr, 01jan2009 to 01dec2018, but with gaps
+         Delta: 1 day
+
+. gen sms_tot    = ms_tot/1000
+
+. gen l1_sms_tot = l1_ms_tot/1000
+
+. 
+. cap drop region
+
+. gen region = .
+(70,320 missing values generated)
+
+. replace region = 1 if dep==5
+(6,000 real changes made)
+
+. replace region = 2 if inlist(dep,8,13,20,23,44,47)
+(11,160 real changes made)
+
+. replace region = 3 if inlist(dep,11,15,17,25,73)
+(30,600 real changes made)
+
+. replace region = 4 if inlist(dep,50,54,68,85)
+(16,440 real changes made)
+
+. replace region = 5 if inlist(dep,19,76)
+(5,040 real changes made)
+
+. replace region = 6 if missing(region)
+(1,080 real changes made)
+
+. 
+. global outs c10_numpat c10_numatten c5_numpat c5_numatten ///
+> c9_numpat c9_numatten c11a_numpat c11a_numatten
+
+. 
+. global xvars_sat c.muni_rain##c.muni_rain c.pp_rain##c.pp_rain ///
+> c.munimotemp##c.munimotemp c.ppmotemp##c.ppmotemp ///
+> perc_avail_kw scarp coal_aus coal_safrica inatgas vc_* ///
+> elec_dem_gwh demgwh urbpop rurpop totexp_pc
+
+. 
+.         // common support: every instrument family, control, outcome, PM meas
+> ure
+. gen byte cs = !missing(perc_cap_kw_gas, perc_cap_kw_coal, perc_cap_kw_diesel)
+>  ///
+>         & !missing(b2_perc_cap_kw_gas, b2_perc_cap_kw_coak, b2_perc_cap_kw_di
+> esel) ///
+>         & !missing(b2_fixcapgw_gas, b2_fixcapgw_coal, b2_fixcapgw_diesel) ///
+>         & !missing(cl_gas, cl_coal, cl_diesel) ///
+>         & !missing(sh_gas, sh_coal, sh_diesel) ///
+>         & !missing(b2_fixcap_gw, idw_gas, idw_coal, idw_diesel, idw_tot) ///
+>         & !missing(sms_tot, l1_sms_tot) ///
+>         & !missing(satpm25_area, satpm25_pop, totpop)
+
+. foreach v of global outs {
+  2.         replace cs = 0 if missing(`v') | missing(tp_`v')
+  3. }
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+
+. foreach v in muni_rain pp_rain munimotemp ppmotemp perc_avail_kw scarp ///
+>         coal_aus coal_safrica inatgas elec_dem_gwh demgwh urbpop rurpop totex
+> p_pc {
+  2.         replace cs = 0 if missing(`v')
+  3. }
+(40 real changes made)
+(1 real change made)
+(8 real changes made)
+(14 real changes made)
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+(24 real changes made)
+
+. foreach v of varlist vc_* {
+  2.         replace cs = 0 if missing(`v')
+  3. }
+(0 real changes made)
+(0 real changes made)
+
+. keep if cs
+(42,952 observations deleted)
+
+. di as result "COMMON SUPPORT: " _N " observations"
+COMMON SUPPORT: 27368 observations
+
+. distinct muni_id2
+
+          |        Observations
+          |      total   distinct
+----------+----------------------
+ muni_id2 |      27368        248
+
+. global NREF = _N
+
+. 
+. 
+. ///// 3. Winsorize if requested (replaces values; never drops rows) /////
+> 
+. if "`samp'"=="wins" {
+.         di as result "--- winsorizing outcomes and pollution at p1/p99 ---"
+--- winsorizing outcomes and pollution at p1/p99 ---
+.         foreach v of global outs {
+  2.                 foreach y in `v' tp_`v' {
+  3.                         qui sum `y', detail
+  4.                         local lo = r(p1)
+  5.                         local hi = r(p99)
+  6.                         qui replace `y' = `lo' if `y'<`lo'
+  7.                         qui replace `y' = `hi' if `y'>`hi' & !missing(`y')
+  8.                 }
+  9.         }
+.         foreach y in satpm25_area satpm25_pop {
+  2.                 qui sum `y', detail
+  3.                 local lo = r(p1)
+  4.                 local hi = r(p99)
+  5.                 qui replace `y' = `lo' if `y'<`lo'
+  6.                 qui replace `y' = `hi' if `y'>`hi' & !missing(`y')
+  7.         }
+.         assert _N == $NREF
+.         di as result "  rows after winsorizing: " _N " (unchanged, as require
+> d)"
+  rows after winsorizing: 27368 (unchanged, as required)
+. }
+
+. 
+. 
+. ///// 4. Specification components /////
+> 
+. global feG1 i.muni_id2 i.month i.year
+
+. global feG3 i.muni_id2 i.month i.year i.year#i.dep
+
+. global feG4 i.muni_id2 i.month#i.dep i.year#i.dep
+
+. global feG5 i.muni_id2 i.month#i.region i.year#i.region
+
+. global feG6 i.muni_id2 i.month#i.dep i.year#i.region
+
+. global felabG1 "muni mo yr"
+
+. global felabG3 "muni mo yr yr#dep"
+
+. global felabG4 "muni mo#dep yr#dep"
+
+. global felabG5 "muni mo#region yr#region"
+
+. global felabG6 "muni mo#dep yr#region"
+
+. global felist G1 G3 G4 G5 G6
+
+. 
+. global ivlab1 "full (contemp+lag)"
+
+. global ivlab2 "contemp only"
+
+. global ivlab3 "no coal lag"
+
+. global ivlab4 "contemp + gas lag"
+
+. global ivlab5 "lag only"
+
+. 
+. global fams pk100 pk50 fx50 cl50 sh50 idw100 tot50 idwtot100
+
+. global flab_pk100     "perc_cap_kw 100km (published)"
+
+. global flab_pk50      "perc_cap_kw 50km"
+
+. global flab_fx50      "fixcapgw buckets 50km (dbl-count)"
+
+. global flab_cl50      "clean fixed split GW 50km"
+
+. global flab_sh50      "clean fixed shares 50km"
+
+. global flab_idw100    "IDW capacity 100km (NEW)"
+
+. global flab_tot50     "total fixed capacity 50km"
+
+. global flab_idwtot100 "IDW total capacity 100km (NEW)"
+
+. 
+. 
+. ///// 5. Run /////
+> 
+. tempname pf
+
+. postfile `pf' spec_id str9 estimator str6 sample str10 family str34 fam_label
+>  ///
+>         iv_set str24 iv_label str4 fe_set str36 fe_label str14 pm_measure ///
+>         str16 outcome str6 condition ///
+>         coef se pval cf_b cf_se cf_p kpf hansenj hansendf hansenp n_excl nobs
+>  nmuni ///
+>         using "$outdir/satpm25_master_`est'_`samp'.dta", replace
+(file C:\Users\PABLOORD\OneDrive - Inter-American Development Bank
+    Group\Documents\30_Papers\EDE - Air pollution and
+    health\Code\02_analysis\01_main_regressions/satpm25_master_pois_wins.dta
+    not found)
+
+. 
+. local spec_id = 0
+
+. local t0 = c(current_time)
+
+. di as result "grid started `t0'"
+grid started 13:30:43
+
+. 
+. foreach F of global fams {
+  2. 
+.         if "`F'"=="pk100" {
+  3.                 local V1 "perc_cap_kw_gas"
+  4.                 local V2 "perc_cap_kw_coal"
+  5.                 local V3 "perc_cap_kw_diesel"
+  6.                 local nset = 5
+  7.         }
+  8.         if "`F'"=="pk50" {
+  9.                 local V1 "b2_perc_cap_kw_gas"
+ 10.                 local V2 "b2_perc_cap_kw_coak"
+ 11.                 local V3 "b2_perc_cap_kw_diesel"
+ 12.                 local nset = 5
+ 13.         }
+ 14.         if "`F'"=="fx50" {
+ 15.                 local V1 "b2_fixcapgw_gas"
+ 16.                 local V2 "b2_fixcapgw_coal"
+ 17.                 local V3 "b2_fixcapgw_diesel"
+ 18.                 local nset = 5
+ 19.         }
+ 20.         if "`F'"=="cl50" {
+ 21.                 local V1 "cl_gas"
+ 22.                 local V2 "cl_coal"
+ 23.                 local V3 "cl_diesel"
+ 24.                 local nset = 5
+ 25.         }
+ 26.         if "`F'"=="sh50" {
+ 27.                 local V1 "sh_gas"
+ 28.                 local V2 "sh_coal"
+ 29.                 local V3 "sh_diesel"
+ 30.                 local nset = 5
+ 31.         }
+ 32.         if "`F'"=="idw100" {
+ 33.                 local V1 "idw_gas"
+ 34.                 local V2 "idw_coal"
+ 35.                 local V3 "idw_diesel"
+ 36.                 local nset = 5
+ 37.         }
+ 38.         if "`F'"=="tot50" {
+ 39.                 local V1 "b2_fixcap_gw"
+ 40.                 local nset = 3
+ 41.         }
+ 42.         if "`F'"=="idwtot100" {
+ 43.                 local V1 "idw_tot"
+ 44.                 local nset = 3
+ 45.         }
+ 46. 
+.         if `nset'==5 {
+ 47.                 local iv1 "c.(`V1' `V2' `V3')#c.sms_tot c.(`V1' `V2' `V3')
+> #c.l1_sms_tot"
+ 48.                 local iv2 "c.(`V1' `V2' `V3')#c.sms_tot"
+ 49.                 local iv3 "c.(`V1' `V2' `V3')#c.sms_tot c.`V1'#c.l1_sms_to
+> t c.`V3'#c.l1_sms_tot"
+ 50.                 local iv4 "c.(`V1' `V2' `V3')#c.sms_tot c.`V1'#c.l1_sms_to
+> t"
+ 51.                 local iv5 "c.(`V1' `V2' `V3')#c.l1_sms_tot"
+ 52.         }
+ 53.         else {
+ 54.                 local iv1 "c.`V1'#c.sms_tot c.`V1'#c.l1_sms_tot"
+ 55.                 local iv2 "c.`V1'#c.sms_tot"
+ 56.                 local iv3 "c.`V1'#c.l1_sms_tot"
+ 57.         }
+ 58. 
+. forvalues i = 1/`nset' {
+ 59. foreach g of global felist {
+ 60. foreach PM in satpm25_area satpm25_pop {
+ 61. 
+.         local spec_id = `spec_id' + 1
+ 62. 
+.         local ivlabnow "${ivlab`i'}"
+ 63.         if (`nset'==3 & `i'==3) {
+ 64.                 local ivlabnow "lag only"
+ 65.         }
+ 66. 
+.                 // linear first stage: diagnostics, and the CF residual for P
+> oisson
+.         local kpf = .
+ 67.         local jj  = .
+ 68.         local jdf = .
+ 69.         local jp  = .
+ 70.         cap qui ivreghdfe tp_c10_numpat $xvars_sat (`PM' = `iv`i''), ///
+>                 a(${fe`g'}) cluster(muni_id2)
+ 71.         if _rc==0 {
+ 72.                 local kpf = e(rkf)
+ 73.                 if missing(`kpf') local kpf = e(widstat)
+ 74.                 local jj  = e(j)
+ 75.                 local jdf = e(jdf)
+ 76.                 local jp  = e(jp)
+ 77.         }
+ 78. 
+.         local fsok = 0
+ 79.         if "`est'"=="pois" {
+ 80.                 cap drop cf_resid
+ 81.                 cap qui reghdfe `PM' $xvars_sat `iv`i'', absorb(${fe`g'}) 
+> residuals(cf_resid)
+ 82.                 local fsok = (_rc==0)
+ 83.         }
+ 84. 
+.         foreach v of global outs {
+ 85. 
+.                 local cond = substr("`v'", 1, strpos("`v'","_")-1)
+ 86.                 local ok = 0
+ 87. 
+.                 if "`est'"=="sls" {
+ 88.                         cap qui ivreghdfe tp_`v' $xvars_sat (`PM' = `iv`i'
+> '), ///
+>                                 a(${fe`g'}) cluster(muni_id2)
+ 89.                         if (_rc==0 & !missing(_se[`PM']) & _se[`PM']>0) {
+ 90.                                 local ok = 1
+ 91.                                 local b   = _b[`PM']
+ 92.                                 local se  = _se[`PM']
+ 93.                                 local cb  = .
+ 94.                                 local cse = .
+ 95.                                 local cp  = .
+ 96.                                         // outcome-specific overid; first 
+> stage is common
+.                                 local jj2  = e(j)
+ 97.                                 local jdf2 = e(jdf)
+ 98.                                 local jp2  = e(jp)
+ 99.                                 local nn   = e(N)
+100.                         }
+101.                 }
+102.                 else {
+103.                         if `fsok' {
+104.                                 cap qui ppmlhdfe `v' `PM' cf_resid $xvars_
+> sat, ///
+>                                         absorb(${fe`g'}) exposure(totpop) clu
+> ster(muni_id2)
+105.                                 if (_rc==0 & !missing(_se[`PM']) & _se[`PM
+> ']>0) {
+106.                                         local ok = 1
+107.                                         local b   = _b[`PM']
+108.                                         local se  = _se[`PM']
+109.                                         local cb  = _b[cf_resid]
+110.                                         local cse = _se[cf_resid]
+111.                                         local cp  = 2*normal(-abs(`cb'/`cs
+> e'))
+112.                                         local nn  = e(N)
+113.                                 }
+114.                         }
+115.                                 // Hansen J is the SAME linear model as th
+> e sls job; script 128
+.                                 // merges it in per outcome rather than re-es
+> timating it here.
+.                         local jj2  = .
+116.                         local jdf2 = .
+117.                         local jp2  = .
+118.                 }
+119. 
+.                 local nm = .
+120.                 if `ok' {
+121.                         cap qui distinct muni_id2 if e(sample)
+122.                         if _rc==0 local nm = r(ndistinct)
+123.                         local p = 2*normal(-abs(`b'/`se'))
+124.                         post `pf' (`spec_id') ("`est'") ("`samp'") ("`F'")
+>  ("${flab_`F'}") ///
+>                                 (`i') ("`ivlabnow'") ("`g'") ("${felab`g'}") 
+> ("`PM'") ///
+>                                 ("`v'") ("`cond'") ///
+>                                 (`b') (`se') (`p') (`cb') (`cse') (`cp') ///
+>                                 (`kpf') (`jj2') (`jdf2') (`jp2') (`jdf2'+1) (
+> `nn') (`nm')
+125.                 }
+126.                 else {
+127.                         post `pf' (`spec_id') ("`est'") ("`samp'") ("`F'")
+>  ("${flab_`F'}") ///
+>                                 (`i') ("`ivlabnow'") ("`g'") ("${felab`g'}") 
+> ("`PM'") ///
+>                                 ("`v'") ("`cond'") ///
+>                                 (.) (.) (.) (.) (.) (.) ///
+>                                 (`kpf') (`jj2') (`jdf2') (`jp2') (`jdf2'+1) (
+> .) (.)
+128.                 }
+129.         }
+130.         di as text "`est'/`samp' spec `spec_id'/360 (`F' iv`i' `g' `PM') "
+>  c(current_time)
+131. }
+132. }
+133. }
+134. }
+pois/wins spec 1/360 (pk100 iv1 G1 satpm25_area) 13:31:38
+pois/wins spec 2/360 (pk100 iv1 G1 satpm25_pop) 13:32:37
+pois/wins spec 3/360 (pk100 iv1 G3 satpm25_area) 13:33:47
+pois/wins spec 4/360 (pk100 iv1 G3 satpm25_pop) 13:34:48
+pois/wins spec 5/360 (pk100 iv1 G4 satpm25_area) 13:35:44
+pois/wins spec 6/360 (pk100 iv1 G4 satpm25_pop) 13:36:42
+pois/wins spec 7/360 (pk100 iv1 G5 satpm25_area) 13:37:38
+pois/wins spec 8/360 (pk100 iv1 G5 satpm25_pop) 13:38:31
+pois/wins spec 9/360 (pk100 iv1 G6 satpm25_area) 13:39:27
+pois/wins spec 10/360 (pk100 iv1 G6 satpm25_pop) 13:40:21
+pois/wins spec 11/360 (pk100 iv2 G1 satpm25_area) 13:41:09
+pois/wins spec 12/360 (pk100 iv2 G1 satpm25_pop) 13:41:59
+pois/wins spec 13/360 (pk100 iv2 G3 satpm25_area) 13:43:02
+pois/wins spec 14/360 (pk100 iv2 G3 satpm25_pop) 13:44:07
+pois/wins spec 15/360 (pk100 iv2 G4 satpm25_area) 13:45:05
+pois/wins spec 16/360 (pk100 iv2 G4 satpm25_pop) 13:46:05
+pois/wins spec 17/360 (pk100 iv2 G5 satpm25_area) 13:47:01
+pois/wins spec 18/360 (pk100 iv2 G5 satpm25_pop) 13:47:59
+pois/wins spec 19/360 (pk100 iv2 G6 satpm25_area) 13:49:09
+pois/wins spec 20/360 (pk100 iv2 G6 satpm25_pop) 13:50:42
+pois/wins spec 21/360 (pk100 iv3 G1 satpm25_area) 13:52:08
+pois/wins spec 22/360 (pk100 iv3 G1 satpm25_pop) 13:53:15
+pois/wins spec 23/360 (pk100 iv3 G3 satpm25_area) 13:54:55
+pois/wins spec 24/360 (pk100 iv3 G3 satpm25_pop) 13:56:24
+pois/wins spec 25/360 (pk100 iv3 G4 satpm25_area) 13:57:36
+pois/wins spec 26/360 (pk100 iv3 G4 satpm25_pop) 13:59:14
+pois/wins spec 27/360 (pk100 iv3 G5 satpm25_area) 14:00:57
+pois/wins spec 28/360 (pk100 iv3 G5 satpm25_pop) 14:02:13
+pois/wins spec 29/360 (pk100 iv3 G6 satpm25_area) 14:03:30
+pois/wins spec 30/360 (pk100 iv3 G6 satpm25_pop) 14:04:44
+pois/wins spec 31/360 (pk100 iv4 G1 satpm25_area) 14:05:50
+pois/wins spec 32/360 (pk100 iv4 G1 satpm25_pop) 14:06:52
+pois/wins spec 33/360 (pk100 iv4 G3 satpm25_area) 14:08:34
+pois/wins spec 34/360 (pk100 iv4 G3 satpm25_pop) 14:10:05
+pois/wins spec 35/360 (pk100 iv4 G4 satpm25_area) 14:11:30
+pois/wins spec 36/360 (pk100 iv4 G4 satpm25_pop) 14:13:12
+pois/wins spec 37/360 (pk100 iv4 G5 satpm25_area) 14:15:25
+pois/wins spec 38/360 (pk100 iv4 G5 satpm25_pop) 14:17:24
+pois/wins spec 39/360 (pk100 iv4 G6 satpm25_area) 14:19:10
+pois/wins spec 40/360 (pk100 iv4 G6 satpm25_pop) 14:21:05
+pois/wins spec 41/360 (pk100 iv5 G1 satpm25_area) 14:22:45
+pois/wins spec 42/360 (pk100 iv5 G1 satpm25_pop) 14:24:19
+pois/wins spec 43/360 (pk100 iv5 G3 satpm25_area) 14:26:24
+pois/wins spec 44/360 (pk100 iv5 G3 satpm25_pop) 14:28:12
+pois/wins spec 45/360 (pk100 iv5 G4 satpm25_area) 14:30:16
+pois/wins spec 46/360 (pk100 iv5 G4 satpm25_pop) 14:31:58
+pois/wins spec 47/360 (pk100 iv5 G5 satpm25_area) 14:33:28
+pois/wins spec 48/360 (pk100 iv5 G5 satpm25_pop) 14:34:56
+pois/wins spec 49/360 (pk100 iv5 G6 satpm25_area) 14:36:26
+pois/wins spec 50/360 (pk100 iv5 G6 satpm25_pop) 14:37:39
+pois/wins spec 51/360 (pk50 iv1 G1 satpm25_area) 14:38:41
+pois/wins spec 52/360 (pk50 iv1 G1 satpm25_pop) 14:39:41
+pois/wins spec 53/360 (pk50 iv1 G3 satpm25_area) 14:40:57
+pois/wins spec 54/360 (pk50 iv1 G3 satpm25_pop) 14:42:17
+pois/wins spec 55/360 (pk50 iv1 G4 satpm25_area) 14:43:27
+pois/wins spec 56/360 (pk50 iv1 G4 satpm25_pop) 14:44:37
+pois/wins spec 57/360 (pk50 iv1 G5 satpm25_area) 14:45:42
+pois/wins spec 58/360 (pk50 iv1 G5 satpm25_pop) 14:46:50
+pois/wins spec 59/360 (pk50 iv1 G6 satpm25_area) 14:47:58
+pois/wins spec 60/360 (pk50 iv1 G6 satpm25_pop) 14:49:04
+pois/wins spec 61/360 (pk50 iv2 G1 satpm25_area) 14:50:03
+pois/wins spec 62/360 (pk50 iv2 G1 satpm25_pop) 14:51:02
+pois/wins spec 63/360 (pk50 iv2 G3 satpm25_area) 14:52:41
+pois/wins spec 64/360 (pk50 iv2 G3 satpm25_pop) 14:54:08
+pois/wins spec 65/360 (pk50 iv2 G4 satpm25_area) 14:55:26
+pois/wins spec 66/360 (pk50 iv2 G4 satpm25_pop) 14:57:21
+pois/wins spec 67/360 (pk50 iv2 G5 satpm25_area) 14:58:50
+pois/wins spec 68/360 (pk50 iv2 G5 satpm25_pop) 15:00:08
+pois/wins spec 69/360 (pk50 iv2 G6 satpm25_area) 15:01:29
+pois/wins spec 70/360 (pk50 iv2 G6 satpm25_pop) 15:02:57
+pois/wins spec 71/360 (pk50 iv3 G1 satpm25_area) 15:04:09
+pois/wins spec 72/360 (pk50 iv3 G1 satpm25_pop) 15:05:20
+pois/wins spec 73/360 (pk50 iv3 G3 satpm25_area) 15:06:40
+pois/wins spec 74/360 (pk50 iv3 G3 satpm25_pop) 15:07:58
+pois/wins spec 75/360 (pk50 iv3 G4 satpm25_area) 15:09:04
+pois/wins spec 76/360 (pk50 iv3 G4 satpm25_pop) 15:10:08
+pois/wins spec 77/360 (pk50 iv3 G5 satpm25_area) 15:11:14
+pois/wins spec 78/360 (pk50 iv3 G5 satpm25_pop) 15:12:17
+pois/wins spec 79/360 (pk50 iv3 G6 satpm25_area) 15:13:18
+pois/wins spec 80/360 (pk50 iv3 G6 satpm25_pop) 15:14:26
+pois/wins spec 81/360 (pk50 iv4 G1 satpm25_area) 15:15:21
+pois/wins spec 82/360 (pk50 iv4 G1 satpm25_pop) 15:16:17
+pois/wins spec 83/360 (pk50 iv4 G3 satpm25_area) 15:17:31
+pois/wins spec 84/360 (pk50 iv4 G3 satpm25_pop) 15:19:13
+pois/wins spec 85/360 (pk50 iv4 G4 satpm25_area) 15:21:02
+pois/wins spec 86/360 (pk50 iv4 G4 satpm25_pop) 15:22:45
+pois/wins spec 87/360 (pk50 iv4 G5 satpm25_area) 15:24:02
+pois/wins spec 88/360 (pk50 iv4 G5 satpm25_pop) 15:25:17
+pois/wins spec 89/360 (pk50 iv4 G6 satpm25_area) 15:26:26
+pois/wins spec 90/360 (pk50 iv4 G6 satpm25_pop) 15:27:35
+pois/wins spec 91/360 (pk50 iv5 G1 satpm25_area) 15:28:40
+pois/wins spec 92/360 (pk50 iv5 G1 satpm25_pop) 15:29:38
+pois/wins spec 93/360 (pk50 iv5 G3 satpm25_area) 15:30:54
+pois/wins spec 94/360 (pk50 iv5 G3 satpm25_pop) 15:32:48
+pois/wins spec 95/360 (pk50 iv5 G4 satpm25_area) 15:34:45
+pois/wins spec 96/360 (pk50 iv5 G4 satpm25_pop) 15:36:30
+pois/wins spec 97/360 (pk50 iv5 G5 satpm25_area) 15:37:51
+pois/wins spec 98/360 (pk50 iv5 G5 satpm25_pop) 15:38:59
+pois/wins spec 99/360 (pk50 iv5 G6 satpm25_area) 15:40:04
+pois/wins spec 100/360 (pk50 iv5 G6 satpm25_pop) 15:41:03
+pois/wins spec 101/360 (fx50 iv1 G1 satpm25_area) 15:41:58
+pois/wins spec 102/360 (fx50 iv1 G1 satpm25_pop) 15:42:51
+pois/wins spec 103/360 (fx50 iv1 G3 satpm25_area) 15:44:02
+pois/wins spec 104/360 (fx50 iv1 G3 satpm25_pop) 15:45:11
+pois/wins spec 105/360 (fx50 iv1 G4 satpm25_area) 15:46:21
+pois/wins spec 106/360 (fx50 iv1 G4 satpm25_pop) 15:47:41
+pois/wins spec 107/360 (fx50 iv1 G5 satpm25_area) 15:48:52
+pois/wins spec 108/360 (fx50 iv1 G5 satpm25_pop) 15:50:04
+pois/wins spec 109/360 (fx50 iv1 G6 satpm25_area) 15:51:20
+pois/wins spec 110/360 (fx50 iv1 G6 satpm25_pop) 15:52:28
+pois/wins spec 111/360 (fx50 iv2 G1 satpm25_area) 15:53:29
+pois/wins spec 112/360 (fx50 iv2 G1 satpm25_pop) 15:54:23
+pois/wins spec 113/360 (fx50 iv2 G3 satpm25_area) 15:55:36
+pois/wins spec 114/360 (fx50 iv2 G3 satpm25_pop) 15:57:00
+pois/wins spec 115/360 (fx50 iv2 G4 satpm25_area) 15:58:19
+pois/wins spec 116/360 (fx50 iv2 G4 satpm25_pop) 15:59:31
+pois/wins spec 117/360 (fx50 iv2 G5 satpm25_area) 16:00:39
+pois/wins spec 118/360 (fx50 iv2 G5 satpm25_pop) 16:02:16
+pois/wins spec 119/360 (fx50 iv2 G6 satpm25_area) 16:03:36
+pois/wins spec 120/360 (fx50 iv2 G6 satpm25_pop) 16:04:55
+pois/wins spec 121/360 (fx50 iv3 G1 satpm25_area) 16:05:56
+pois/wins spec 122/360 (fx50 iv3 G1 satpm25_pop) 16:06:56
+pois/wins spec 123/360 (fx50 iv3 G3 satpm25_area) 16:08:15
+pois/wins spec 124/360 (fx50 iv3 G3 satpm25_pop) 16:09:33
+pois/wins spec 125/360 (fx50 iv3 G4 satpm25_area) 16:11:06
+pois/wins spec 126/360 (fx50 iv3 G4 satpm25_pop) 16:12:32
+pois/wins spec 127/360 (fx50 iv3 G5 satpm25_area) 16:13:51
+pois/wins spec 128/360 (fx50 iv3 G5 satpm25_pop) 16:15:30
+pois/wins spec 129/360 (fx50 iv3 G6 satpm25_area) 16:17:28
+pois/wins spec 130/360 (fx50 iv3 G6 satpm25_pop) 16:18:44
+pois/wins spec 131/360 (fx50 iv4 G1 satpm25_area) 16:19:46
+pois/wins spec 132/360 (fx50 iv4 G1 satpm25_pop) 16:20:46
+pois/wins spec 133/360 (fx50 iv4 G3 satpm25_area) 16:22:10
+pois/wins spec 134/360 (fx50 iv4 G3 satpm25_pop) 16:23:30
+pois/wins spec 135/360 (fx50 iv4 G4 satpm25_area) 16:24:39
+pois/wins spec 136/360 (fx50 iv4 G4 satpm25_pop) 16:26:50
+pois/wins spec 137/360 (fx50 iv4 G5 satpm25_area) 16:28:31
+pois/wins spec 138/360 (fx50 iv4 G5 satpm25_pop) 16:29:55
+pois/wins spec 139/360 (fx50 iv4 G6 satpm25_area) 16:31:23
+pois/wins spec 140/360 (fx50 iv4 G6 satpm25_pop) 16:33:31
+pois/wins spec 141/360 (fx50 iv5 G1 satpm25_area) 16:35:16
+pois/wins spec 142/360 (fx50 iv5 G1 satpm25_pop) 16:36:50
+pois/wins spec 143/360 (fx50 iv5 G3 satpm25_area) 16:38:35
+pois/wins spec 144/360 (fx50 iv5 G3 satpm25_pop) 16:40:19
+pois/wins spec 145/360 (fx50 iv5 G4 satpm25_area) 16:42:03
+pois/wins spec 146/360 (fx50 iv5 G4 satpm25_pop) 16:43:36
+pois/wins spec 147/360 (fx50 iv5 G5 satpm25_area) 16:44:44
+pois/wins spec 148/360 (fx50 iv5 G5 satpm25_pop) 16:45:55
+pois/wins spec 149/360 (fx50 iv5 G6 satpm25_area) 16:47:04
+pois/wins spec 150/360 (fx50 iv5 G6 satpm25_pop) 16:48:15
+pois/wins spec 151/360 (cl50 iv1 G1 satpm25_area) 16:49:22
+pois/wins spec 152/360 (cl50 iv1 G1 satpm25_pop) 16:50:19
+pois/wins spec 153/360 (cl50 iv1 G3 satpm25_area) 16:51:34
+pois/wins spec 154/360 (cl50 iv1 G3 satpm25_pop) 16:52:42
+pois/wins spec 155/360 (cl50 iv1 G4 satpm25_area) 16:53:47
+pois/wins spec 156/360 (cl50 iv1 G4 satpm25_pop) 16:54:57
+pois/wins spec 157/360 (cl50 iv1 G5 satpm25_area) 16:56:27
+pois/wins spec 158/360 (cl50 iv1 G5 satpm25_pop) 16:57:44
+pois/wins spec 159/360 (cl50 iv1 G6 satpm25_area) 16:59:03
+pois/wins spec 160/360 (cl50 iv1 G6 satpm25_pop) 17:00:22
+pois/wins spec 161/360 (cl50 iv2 G1 satpm25_area) 17:01:26
+pois/wins spec 162/360 (cl50 iv2 G1 satpm25_pop) 17:02:21
+pois/wins spec 163/360 (cl50 iv2 G3 satpm25_area) 17:03:31
+pois/wins spec 164/360 (cl50 iv2 G3 satpm25_pop) 17:04:46
+pois/wins spec 165/360 (cl50 iv2 G4 satpm25_area) 17:05:42
+pois/wins spec 166/360 (cl50 iv2 G4 satpm25_pop) 17:06:37
+pois/wins spec 167/360 (cl50 iv2 G5 satpm25_area) 17:07:31
+pois/wins spec 168/360 (cl50 iv2 G5 satpm25_pop) 17:08:29
+pois/wins spec 169/360 (cl50 iv2 G6 satpm25_area) 17:09:21
+pois/wins spec 170/360 (cl50 iv2 G6 satpm25_pop) 17:10:13
+pois/wins spec 171/360 (cl50 iv3 G1 satpm25_area) 17:11:01
+pois/wins spec 172/360 (cl50 iv3 G1 satpm25_pop) 17:11:48
+pois/wins spec 173/360 (cl50 iv3 G3 satpm25_area) 17:13:04
+pois/wins spec 174/360 (cl50 iv3 G3 satpm25_pop) 17:14:14
+pois/wins spec 175/360 (cl50 iv3 G4 satpm25_area) 17:15:23
+pois/wins spec 176/360 (cl50 iv3 G4 satpm25_pop) 17:16:39
+pois/wins spec 177/360 (cl50 iv3 G5 satpm25_area) 17:17:48
+pois/wins spec 178/360 (cl50 iv3 G5 satpm25_pop) 17:18:56
+pois/wins spec 179/360 (cl50 iv3 G6 satpm25_area) 17:19:57
+pois/wins spec 180/360 (cl50 iv3 G6 satpm25_pop) 17:20:56
+pois/wins spec 181/360 (cl50 iv4 G1 satpm25_area) 17:21:53
+pois/wins spec 182/360 (cl50 iv4 G1 satpm25_pop) 17:23:01
+pois/wins spec 183/360 (cl50 iv4 G3 satpm25_area) 17:24:18
+pois/wins spec 184/360 (cl50 iv4 G3 satpm25_pop) 17:25:37
+pois/wins spec 185/360 (cl50 iv4 G4 satpm25_area) 17:26:46
+pois/wins spec 186/360 (cl50 iv4 G4 satpm25_pop) 17:27:44
+pois/wins spec 187/360 (cl50 iv4 G5 satpm25_area) 17:28:38
+pois/wins spec 188/360 (cl50 iv4 G5 satpm25_pop) 17:29:32
+pois/wins spec 189/360 (cl50 iv4 G6 satpm25_area) 17:30:24
+pois/wins spec 190/360 (cl50 iv4 G6 satpm25_pop) 17:31:19
+pois/wins spec 191/360 (cl50 iv5 G1 satpm25_area) 17:32:06
+pois/wins spec 192/360 (cl50 iv5 G1 satpm25_pop) 17:32:53
+pois/wins spec 193/360 (cl50 iv5 G3 satpm25_area) 17:33:55
+pois/wins spec 194/360 (cl50 iv5 G3 satpm25_pop) 17:35:02
+pois/wins spec 195/360 (cl50 iv5 G4 satpm25_area) 17:35:54
+pois/wins spec 196/360 (cl50 iv5 G4 satpm25_pop) 17:36:49
+pois/wins spec 197/360 (cl50 iv5 G5 satpm25_area) 17:37:39
+pois/wins spec 198/360 (cl50 iv5 G5 satpm25_pop) 17:38:28
+pois/wins spec 199/360 (cl50 iv5 G6 satpm25_area) 17:39:19
+pois/wins spec 200/360 (cl50 iv5 G6 satpm25_pop) 17:40:09
+pois/wins spec 201/360 (sh50 iv1 G1 satpm25_area) 17:40:56
+pois/wins spec 202/360 (sh50 iv1 G1 satpm25_pop) 17:41:47
+pois/wins spec 203/360 (sh50 iv1 G3 satpm25_area) 17:42:44
+pois/wins spec 204/360 (sh50 iv1 G3 satpm25_pop) 17:43:41
+pois/wins spec 205/360 (sh50 iv1 G4 satpm25_area) 17:44:33
+pois/wins spec 206/360 (sh50 iv1 G4 satpm25_pop) 17:45:25
+pois/wins spec 207/360 (sh50 iv1 G5 satpm25_area) 17:46:14
+pois/wins spec 208/360 (sh50 iv1 G5 satpm25_pop) 17:47:05
+pois/wins spec 209/360 (sh50 iv1 G6 satpm25_area) 17:47:56
+pois/wins spec 210/360 (sh50 iv1 G6 satpm25_pop) 17:48:47
+pois/wins spec 211/360 (sh50 iv2 G1 satpm25_area) 17:49:32
+pois/wins spec 212/360 (sh50 iv2 G1 satpm25_pop) 17:50:17
+pois/wins spec 213/360 (sh50 iv2 G3 satpm25_area) 17:51:17
+pois/wins spec 214/360 (sh50 iv2 G3 satpm25_pop) 17:52:16
+pois/wins spec 215/360 (sh50 iv2 G4 satpm25_area) 17:53:10
+pois/wins spec 216/360 (sh50 iv2 G4 satpm25_pop) 17:54:04
+pois/wins spec 217/360 (sh50 iv2 G5 satpm25_area) 17:54:56
+pois/wins spec 218/360 (sh50 iv2 G5 satpm25_pop) 17:55:47
+pois/wins spec 219/360 (sh50 iv2 G6 satpm25_area) 17:56:39
+pois/wins spec 220/360 (sh50 iv2 G6 satpm25_pop) 17:57:30
+pois/wins spec 221/360 (sh50 iv3 G1 satpm25_area) 17:58:16
+pois/wins spec 222/360 (sh50 iv3 G1 satpm25_pop) 17:59:02
+pois/wins spec 223/360 (sh50 iv3 G3 satpm25_area) 17:59:59
+pois/wins spec 224/360 (sh50 iv3 G3 satpm25_pop) 18:00:59
+pois/wins spec 225/360 (sh50 iv3 G4 satpm25_area) 18:01:57
+pois/wins spec 226/360 (sh50 iv3 G4 satpm25_pop) 18:02:51
+pois/wins spec 227/360 (sh50 iv3 G5 satpm25_area) 18:03:52
+pois/wins spec 228/360 (sh50 iv3 G5 satpm25_pop) 18:04:47
+pois/wins spec 229/360 (sh50 iv3 G6 satpm25_area) 18:05:38
+pois/wins spec 230/360 (sh50 iv3 G6 satpm25_pop) 18:06:29
+pois/wins spec 231/360 (sh50 iv4 G1 satpm25_area) 18:07:17
+pois/wins spec 232/360 (sh50 iv4 G1 satpm25_pop) 18:08:05
+pois/wins spec 233/360 (sh50 iv4 G3 satpm25_area) 18:09:01
+pois/wins spec 234/360 (sh50 iv4 G3 satpm25_pop) 18:09:58
+pois/wins spec 235/360 (sh50 iv4 G4 satpm25_area) 18:10:49
+pois/wins spec 236/360 (sh50 iv4 G4 satpm25_pop) 18:11:44
+pois/wins spec 237/360 (sh50 iv4 G5 satpm25_area) 18:12:34
+pois/wins spec 238/360 (sh50 iv4 G5 satpm25_pop) 18:13:23
+pois/wins spec 239/360 (sh50 iv4 G6 satpm25_area) 18:14:14
+pois/wins spec 240/360 (sh50 iv4 G6 satpm25_pop) 18:15:05
+pois/wins spec 241/360 (sh50 iv5 G1 satpm25_area) 18:15:50
+pois/wins spec 242/360 (sh50 iv5 G1 satpm25_pop) 18:16:38
+pois/wins spec 243/360 (sh50 iv5 G3 satpm25_area) 18:17:37
+pois/wins spec 244/360 (sh50 iv5 G3 satpm25_pop) 18:18:35
+pois/wins spec 245/360 (sh50 iv5 G4 satpm25_area) 18:19:27
+pois/wins spec 246/360 (sh50 iv5 G4 satpm25_pop) 18:20:19
+pois/wins spec 247/360 (sh50 iv5 G5 satpm25_area) 18:21:11
+pois/wins spec 248/360 (sh50 iv5 G5 satpm25_pop) 18:21:47
+pois/wins spec 249/360 (sh50 iv5 G6 satpm25_area) 18:22:24
+pois/wins spec 250/360 (sh50 iv5 G6 satpm25_pop) 18:23:03
+pois/wins spec 251/360 (idw100 iv1 G1 satpm25_area) 18:23:40
+pois/wins spec 252/360 (idw100 iv1 G1 satpm25_pop) 18:24:17
+pois/wins spec 253/360 (idw100 iv1 G3 satpm25_area) 18:25:03
+pois/wins spec 254/360 (idw100 iv1 G3 satpm25_pop) 18:25:49
+pois/wins spec 255/360 (idw100 iv1 G4 satpm25_area) 18:26:34
+pois/wins spec 256/360 (idw100 iv1 G4 satpm25_pop) 18:27:16
+pois/wins spec 257/360 (idw100 iv1 G5 satpm25_area) 18:27:56
+pois/wins spec 258/360 (idw100 iv1 G5 satpm25_pop) 18:28:37
+pois/wins spec 259/360 (idw100 iv1 G6 satpm25_area) 18:29:16
+pois/wins spec 260/360 (idw100 iv1 G6 satpm25_pop) 18:29:57
+pois/wins spec 261/360 (idw100 iv2 G1 satpm25_area) 18:30:34
+pois/wins spec 262/360 (idw100 iv2 G1 satpm25_pop) 18:31:13
+pois/wins spec 263/360 (idw100 iv2 G3 satpm25_area) 18:31:58
+pois/wins spec 264/360 (idw100 iv2 G3 satpm25_pop) 18:32:45
+pois/wins spec 265/360 (idw100 iv2 G4 satpm25_area) 18:33:27
+pois/wins spec 266/360 (idw100 iv2 G4 satpm25_pop) 18:34:09
+pois/wins spec 267/360 (idw100 iv2 G5 satpm25_area) 18:34:48
+pois/wins spec 268/360 (idw100 iv2 G5 satpm25_pop) 18:35:28
+pois/wins spec 269/360 (idw100 iv2 G6 satpm25_area) 18:36:07
+pois/wins spec 270/360 (idw100 iv2 G6 satpm25_pop) 18:36:51
+pois/wins spec 271/360 (idw100 iv3 G1 satpm25_area) 18:37:30
+pois/wins spec 272/360 (idw100 iv3 G1 satpm25_pop) 18:38:06
+pois/wins spec 273/360 (idw100 iv3 G3 satpm25_area) 18:38:52
+pois/wins spec 274/360 (idw100 iv3 G3 satpm25_pop) 18:39:38
+pois/wins spec 275/360 (idw100 iv3 G4 satpm25_area) 18:40:21
+pois/wins spec 276/360 (idw100 iv3 G4 satpm25_pop) 18:41:02
+pois/wins spec 277/360 (idw100 iv3 G5 satpm25_area) 18:41:46
+pois/wins spec 278/360 (idw100 iv3 G5 satpm25_pop) 18:42:26
+pois/wins spec 279/360 (idw100 iv3 G6 satpm25_area) 18:43:05
+pois/wins spec 280/360 (idw100 iv3 G6 satpm25_pop) 18:43:45
+pois/wins spec 281/360 (idw100 iv4 G1 satpm25_area) 18:44:22
+pois/wins spec 282/360 (idw100 iv4 G1 satpm25_pop) 18:44:59
+pois/wins spec 283/360 (idw100 iv4 G3 satpm25_area) 18:45:46
+pois/wins spec 284/360 (idw100 iv4 G3 satpm25_pop) 18:46:32
+pois/wins spec 285/360 (idw100 iv4 G4 satpm25_area) 18:47:14
+pois/wins spec 286/360 (idw100 iv4 G4 satpm25_pop) 18:47:56
+pois/wins spec 287/360 (idw100 iv4 G5 satpm25_area) 18:48:37
+pois/wins spec 288/360 (idw100 iv4 G5 satpm25_pop) 18:49:15
+pois/wins spec 289/360 (idw100 iv4 G6 satpm25_area) 18:49:55
+pois/wins spec 290/360 (idw100 iv4 G6 satpm25_pop) 18:50:35
+pois/wins spec 291/360 (idw100 iv5 G1 satpm25_area) 18:51:13
+pois/wins spec 292/360 (idw100 iv5 G1 satpm25_pop) 18:51:50
+pois/wins spec 293/360 (idw100 iv5 G3 satpm25_area) 18:52:37
+pois/wins spec 294/360 (idw100 iv5 G3 satpm25_pop) 18:53:23
+pois/wins spec 295/360 (idw100 iv5 G4 satpm25_area) 18:54:05
+pois/wins spec 296/360 (idw100 iv5 G4 satpm25_pop) 18:54:47
+pois/wins spec 297/360 (idw100 iv5 G5 satpm25_area) 18:55:26
+pois/wins spec 298/360 (idw100 iv5 G5 satpm25_pop) 18:56:06
+pois/wins spec 299/360 (idw100 iv5 G6 satpm25_area) 18:56:47
+pois/wins spec 300/360 (idw100 iv5 G6 satpm25_pop) 18:57:26
+pois/wins spec 301/360 (tot50 iv1 G1 satpm25_area) 18:58:02
+pois/wins spec 302/360 (tot50 iv1 G1 satpm25_pop) 18:58:39
+pois/wins spec 303/360 (tot50 iv1 G3 satpm25_area) 18:59:25
+pois/wins spec 304/360 (tot50 iv1 G3 satpm25_pop) 19:00:10
+pois/wins spec 305/360 (tot50 iv1 G4 satpm25_area) 19:00:55
+pois/wins spec 306/360 (tot50 iv1 G4 satpm25_pop) 19:01:40
+pois/wins spec 307/360 (tot50 iv1 G5 satpm25_area) 19:02:20
+pois/wins spec 308/360 (tot50 iv1 G5 satpm25_pop) 19:03:01
+pois/wins spec 309/360 (tot50 iv1 G6 satpm25_area) 19:03:40
+pois/wins spec 310/360 (tot50 iv1 G6 satpm25_pop) 19:04:20
+pois/wins spec 311/360 (tot50 iv2 G1 satpm25_area) 19:04:56
+pois/wins spec 312/360 (tot50 iv2 G1 satpm25_pop) 19:05:33
+pois/wins spec 313/360 (tot50 iv2 G3 satpm25_area) 19:06:20
+pois/wins spec 314/360 (tot50 iv2 G3 satpm25_pop) 19:07:07
+pois/wins spec 315/360 (tot50 iv2 G4 satpm25_area) 19:07:51
+pois/wins spec 316/360 (tot50 iv2 G4 satpm25_pop) 19:08:32
+pois/wins spec 317/360 (tot50 iv2 G5 satpm25_area) 19:09:12
+pois/wins spec 318/360 (tot50 iv2 G5 satpm25_pop) 19:09:51
+pois/wins spec 319/360 (tot50 iv2 G6 satpm25_area) 19:10:30
+pois/wins spec 320/360 (tot50 iv2 G6 satpm25_pop) 19:11:10
+pois/wins spec 321/360 (tot50 iv3 G1 satpm25_area) 19:11:48
+pois/wins spec 322/360 (tot50 iv3 G1 satpm25_pop) 19:12:24
+pois/wins spec 323/360 (tot50 iv3 G3 satpm25_area) 19:13:10
+pois/wins spec 324/360 (tot50 iv3 G3 satpm25_pop) 19:13:56
+pois/wins spec 325/360 (tot50 iv3 G4 satpm25_area) 19:14:38
+pois/wins spec 326/360 (tot50 iv3 G4 satpm25_pop) 19:15:19
+pois/wins spec 327/360 (tot50 iv3 G5 satpm25_area) 19:15:58
+pois/wins spec 328/360 (tot50 iv3 G5 satpm25_pop) 19:16:38
+pois/wins spec 329/360 (tot50 iv3 G6 satpm25_area) 19:17:18
+pois/wins spec 330/360 (tot50 iv3 G6 satpm25_pop) 19:17:57
+pois/wins spec 331/360 (idwtot100 iv1 G1 satpm25_area) 19:18:33
+pois/wins spec 332/360 (idwtot100 iv1 G1 satpm25_pop) 19:19:09
+pois/wins spec 333/360 (idwtot100 iv1 G3 satpm25_area) 19:19:56
+pois/wins spec 334/360 (idwtot100 iv1 G3 satpm25_pop) 19:20:41
+pois/wins spec 335/360 (idwtot100 iv1 G4 satpm25_area) 19:21:24
+pois/wins spec 336/360 (idwtot100 iv1 G4 satpm25_pop) 19:22:06
+pois/wins spec 337/360 (idwtot100 iv1 G5 satpm25_area) 19:22:46
+pois/wins spec 338/360 (idwtot100 iv1 G5 satpm25_pop) 19:23:25
+pois/wins spec 339/360 (idwtot100 iv1 G6 satpm25_area) 19:24:04
+pois/wins spec 340/360 (idwtot100 iv1 G6 satpm25_pop) 19:24:43
+pois/wins spec 341/360 (idwtot100 iv2 G1 satpm25_area) 19:25:19
+pois/wins spec 342/360 (idwtot100 iv2 G1 satpm25_pop) 19:25:54
+pois/wins spec 343/360 (idwtot100 iv2 G3 satpm25_area) 19:26:40
+pois/wins spec 344/360 (idwtot100 iv2 G3 satpm25_pop) 19:27:27
+pois/wins spec 345/360 (idwtot100 iv2 G4 satpm25_area) 19:28:08
+pois/wins spec 346/360 (idwtot100 iv2 G4 satpm25_pop) 19:28:48
+pois/wins spec 347/360 (idwtot100 iv2 G5 satpm25_area) 19:29:28
+pois/wins spec 348/360 (idwtot100 iv2 G5 satpm25_pop) 19:30:08
+pois/wins spec 349/360 (idwtot100 iv2 G6 satpm25_area) 19:30:47
+pois/wins spec 350/360 (idwtot100 iv2 G6 satpm25_pop) 19:31:28
+pois/wins spec 351/360 (idwtot100 iv3 G1 satpm25_area) 19:32:05
+pois/wins spec 352/360 (idwtot100 iv3 G1 satpm25_pop) 19:32:41
+pois/wins spec 353/360 (idwtot100 iv3 G3 satpm25_area) 19:33:23
+pois/wins spec 354/360 (idwtot100 iv3 G3 satpm25_pop) 19:34:04
+pois/wins spec 355/360 (idwtot100 iv3 G4 satpm25_area) 19:34:40
+pois/wins spec 356/360 (idwtot100 iv3 G4 satpm25_pop) 19:35:16
+pois/wins spec 357/360 (idwtot100 iv3 G5 satpm25_area) 19:35:51
+pois/wins spec 358/360 (idwtot100 iv3 G5 satpm25_pop) 19:36:27
+pois/wins spec 359/360 (idwtot100 iv3 G6 satpm25_area) 19:37:03
+pois/wins spec 360/360 (idwtot100 iv3 G6 satpm25_pop) 19:37:39
+
+. 
+. postclose `pf'
+
+. 
+. 
+. ///// 6. Local N-identity check and export /////
+> 
+. use "$outdir/satpm25_master_`est'_`samp'.dta", clear
+
+. gen sig05 = (pval<0.05) if !missing(pval)
+
+. gen pos   = (coef>0)    if !missing(coef)
+
+. 
+. di as result _n "=== N-IDENTITY CHECK within `est'/`samp' ==="
+
+=== N-IDENTITY CHECK within pois/wins ===
+
+. qui sum nobs, detail
+
+. local modeN = r(p50)
+
+. gen byte n_flag = (nobs != `modeN') if !missing(nobs)
+
+. di "  modal N = `modeN'"
+  modal N = 27368
+
+. count if n_flag==1
+  0
+
+. di "  cells deviating from modal N: " r(N) " of " _N
+  cells deviating from modal N: 0 of 2880
+
+. if r(N)>0 {
+.         di as error "  >>> N DIFFERS IN SOME CELLS - listing families/FE invo
+> lved <<<"
+.         table (family) (fe_set) if n_flag==1, statistic(frequency)
+. }
+
+. count if missing(nobs)
+  0
+
+. di "  cells that failed to estimate: " r(N)
+  cells that failed to estimate: 0
+
+. 
+. save "$outdir/satpm25_master_`est'_`samp'.dta", replace
+file C:\Users\PABLOORD\OneDrive - Inter-American Development Bank
+    Group\Documents\30_Papers\EDE - Air pollution and
+    health\Code\02_analysis\01_main_regressions/satpm25_master_pois_wins.dta
+    saved
+
+. export delimited using "$outdir/satpm25_master_`est'_`samp'.csv", replace
+(file C:\Users\PABLOORD\OneDrive - Inter-American Development Bank
+    Group\Documents\30_Papers\EDE - Air pollution and
+    health\Code\02_analysis\01_main_regressions/satpm25_master_pois_wins.csv
+    not found)
+file C:\Users\PABLOORD\OneDrive - Inter-American Development Bank Group\Documen
+> ts\30_Papers\EDE - Air pollution and health\Code\02_analysis\01_main_regressi
+> ons/satpm25_master_pois_wins.csv saved
+
+. di as result _n "DONE `est'/`samp': `=_N' rows. started `t0', finished " c(cu
+> rrent_time)
+
+DONE pois/wins: 2880 rows. started 13:30:43, finished 19:37:39
+
+. 
+end of do-file
+
+. 
+end of do-file

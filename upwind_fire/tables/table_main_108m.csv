@@ -1,0 +1,61 @@
+reg,row,band,fe,b,se,N,sig_same_sign_of_5,p
+FS,First stage: upwind,50–150 km,Muni + YM,-0.0125273637839773,0.0174310940052161,119947,0.0,
+FS,First stage: upwind,50–150 km,Muni + Dept×YM,-0.103414545968149,0.0250238026732974,119733,5.0,
+FS,First stage: upwind,50–150 km,Muni×CalMonth + YM,-0.0035083288669614,0.0223642042607042,119947,0.0,
+FS,First stage: upwind,50–150 km,Muni×CalMonth + Dept×YM,-0.0454891873427807,0.0234426746670596,119733,3.0,
+FS,First stage: upwind,150–400 km,Muni + YM,0.0053337600961168,0.0033463646883266,119947,2.0,
+FS,First stage: upwind,150–400 km,Muni + Dept×YM,0.0083039455732659,0.003739346907234,119733,5.0,
+FS,First stage: upwind,150–400 km,Muni×CalMonth + YM,0.0135539981990227,0.0023882604228925,119947,5.0,
+FS,First stage: upwind,150–400 km,Muni×CalMonth + Dept×YM,0.0127997237724743,0.0033377354608111,119733,5.0,
+FS,First stage: upwind,"400–1,000 km",Muni + YM,0.0221113803350935,0.0011747918021273,119947,5.0,
+FS,First stage: upwind,"400–1,000 km",Muni + Dept×YM,0.0203398095434025,0.0014346708674825,119733,5.0,
+FS,First stage: upwind,"400–1,000 km",Muni×CalMonth + YM,0.0129413084687597,0.0008799343910369,119947,5.0,
+FS,First stage: upwind,"400–1,000 km",Muni×CalMonth + Dept×YM,0.0139066955742395,0.0010274995851265,119733,5.0,
+FS,First stage: upwind,joint F,Muni + YM,142.6378341603054,,119947,,2.83531312234e-78
+FS,First stage: upwind,joint F,Muni + Dept×YM,74.327983577738,,119733,,7.7267228631299995e-44
+FS,First stage: upwind,joint F,Muni×CalMonth + YM,89.90664412601798,,119947,,3.9377062805699995e-52
+FS,First stage: upwind,joint F,Muni×CalMonth + Dept×YM,62.02930965425627,,119733,,4.25005039577e-37
+JT,Joint: upwind,50–150 km,Muni + YM,0.078194215114367,0.0127805426637818,119947,5.0,
+JT,Joint: upwind,50–150 km,Muni + Dept×YM,0.0360270936461912,0.0168709052460346,119733,5.0,
+JT,Joint: upwind,50–150 km,Muni×CalMonth + YM,0.0554832596919887,0.0175223436169362,119947,5.0,
+JT,Joint: upwind,50–150 km,Muni×CalMonth + Dept×YM,0.0786019472606094,0.0212278075444035,119733,5.0,
+JT,Joint: upwind,150–400 km,Muni + YM,0.0206091618909814,0.0032257943167621,119947,5.0,
+JT,Joint: upwind,150–400 km,Muni + Dept×YM,0.0179443048831732,0.0040186110564613,119733,5.0,
+JT,Joint: upwind,150–400 km,Muni×CalMonth + YM,0.0284991914680127,0.002129345833538,119947,5.0,
+JT,Joint: upwind,150–400 km,Muni×CalMonth + Dept×YM,0.0237266856421296,0.0030775706406895,119733,5.0,
+JT,Joint: upwind,"400–1,000 km",Muni + YM,0.024205620087292,0.0009302622883109,119947,5.0,
+JT,Joint: upwind,"400–1,000 km",Muni + Dept×YM,0.0254232954748393,0.0022434183232322,119733,5.0,
+JT,Joint: upwind,"400–1,000 km",Muni×CalMonth + YM,0.0120911715492114,0.0006715509456614,119947,5.0,
+JT,Joint: upwind,"400–1,000 km",Muni×CalMonth + Dept×YM,0.0070277116850367,0.0015104072738681,119733,5.0,
+JT,Joint: downwind (placebo),50–150 km,Muni + YM,0.1275960059926287,0.0189278746218983,119947,5.0,
+JT,Joint: downwind (placebo),50–150 km,Muni + Dept×YM,0.175239433187403,0.0245009617560524,119733,5.0,
+JT,Joint: downwind (placebo),50–150 km,Muni×CalMonth + YM,0.069100568178485,0.0183082906407169,119947,5.0,
+JT,Joint: downwind (placebo),50–150 km,Muni×CalMonth + Dept×YM,0.1129543950245649,0.0234491764651399,119733,5.0,
+JT,Joint: downwind (placebo),150–400 km,Muni + YM,-0.0037897519674442,0.0020054453990452,119947,0.0,
+JT,Joint: downwind (placebo),150–400 km,Muni + Dept×YM,-0.0139971097607358,0.0043643532070822,119733,5.0,
+JT,Joint: downwind (placebo),150–400 km,Muni×CalMonth + YM,-0.0037488035269027,0.0018792351951242,119947,4.0,
+JT,Joint: downwind (placebo),150–400 km,Muni×CalMonth + Dept×YM,-0.0172724715836345,0.0039652344157195,119733,5.0,
+JT,Joint: downwind (placebo),"400–1,000 km",Muni + YM,-0.0010317012685726,0.0011330072317024,119947,0.0,
+JT,Joint: downwind (placebo),"400–1,000 km",Muni + Dept×YM,0.0036543621975215,0.0020250167467077,119733,0.0,
+JT,Joint: downwind (placebo),"400–1,000 km",Muni×CalMonth + YM,-0.0042735624649973,0.0009014662641383,119947,5.0,
+JT,Joint: downwind (placebo),"400–1,000 km",Muni×CalMonth + Dept×YM,-0.0089894660658374,0.0013514201048499,119733,5.0,
+JT,Joint: downwind (placebo),joint F,Muni + YM,16.82623988360578,,119947,,1.07418587501e-10
+JT,Joint: downwind (placebo),joint F,Muni + Dept×YM,20.28584683926364,,119733,,8.35452761235e-13
+JT,Joint: downwind (placebo),joint F,Muni×CalMonth + YM,14.16123624978055,,119947,,4.60858100927e-09
+JT,Joint: downwind (placebo),joint F,Muni×CalMonth + Dept×YM,24.93540903338469,,119733,,1.28001481759e-15
+LD,Lead: next month's upwind (placebo),50–150 km,Muni + YM,0.0209914155843361,0.0099478251555666,119947,1.0,
+LD,Lead: next month's upwind (placebo),50–150 km,Muni + Dept×YM,0.0157574127679851,0.0102280988233978,119733,2.0,
+LD,Lead: next month's upwind (placebo),50–150 km,Muni×CalMonth + YM,-0.009377703786645,0.0082748081200341,119947,0.0,
+LD,Lead: next month's upwind (placebo),50–150 km,Muni×CalMonth + Dept×YM,0.0137101474416752,0.0112728021131966,119733,0.0,
+LD,Lead: next month's upwind (placebo),150–400 km,Muni + YM,-0.0097820130849433,0.0020233262638644,119947,5.0,
+LD,Lead: next month's upwind (placebo),150–400 km,Muni + Dept×YM,-0.0027238530435527,0.0020572547499335,119733,0.0,
+LD,Lead: next month's upwind (placebo),150–400 km,Muni×CalMonth + YM,-0.0010135200352139,0.0016313152453797,119947,0.0,
+LD,Lead: next month's upwind (placebo),150–400 km,Muni×CalMonth + Dept×YM,0.002619783284665,0.0017699404488817,119733,0.0,
+LD,Lead: next month's upwind (placebo),"400–1,000 km",Muni + YM,0.0029951935595224,0.0007360831719067,119947,5.0,
+LD,Lead: next month's upwind (placebo),"400–1,000 km",Muni + Dept×YM,0.0034156336444996,0.000981831143416,119733,4.0,
+LD,Lead: next month's upwind (placebo),"400–1,000 km",Muni×CalMonth + YM,-0.0015804066297456,0.0006549282853496,119947,5.0,
+LD,Lead: next month's upwind (placebo),"400–1,000 km",Muni×CalMonth + Dept×YM,0.0007481210959175,0.0007473567515284,119733,0.0,
+LD,Lead: next month's upwind (placebo),joint F,Muni + YM,13.26598808922362,,119947,,1.63331682e-08
+LD,Lead: next month's upwind (placebo),joint F,Muni + Dept×YM,6.055618388331037,,119733,,0.0004338581607718
+LD,Lead: next month's upwind (placebo),joint F,Muni×CalMonth + YM,3.802602364925074,,119947,,0.0099525292077672
+LD,Lead: next month's upwind (placebo),joint F,Muni×CalMonth + Dept×YM,1.515983111679263,,119733,,0.2086839463554873

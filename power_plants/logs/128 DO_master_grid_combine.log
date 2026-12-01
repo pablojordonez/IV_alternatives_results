@@ -1,0 +1,464 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user 12-core network, expiring  5 Jan 2027
+Serial number: 501909305473
+  Licensed to: IDB
+               Inter-American Development Bank
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do "128 DO_master_grid_combine.do" 
+
+. /* ////////////////////////////////////////////////////////////////////////
+> Combine the four master-grid jobs from script 127 and run the sample-identity
+> checks.
+> 
+> Inputs : satpm25_master_{sls,pois}_{raw,wins}.dta
+> Output : satpm25_master_grid.dta / .csv          (all cells)
+>          satpm25_master_grid_summary.csv         (collapsed)
+> 
+> WHAT THIS DOES
+>  1. Appends the four jobs.
+>  2. Fills Hansen J on the Poisson rows from the matching 2SLS rows. Script 12
+> 7
+>     deliberately does not re-estimate it in the Poisson job: the overidentifi
+> -
+>     cation test belongs to the LINEAR IV model, and the Poisson control funct
+> ion
+>     uses that same linear first stage and the same sample, so the value is
+>     identical by construction. The merge is on sample + spec_id + outcome and
+>     asserts that family, iv_set, fe_set and pm_measure agree on both sides.
+>  3. CONDITION 7 - forced sample identity. Asserts that N is constant across a
+> ll
+>     specifications within each sample definition, and flags every cell that
+>     deviates rather than silently tolerating it.
+>  4. Writes the combined file and a collapsed summary.
+> 
+> Created: 2026-09-10
+> ///////////////////////////////////////////////////////////////////////// */
+. 
+. clear all
+
+. set more off
+
+. global outdir "C:\Users\PABLOORD\OneDrive - Inter-American Development Bank G
+> roup\Documents\30_Papers\EDE - Air pollution and health\Code\02_analysis\01_m
+> ain_regressions"
+
+. 
+. 
+. ///// 1. Append the four jobs /////
+> 
+. clear
+
+. tempfile all
+
+. local first = 1
+
+. foreach e in sls pois {
+  2. foreach s in raw wins {
+  3. foreach t in base new {
+  4.         capture confirm file "$outdir/satpm25_master_`e'_`s'_`t'.dta"
+  5.         if _rc {
+  6.                 di as error "MISSING: satpm25_master_`e'_`s'_`t'.dta"
+  7.                 continue
+  8.         }
+  9.         preserve
+ 10.         use "$outdir/satpm25_master_`e'_`s'_`t'.dta", clear
+ 11.         di as text "  `e'/`s'/`t': " _N " rows"
+ 12.         if `first' {
+ 13.                 save `all', replace
+ 14.                 local first = 0
+ 15.         }
+ 16.         else {
+ 17.                 append using `all'
+ 18.                 save `all', replace
+ 19.         }
+ 20.         restore
+ 21. }
+ 22. }
+ 23. }
+  sls/raw/base: 2880 rows
+(file C:\Users\PABLOORD\AppData\Local\Temp\ST_8054_000001.tmp not found)
+file C:\Users\PABLOORD\AppData\Local\Temp\ST_8054_000001.tmp saved as .dta
+    format
+  sls/raw/new: 640 rows
+file C:\Users\PABLOORD\AppData\Local\Temp\ST_8054_000001.tmp saved as .dta
+    format
+  sls/wins/base: 2880 rows
+file C:\Users\PABLOORD\AppData\Local\Temp\ST_8054_000001.tmp saved as .dta
+    format
+  sls/wins/new: 640 rows
+file C:\Users\PABLOORD\AppData\Local\Temp\ST_8054_000001.tmp saved as .dta
+    format
+  pois/raw/base: 2880 rows
+file C:\Users\PABLOORD\AppData\Local\Temp\ST_8054_000001.tmp saved as .dta
+    format
+  pois/raw/new: 640 rows
+file C:\Users\PABLOORD\AppData\Local\Temp\ST_8054_000001.tmp saved as .dta
+    format
+  pois/wins/base: 2880 rows
+file C:\Users\PABLOORD\AppData\Local\Temp\ST_8054_000001.tmp saved as .dta
+    format
+  pois/wins/new: 640 rows
+file C:\Users\PABLOORD\AppData\Local\Temp\ST_8054_000001.tmp saved as .dta
+    format
+
+. use `all', clear
+
+. di as result "combined rows: " _N
+combined rows: 14080
+
+. tab estimator sample
+
+           |        sample
+ estimator |       raw       wins |     Total
+-----------+----------------------+----------
+      pois |     3,520      3,520 |     7,040 
+       sls |     3,520      3,520 |     7,040 
+-----------+----------------------+----------
+     Total |     7,040      7,040 |    14,080 
+
+. 
+. 
+. ///// 2. Fill Hansen J on the Poisson rows from the 2SLS rows /////
+> 
+. preserve
+
+. keep if estimator=="sls"
+(7,040 observations deleted)
+
+. keep sample spec_id outcome family iv_set fe_set pm_measure hansenj hansendf 
+> hansenp
+
+. rename (family iv_set fe_set pm_measure hansenj hansendf hansenp) ///
+>        (s_family s_iv_set s_fe_set s_pm hansenj_s hansendf_s hansenp_s)
+
+. tempfile sj
+
+. save `sj'
+file C:\Users\PABLOORD\AppData\Local\Temp\ST_8054_00000b.tmp saved as .dta
+    format
+
+. restore
+
+. 
+. merge m:1 sample spec_id outcome using `sj', gen(mj)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            14,080  (mj==3)
+    -----------------------------------------
+
+. di as result "=== Hansen J merge ==="
+=== Hansen J merge ===
+
+. tab estimator mj
+
+           |  Matching
+           |   result
+           | from merge
+ estimator | Matched ( |     Total
+-----------+-----------+----------
+      pois |     7,040 |     7,040 
+       sls |     7,040 |     7,040 
+-----------+-----------+----------
+     Total |    14,080 |    14,080 
+
+. 
+.         // keys must agree on both sides
+. count if mj==3 & (family!=s_family | iv_set!=s_iv_set | fe_set!=s_fe_set | pm
+> _measure!=s_pm)
+  0
+
+. di "  key mismatches (must be 0): " r(N)
+  key mismatches (must be 0): 0
+
+. assert r(N)==0
+
+. 
+. replace hansenj  = hansenj_s  if estimator=="pois" & missing(hansenj)  & mj==
+> 3
+(7,040 real changes made)
+
+. replace hansendf = hansendf_s if estimator=="pois" & missing(hansendf) & mj==
+> 3
+(7,040 real changes made)
+
+. replace hansenp  = hansenp_s  if estimator=="pois" & missing(hansenp)  & mj==
+> 3
+(6,080 real changes made)
+
+. replace n_excl   = hansendf+1 if estimator=="pois" & !missing(hansendf)
+(7,040 real changes made)
+
+. drop s_family s_iv_set s_fe_set s_pm hansenj_s hansendf_s hansenp_s mj
+
+. 
+. di "  Poisson rows still missing Hansen p: "
+  Poisson rows still missing Hansen p: 
+
+. count if estimator=="pois" & missing(hansenp)
+  960
+
+. local njid = r(N)
+
+. di "  (expected > 0 only for just-identified families, where the test does no
+> t exist)"
+  (expected > 0 only for just-identified families, where the test does not exis
+> t)
+
+. if `njid' > 0 {
+.         table family if estimator=="pois" & missing(hansenp), statistic(frequ
+> ency)
+
+------------------------
+            |  Frequency
+------------+-----------
+family      |           
+  idwtot100 |        320
+  idwtot50  |        320
+  tot50     |        320
+  Total     |        960
+------------------------
+. }
+
+. 
+. 
+. ///// 3. CONDITION 7 - forced sample identity /////
+> 
+. di as result _n "================= SAMPLE-IDENTITY CHECK ================="
+
+================= SAMPLE-IDENTITY CHECK =================
+
+. 
+. cap drop estimated
+
+. cap drop n_flag
+
+. cap drop modeN
+
+. gen byte estimated = !missing(nobs)
+
+. di "cells that failed to estimate:"
+cells that failed to estimate:
+
+. count if estimated==0
+  0
+
+. local nfail = r(N)
+
+. if `nfail' > 0 {
+.         table (estimator sample) (family) if estimated==0, statistic(frequenc
+> y)
+. }
+
+. if `nfail' == 0 di as result "  none - every cell estimated"
+  none - every cell estimated
+
+. 
+.         // within each sample definition x estimator
+. gen long modeN = .
+(14,080 missing values generated)
+
+. levelsof sample, local(SS)
+`"raw"' `"wins"'
+
+. foreach s of local SS {
+  2.         foreach e in sls pois {
+  3.                 qui sum nobs if sample=="`s'" & estimator=="`e'" & estimat
+> ed, detail
+  4.                 qui replace modeN = r(p50) if sample=="`s'" & estimator=="
+> `e'"
+  5.         }
+  6. }
+
+. gen byte n_flag = (nobs != modeN) if estimated
+
+. label var n_flag "N differs from the modal N of its sample x estimator cell"
+
+. 
+. di _n "modal N by sample x estimator:"
+
+modal N by sample x estimator:
+
+. table (sample) (estimator), statistic(mean modeN) nformat(%12.0f)
+
+--------------------------------
+        |        estimator      
+        |   pois     sls   Total
+--------+-----------------------
+sample  |                       
+  raw   |  27368   27368   27368
+  wins  |  27368   27368   27368
+  Total |  27368   27368   27368
+--------------------------------
+
+. 
+. di _n "cells whose N deviates:"
+
+cells whose N deviates:
+
+. count if n_flag==1
+  0
+
+. local ndev = r(N)
+
+. di "  " `ndev' " of " _N
+  0 of 14080
+
+. if `ndev' > 0 {
+.         di as error "  >>> SAMPLE IDENTITY VIOLATED - detail follows <<<"
+.         table (family iv_label) (sample estimator) if n_flag==1, statistic(fr
+> equency)
+.         list estimator sample family iv_label fe_set pm_measure outcome nobs 
+> modeN ///
+>                 if n_flag==1, noobs sepby(estimator sample)
+. }
+
+. if `ndev' == 0 {
+.         di as result "  PASS: N is identical across every specification withi
+> n each sample x estimator."
+  PASS: N is identical across every specification within each sample x estimato
+> r.
+. }
+
+. 
+.         // cross-estimator comparison (Poisson may drop separated observation
+> s)
+. di _n "N by sample x estimator (min / max / distinct values):"
+
+N by sample x estimator (min / max / distinct values):
+
+. table (sample estimator), statistic(min nobs) statistic(max nobs) nformat(%12
+> .0f)
+
+----------------------------------------------
+              |  Minimum value   Maximum value
+--------------+-------------------------------
+sample        |                               
+  raw         |                               
+    estimator |                               
+      pois    |          27368           27368
+      sls     |          27368           27368
+      Total   |          27368           27368
+  wins        |                               
+    estimator |                               
+      pois    |          27368           27368
+      sls     |          27368           27368
+      Total   |          27368           27368
+  Total       |                               
+    estimator |                               
+      pois    |          27368           27368
+      sls     |          27368           27368
+      Total   |          27368           27368
+----------------------------------------------
+
+. qui levelsof nobs if estimated, local(NL)
+
+. di "  distinct N values across the whole grid: `: word count `NL''  ->  `NL'"
+  distinct N values across the whole grid: 1  ->  27368
+
+. 
+.         // the raw and winsorized samples must contain the same observations
+. qui sum nobs if sample=="raw" & estimator=="sls" & estimated
+
+. local nraw = r(mean)
+
+. qui sum nobs if sample=="wins" & estimator=="sls" & estimated
+
+. local nwin = r(mean)
+
+. di _n "  2SLS raw N = `nraw' | 2SLS winsorized N = `nwin'"
+
+  2SLS raw N = 27368 | 2SLS winsorized N = 27368
+
+. if `nraw'==`nwin' di as result "  PASS: winsorizing did not change the sample
+> ."
+  PASS: winsorizing did not change the sample.
+
+. if `nraw'!=`nwin' di as error  "  FAIL: winsorizing changed N."
+
+. 
+. 
+. ///// 4. Flags, save, summarize /////
+> 
+. cap drop sig05
+
+. cap drop sig10
+
+. cap drop pos
+
+. cap drop strong_iv
+
+. cap drop overid_ok
+
+. cap drop justid
+
+. cap drop endog
+
+. cap drop placebo
+
+. gen sig05     = (pval<0.05)    if !missing(pval)
+
+. gen sig10     = (pval<0.10)    if !missing(pval)
+
+. gen pos       = (coef>0)       if !missing(coef)
+
+. gen strong_iv = (kpf>=10)      if !missing(kpf)
+
+. gen overid_ok = (hansenp>0.05) if !missing(hansenp)
+(1,920 missing values generated)
+
+. gen justid    = missing(hansenp) & !missing(nobs)
+
+. gen endog     = (cf_p<0.05)    if !missing(cf_p)
+(7,040 missing values generated)
+
+. gen placebo   = (condition=="c11a")
+
+. 
+. label var sig05     "p<0.05 (Poisson rows use NAIVE SEs)"
+
+. label var strong_iv "KP rk Wald F >= 10"
+
+. label var overid_ok "Hansen J p > 0.05"
+
+. label var justid    "Just identified - Hansen J does not exist"
+
+. label var endog     "Control-function residual significant (Poisson only)"
+
+. 
+. order estimator sample family fam_label iv_set iv_label fe_set pm_measure ///
+>         outcome condition spec_id
+
+. save "$outdir/satpm25_master_grid.dta", replace
+file C:\Users\PABLOORD\OneDrive - Inter-American Development Bank
+    Group\Documents\30_Papers\EDE - Air pollution and
+    health\Code\02_analysis\01_main_regressions/satpm25_master_grid.dta saved
+
+. export delimited using "$outdir/satpm25_master_grid.csv", replace
+file C:\Users\PABLOORD\OneDrive - Inter-American Development Bank
+    Group\Documents\30_Papers\EDE - Air pollution and
+    health\Code\02_analysis\01_main_regressions/satpm25_master_grid.csv is
+    read-only; cannot be modified or erased
+r(603);
+
+end of do-file
+r(603);

@@ -1,0 +1,85 @@
+ivset,feset,outcome,coef,se,pval,kpf,jstat,jdf,jp,nobs,sig05,strong,passes_j,hard_test,WINNER
+E0 cap50 x flow+lag  (df 1),G2 PUBLISHED,ihs_tp_c10_numpat,1.4594895,.43272832,.00074418378,37.609421,.48116103,1,.48789689,16903,1,1,1,0,0
+E0 cap50 x flow+lag  (df 1),G2 PUBLISHED,ihs_tp_c10_numatten,1.4098308,.47696134,.0031179884,37.609421,1.2615941,1,.26134959,16903,1,1,1,0,0
+E0 cap50 x flow+lag  (df 1),G2 PUBLISHED,ihs_tp_c5_numpat,.69851142,.50583631,.16730848,37.609421,.034960166,1,.85167915,16903,0,1,1,0,0
+E0 cap50 x flow+lag  (df 1),G2 PUBLISHED,ihs_tp_c9_numatten,1.2584865,.44950262,.0051145181,37.609421,.22919379,1,.63212228,16903,1,1,1,0,0
+E0 cap50 x flow+lag  (df 1),G4 month#dep+year#dep,ihs_tp_c10_numpat,1.4808782,.44794101,.00094649225,36.249134,.060265854,1,.80607623,16901,1,1,1,0,0
+E0 cap50 x flow+lag  (df 1),G4 month#dep+year#dep,ihs_tp_c10_numatten,1.3836174,.495711,.0052516656,36.249134,.31853041,1,.57249218,16901,1,1,1,0,0
+E0 cap50 x flow+lag  (df 1),G4 month#dep+year#dep,ihs_tp_c5_numpat,.53422159,.51278877,.297506,36.249134,.028068606,1,.86694765,16901,0,1,1,0,0
+E0 cap50 x flow+lag  (df 1),G4 month#dep+year#dep,ihs_tp_c9_numatten,1.3873258,.46323982,.0027459548,36.249134,1.3371202,1,.24754246,16901,1,1,1,0,0
+E0 cap50 x flow+lag  (df 1),G6 month#dep+year#region,ihs_tp_c10_numpat,1.2631954,.41765556,.0024905207,37.451649,1.6461323,1,.19948615,16903,1,1,1,0,0
+E0 cap50 x flow+lag  (df 1),G6 month#dep+year#region,ihs_tp_c10_numatten,1.1795927,.47826424,.013647741,37.451649,3.6019073,1,.057713322,16903,1,1,1,0,0
+E0 cap50 x flow+lag  (df 1),G6 month#dep+year#region,ihs_tp_c5_numpat,.39597052,.53247833,.45709622,37.451649,.80987042,1,.36815855,16903,0,1,1,0,0
+E0 cap50 x flow+lag  (df 1),G6 month#dep+year#region,ihs_tp_c9_numatten,1.3333677,.4343549,.0021422699,37.451649,.00048614817,1,.98240906,16903,1,1,1,0,0
+E1 rings x flow  (df 3),G2 PUBLISHED,ihs_tp_c10_numpat,-.59708679,.42420128,.15926278,10.301243,8.5077248,3,.036605176,16903,0,1,0,0,0
+E1 rings x flow  (df 3),G2 PUBLISHED,ihs_tp_c10_numatten,-.36671606,.44266829,.40743163,10.301243,7.5397348,3,.056546241,16903,0,1,1,0,0
+E1 rings x flow  (df 3),G2 PUBLISHED,ihs_tp_c5_numpat,-.95862496,.39120707,.014268625,10.301243,3.6807237,3,.29806814,16903,1,1,1,0,0
+E1 rings x flow  (df 3),G2 PUBLISHED,ihs_tp_c9_numatten,-1.6386139,.4837876,.00070647866,10.301243,4.9466891,3,.1757427,16903,1,1,1,0,0
+E1 rings x flow  (df 3),G4 month#dep+year#dep,ihs_tp_c10_numpat,-.76711303,.40253901,.056690942,11.011607,7.3467426,3,.061629847,16901,0,1,1,0,0
+E1 rings x flow  (df 3),G4 month#dep+year#dep,ihs_tp_c10_numatten,-.50646025,.43404818,.24327922,11.011607,6.1589475,3,.10412802,16901,0,1,1,0,0
+E1 rings x flow  (df 3),G4 month#dep+year#dep,ihs_tp_c5_numpat,-1.0285447,.35933846,.0042054071,11.011607,4.5416603,3,.20860425,16901,1,1,1,0,0
+E1 rings x flow  (df 3),G4 month#dep+year#dep,ihs_tp_c9_numatten,-1.6610571,.43676355,.00014289442,11.011607,4.2662153,3,.23411554,16901,1,1,1,0,0
+E1 rings x flow  (df 3),G6 month#dep+year#region,ihs_tp_c10_numpat,-.19204728,.49939334,.7005626,9.0402632,6.2256761,3,.10113218,16903,0,0,1,0,0
+E1 rings x flow  (df 3),G6 month#dep+year#region,ihs_tp_c10_numatten,.10081953,.51779574,.84562069,9.0402632,7.4920034,3,.057764273,16903,0,0,1,0,0
+E1 rings x flow  (df 3),G6 month#dep+year#region,ihs_tp_c5_numpat,-.40051094,.52245629,.443324,9.0402632,4.4803123,3,.21405309,16903,0,0,1,0,0
+E1 rings x flow  (df 3),G6 month#dep+year#region,ihs_tp_c9_numatten,-.97203225,.57565993,.091305144,9.0402632,3.8942325,3,.27311394,16903,0,0,1,0,0
+E2 rings x flow+lag  (df 7),G2 PUBLISHED,ihs_tp_c10_numpat,.062602647,.26771489,.8151086,17.247038,24.035933,7,.0011228991,16903,0,1,0,1,0
+E2 rings x flow+lag  (df 7),G2 PUBLISHED,ihs_tp_c10_numatten,.2850177,.31086838,.35922456,17.247038,23.497868,7,.0013954588,16903,0,1,0,1,0
+E2 rings x flow+lag  (df 7),G2 PUBLISHED,ihs_tp_c5_numpat,-.21722476,.26191717,.40689829,17.247038,16.610832,7,.020085501,16903,0,1,0,1,0
+E2 rings x flow+lag  (df 7),G2 PUBLISHED,ihs_tp_c9_numatten,-.41218263,.24874669,.097511865,17.247038,30.790991,7,.000067941372,16903,0,1,0,1,0
+E2 rings x flow+lag  (df 7),G4 month#dep+year#dep,ihs_tp_c10_numpat,-.025644738,.25547612,.92004251,14.924257,25.353611,7,.00065667648,16901,0,1,0,1,0
+E2 rings x flow+lag  (df 7),G4 month#dep+year#dep,ihs_tp_c10_numatten,.18058595,.30848905,.55828649,14.924257,21.760544,7,.0027933938,16901,0,1,0,1,0
+E2 rings x flow+lag  (df 7),G4 month#dep+year#dep,ihs_tp_c5_numpat,-.26592553,.26107949,.30841115,14.924257,17.020487,7,.017264562,16901,0,1,0,1,0
+E2 rings x flow+lag  (df 7),G4 month#dep+year#dep,ihs_tp_c9_numatten,-.31981423,.24070035,.18395288,14.924257,32.453587,7,.000033459146,16901,0,1,0,1,0
+E2 rings x flow+lag  (df 7),G6 month#dep+year#region,ihs_tp_c10_numpat,.1674127,.26710168,.5308066,20.270983,11.597645,7,.11459132,16903,0,1,1,1,0
+E2 rings x flow+lag  (df 7),G6 month#dep+year#region,ihs_tp_c10_numatten,.40847784,.30863968,.18567647,20.270983,9.9864693,7,.18934153,16903,0,1,1,1,0
+E2 rings x flow+lag  (df 7),G6 month#dep+year#region,ihs_tp_c5_numpat,-.082231961,.30012378,.78408962,20.270983,6.1738076,7,.51960784,16903,0,1,1,1,0
+E2 rings x flow+lag  (df 7),G6 month#dep+year#region,ihs_tp_c9_numatten,-.059921648,.27404523,.82691801,20.270983,12.226497,7,.093352139,16903,0,1,1,1,0
+E3 cap50 x regional flows  (df 4),G2 PUBLISHED,ihs_tp_c10_numpat,.91323501,.55318373,.098764904,16.998978,9.0734901,4,.059288587,16903,0,1,1,1,0
+E3 cap50 x regional flows  (df 4),G2 PUBLISHED,ihs_tp_c10_numatten,.98161489,.5613569,.08035212,16.998978,10.238248,4,.036600068,16903,0,1,0,1,0
+E3 cap50 x regional flows  (df 4),G2 PUBLISHED,ihs_tp_c5_numpat,1.1560276,.697083,.097241051,16.998978,6.8670859,4,.14308107,16903,0,1,1,1,0
+E3 cap50 x regional flows  (df 4),G2 PUBLISHED,ihs_tp_c9_numatten,.46460617,.65087312,.47533861,16.998978,9.4109488,4,.051609572,16903,0,1,1,1,0
+E3 cap50 x regional flows  (df 4),G4 month#dep+year#dep,ihs_tp_c10_numpat,.31438449,.62852561,.61693877,15.195772,4.0089483,4,.40479621,16901,0,1,1,1,0
+E3 cap50 x regional flows  (df 4),G4 month#dep+year#dep,ihs_tp_c10_numatten,.18929447,.64138991,.76789331,15.195772,3.8756835,4,.42309162,16901,0,1,1,1,0
+E3 cap50 x regional flows  (df 4),G4 month#dep+year#dep,ihs_tp_c5_numpat,.4719255,.72006738,.51221621,15.195772,2.6545134,4,.61719733,16901,0,1,1,1,0
+E3 cap50 x regional flows  (df 4),G4 month#dep+year#dep,ihs_tp_c9_numatten,-.26402366,.75325066,.72595417,15.195772,2.4757781,4,.64897829,16901,0,1,1,1,0
+E3 cap50 x regional flows  (df 4),G6 month#dep+year#region,ihs_tp_c10_numpat,1.2678075,.8290562,.12621047,9.9870234,7.6645074,4,.1046702,16903,0,0,1,1,0
+E3 cap50 x regional flows  (df 4),G6 month#dep+year#region,ihs_tp_c10_numatten,1.5396969,.95828682,.10811619,9.9870234,8.2564955,4,.082621627,16903,0,0,1,1,0
+E3 cap50 x regional flows  (df 4),G6 month#dep+year#region,ihs_tp_c5_numpat,1.5285219,1.0064023,.12881331,9.9870234,5.2912402,4,.25869808,16903,0,0,1,1,0
+E3 cap50 x regional flows  (df 4),G6 month#dep+year#region,ihs_tp_c9_numatten,.62855327,.92755222,.49799532,9.9870234,6.8098068,4,.14628696,16903,0,0,1,1,0
+E4 cap50 x flow+2 lags  (df 2),G2 PUBLISHED,ihs_tp_c10_numpat,,,,,,,,,,,,,0
+E4 cap50 x flow+2 lags  (df 2),G2 PUBLISHED,ihs_tp_c10_numatten,,,,,,,,,,,,,0
+E4 cap50 x flow+2 lags  (df 2),G2 PUBLISHED,ihs_tp_c5_numpat,,,,,,,,,,,,,0
+E4 cap50 x flow+2 lags  (df 2),G2 PUBLISHED,ihs_tp_c9_numatten,,,,,,,,,,,,,0
+E4 cap50 x flow+2 lags  (df 2),G4 month#dep+year#dep,ihs_tp_c10_numpat,,,,,,,,,,,,,0
+E4 cap50 x flow+2 lags  (df 2),G4 month#dep+year#dep,ihs_tp_c10_numatten,,,,,,,,,,,,,0
+E4 cap50 x flow+2 lags  (df 2),G4 month#dep+year#dep,ihs_tp_c5_numpat,,,,,,,,,,,,,0
+E4 cap50 x flow+2 lags  (df 2),G4 month#dep+year#dep,ihs_tp_c9_numatten,,,,,,,,,,,,,0
+E4 cap50 x flow+2 lags  (df 2),G6 month#dep+year#region,ihs_tp_c10_numpat,,,,,,,,,,,,,0
+E4 cap50 x flow+2 lags  (df 2),G6 month#dep+year#region,ihs_tp_c10_numatten,,,,,,,,,,,,,0
+E4 cap50 x flow+2 lags  (df 2),G6 month#dep+year#region,ihs_tp_c5_numpat,,,,,,,,,,,,,0
+E4 cap50 x flow+2 lags  (df 2),G6 month#dep+year#region,ihs_tp_c9_numatten,,,,,,,,,,,,,0
+E5 rings x flow + cap50 lags  (df ,G2 PUBLISHED,ihs_tp_c10_numpat,,,,,,,,,,,,,0
+E5 rings x flow + cap50 lags  (df ,G2 PUBLISHED,ihs_tp_c10_numatten,,,,,,,,,,,,,0
+E5 rings x flow + cap50 lags  (df ,G2 PUBLISHED,ihs_tp_c5_numpat,,,,,,,,,,,,,0
+E5 rings x flow + cap50 lags  (df ,G2 PUBLISHED,ihs_tp_c9_numatten,,,,,,,,,,,,,0
+E5 rings x flow + cap50 lags  (df ,G4 month#dep+year#dep,ihs_tp_c10_numpat,,,,,,,,,,,,,0
+E5 rings x flow + cap50 lags  (df ,G4 month#dep+year#dep,ihs_tp_c10_numatten,,,,,,,,,,,,,0
+E5 rings x flow + cap50 lags  (df ,G4 month#dep+year#dep,ihs_tp_c5_numpat,,,,,,,,,,,,,0
+E5 rings x flow + cap50 lags  (df ,G4 month#dep+year#dep,ihs_tp_c9_numatten,,,,,,,,,,,,,0
+E5 rings x flow + cap50 lags  (df ,G6 month#dep+year#region,ihs_tp_c10_numpat,,,,,,,,,,,,,0
+E5 rings x flow + cap50 lags  (df ,G6 month#dep+year#region,ihs_tp_c10_numatten,,,,,,,,,,,,,0
+E5 rings x flow + cap50 lags  (df ,G6 month#dep+year#region,ihs_tp_c5_numpat,,,,,,,,,,,,,0
+E5 rings x flow + cap50 lags  (df ,G6 month#dep+year#region,ihs_tp_c9_numatten,,,,,,,,,,,,,0
+E6 cap50 x regflows + lag  (df 5),G2 PUBLISHED,ihs_tp_c10_numpat,.96704203,.44309443,.029074578,21.991068,13.139233,5,.022108359,16903,1,1,0,1,0
+E6 cap50 x regflows + lag  (df 5),G2 PUBLISHED,ihs_tp_c10_numatten,.95329845,.45291102,.035306539,21.991068,13.274435,5,.020938348,16903,1,1,0,1,0
+E6 cap50 x regflows + lag  (df 5),G2 PUBLISHED,ihs_tp_c5_numpat,1.1795441,.55953997,.035025757,21.991068,9.0478344,5,.10717136,16903,1,1,1,1,1
+E6 cap50 x regflows + lag  (df 5),G2 PUBLISHED,ihs_tp_c9_numatten,.73624569,.51172543,.15022095,21.991068,16.547773,5,.0054423306,16903,0,1,0,1,0
+E6 cap50 x regflows + lag  (df 5),G4 month#dep+year#dep,ihs_tp_c10_numpat,.49921176,.49888226,.31699097,19.744646,8.0346107,5,.15433843,16901,0,1,1,1,0
+E6 cap50 x regflows + lag  (df 5),G4 month#dep+year#dep,ihs_tp_c10_numatten,.33267033,.51314217,.51679057,19.744646,6.7346935,5,.24113092,16901,0,1,1,1,0
+E6 cap50 x regflows + lag  (df 5),G4 month#dep+year#dep,ihs_tp_c5_numpat,.55451488,.55988395,.32197359,19.744646,4.8704643,5,.43189275,16901,0,1,1,1,0
+E6 cap50 x regflows + lag  (df 5),G4 month#dep+year#dep,ihs_tp_c9_numatten,.24503651,.57377344,.66933459,19.744646,14.759037,5,.011443117,16901,0,1,0,1,0
+E6 cap50 x regflows + lag  (df 5),G6 month#dep+year#region,ihs_tp_c10_numpat,1.0798858,.5594247,.053563416,18.653828,9.889905,5,.078415528,16903,0,1,1,1,0
+E6 cap50 x regflows + lag  (df 5),G6 month#dep+year#region,ihs_tp_c10_numatten,1.1057243,.64550024,.086717539,18.653828,9.7089386,5,.083915137,16903,0,1,1,1,0
+E6 cap50 x regflows + lag  (df 5),G6 month#dep+year#region,ihs_tp_c5_numpat,1.1245507,.67072219,.093615495,18.653828,6.3997974,5,.26923656,16903,0,1,1,1,0
+E6 cap50 x regflows + lag  (df 5),G6 month#dep+year#region,ihs_tp_c9_numatten,.96717507,.63376451,.12699006,18.653828,14.690967,5,.011767717,16903,0,1,0,1,0

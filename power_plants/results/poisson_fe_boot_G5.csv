@@ -1,0 +1,6 @@
+feset,param,placebo,boot_b,boot_se,boot_p,kpf,reps_done
+G5 month#region+year#region,b_resp,0,-.30282983,.41132572,.46159145,22.42412,200
+G5 month#region+year#region,b_ment,0,-1.2324507,.47425827,.0093579907,22.42412,200
+G5 month#region+year#region,b_card,0,-.029469445,.43899289,.94647849,22.42412,200
+G5 month#region+year#region,b_plac_ap,1,.48598063,.57401443,.39719868,22.42412,200
+G5 month#region+year#region,b_plac_tr,1,.47846621,.84199417,.56986278,22.42412,200

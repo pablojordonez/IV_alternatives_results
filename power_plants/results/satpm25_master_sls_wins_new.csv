@@ -1,0 +1,641 @@
+spec_id,estimator,sample,family,fam_label,iv_set,iv_label,fe_set,fe_label,pm_measure,outcome,condition,coef,se,pval,cf_b,cf_se,cf_p,kpf,hansenj,hansendf,hansenp,n_excl,nobs,nmuni,sig05,pos,n_flag
+361,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G1,muni mo yr,satpm25_area,c10_numpat,c10,-35.647419,27.611115,.19668521,,,,7.0989614,15.973992,5,.0069187218,6,27368,248,0,0,0
+361,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G1,muni mo yr,satpm25_area,c10_numatten,c10,-80.662941,68.386032,.23818973,,,,7.0989614,10.358455,5,.065692797,6,27368,248,0,0,0
+361,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G1,muni mo yr,satpm25_area,c5_numpat,c5,-.6268211,3.9415812,.87364697,,,,7.0989614,16.315269,5,.0059993006,6,27368,248,0,0,0
+361,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G1,muni mo yr,satpm25_area,c5_numatten,c5,-10.359223,11.408207,.36385176,,,,7.0989614,10.366332,5,.065496378,6,27368,248,0,0,0
+361,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G1,muni mo yr,satpm25_area,c9_numpat,c9,-16.652838,35.62883,.64021528,,,,7.0989614,11.315601,5,.045469426,6,27368,248,0,0,0
+361,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G1,muni mo yr,satpm25_area,c9_numatten,c9,99.916466,99.963104,.31753635,,,,7.0989614,2.8483889,5,.72334599,6,27368,248,0,1,0
+361,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G1,muni mo yr,satpm25_area,c11a_numpat,c11a,-.98050392,.41364029,.017767575,,,,7.0989614,9.8820353,5,.078647569,6,27368,248,1,0,0
+361,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G1,muni mo yr,satpm25_area,c11a_numatten,c11a,-5.037684,2.1290522,.017973535,,,,7.0989614,9.3766365,5,.094952025,6,27368,248,1,0,0
+362,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G1,muni mo yr,satpm25_pop,c10_numpat,c10,-34.48682,26.084002,.18612005,,,,5.9320354,15.809196,5,.0074104764,6,27368,248,0,0,0
+362,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G1,muni mo yr,satpm25_pop,c10_numatten,c10,-78.31115,65.100487,.22900447,,,,5.9320354,10.36091,5,.065631524,6,27368,248,0,0,0
+362,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G1,muni mo yr,satpm25_pop,c5_numpat,c5,-.45138061,3.8054414,.90558076,,,,5.9320354,16.263872,5,.0061297296,6,27368,248,0,0,0
+362,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G1,muni mo yr,satpm25_pop,c5_numatten,c5,-8.8815603,10.930153,.41646221,,,,5.9320354,10.20948,5,.069512688,6,27368,248,0,0,0
+362,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G1,muni mo yr,satpm25_pop,c9_numpat,c9,-15.370085,34.39822,.65499932,,,,5.9320354,11.418632,5,.043683287,6,27368,248,0,0,0
+362,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G1,muni mo yr,satpm25_pop,c9_numatten,c9,94.883659,98.861145,.33717251,,,,5.9320354,2.8077204,5,.72960013,6,27368,248,0,1,0
+362,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G1,muni mo yr,satpm25_pop,c11a_numpat,c11a,-.96020252,.39321926,.01461015,,,,5.9320354,9.4982758,5,.090765506,6,27368,248,1,0,0
+362,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G1,muni mo yr,satpm25_pop,c11a_numatten,c11a,-4.9422812,2.0189877,.014369121,,,,5.9320354,9.4540567,5,.092267342,6,27368,248,1,0,0
+363,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G3,muni mo yr yr#dep,satpm25_area,c10_numpat,c10,4.6608572,20.924364,.82373178,,,,8.6243038,13.903198,5,.016236151,6,27368,248,0,1,0
+363,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G3,muni mo yr yr#dep,satpm25_area,c10_numatten,c10,41.213017,43.368591,.34196168,,,,8.6243038,11.253815,5,.046573464,6,27368,248,0,1,0
+363,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G3,muni mo yr yr#dep,satpm25_area,c5_numpat,c5,5.2731447,2.9286902,.071779668,,,,8.6243038,13.167644,5,.021857407,6,27368,248,0,1,0
+363,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G3,muni mo yr yr#dep,satpm25_area,c5_numatten,c5,11.919624,10.062893,.23621021,,,,8.6243038,6.0049267,5,.30573982,6,27368,248,0,1,0
+363,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G3,muni mo yr yr#dep,satpm25_area,c9_numpat,c9,-2.7275136,28.863449,.92471427,,,,8.6243038,11.39453,5,.044095051,6,27368,248,0,0,0
+363,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G3,muni mo yr yr#dep,satpm25_area,c9_numatten,c9,100.73724,82.897865,.22429097,,,,8.6243038,3.8496881,5,.57125396,6,27368,248,0,1,0
+363,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G3,muni mo yr yr#dep,satpm25_area,c11a_numpat,c11a,-.076921828,.22779566,.73560506,,,,8.6243038,5.3486509,5,.37482733,6,27368,248,0,0,0
+363,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G3,muni mo yr yr#dep,satpm25_area,c11a_numatten,c11a,-.91362119,1.1730596,.43607628,,,,8.6243038,8.0977879,5,.15092805,6,27368,248,0,0,0
+364,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G3,muni mo yr yr#dep,satpm25_pop,c10_numpat,c10,5.0936656,20.082413,.79977512,,,,7.2438583,13.885642,5,.016352385,6,27368,248,0,1,0
+364,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G3,muni mo yr yr#dep,satpm25_pop,c10_numatten,c10,40.780907,42.094955,.33265311,,,,7.2438583,11.165581,5,.048194073,6,27368,248,0,1,0
+364,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G3,muni mo yr yr#dep,satpm25_pop,c5_numpat,c5,5.1327887,2.8266129,.069388844,,,,7.2438583,13.07362,5,.022698548,6,27368,248,0,1,0
+364,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G3,muni mo yr yr#dep,satpm25_pop,c5_numatten,c5,11.529071,9.7094927,.23506911,,,,7.2438583,5.9422727,5,.31187662,6,27368,248,0,1,0
+364,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G3,muni mo yr yr#dep,satpm25_pop,c9_numpat,c9,-1.719169,27.455515,.95007187,,,,7.2438583,11.444028,5,.043253325,6,27368,248,0,0,0
+364,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G3,muni mo yr yr#dep,satpm25_pop,c9_numatten,c9,98.53862,80.453186,.22065262,,,,7.2438583,3.7049532,5,.59262705,6,27368,248,0,1,0
+364,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G3,muni mo yr yr#dep,satpm25_pop,c11a_numpat,c11a,-.072364934,.21505374,.73649615,,,,7.2438583,5.3377857,5,.37606117,6,27368,248,0,0,0
+364,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G3,muni mo yr yr#dep,satpm25_pop,c11a_numatten,c11a,-.87369895,1.0978187,.42611927,,,,7.2438583,8.1581383,5,.14773296,6,27368,248,0,0,0
+365,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G4,muni mo#dep yr#dep,satpm25_area,c10_numpat,c10,-9.5868101,19.214712,.61782819,,,,5.6191468,13.637385,5,.018084496,6,27368,248,0,0,0
+365,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G4,muni mo#dep yr#dep,satpm25_area,c10_numatten,c10,48.350391,39.987179,.22660622,,,,5.6191468,14.271565,5,.013973376,6,27368,248,0,1,0
+365,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G4,muni mo#dep yr#dep,satpm25_area,c5_numpat,c5,-2.5458162,3.6451211,.48491615,,,,5.6191468,11.474826,5,.04273729,6,27368,248,0,0,0
+365,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G4,muni mo#dep yr#dep,satpm25_area,c5_numatten,c5,4.0566587,13.007835,.75514483,,,,5.6191468,8.4613314,5,.13257691,6,27368,248,0,1,0
+365,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G4,muni mo#dep yr#dep,satpm25_area,c9_numpat,c9,-35.967716,24.739231,.14598134,,,,5.6191468,8.3520393,5,.13787164,6,27368,248,0,0,0
+365,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G4,muni mo#dep yr#dep,satpm25_area,c9_numatten,c9,42.556438,75.231895,.57161802,,,,5.6191468,8.8057213,5,.11706874,6,27368,248,0,1,0
+365,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G4,muni mo#dep yr#dep,satpm25_area,c11a_numpat,c11a,-.037706506,.41862327,.92822951,,,,5.6191468,3.8461845,5,.57176751,6,27368,248,0,0,0
+365,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G4,muni mo#dep yr#dep,satpm25_area,c11a_numatten,c11a,4.1571865,2.6779754,.12057568,,,,5.6191468,2.9421623,5,.70890242,6,27368,248,0,1,0
+366,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G4,muni mo#dep yr#dep,satpm25_pop,c10_numpat,c10,-11.172544,18.336454,.54232043,,,,5.862052,13.652544,5,.017973851,6,27368,248,0,0,0
+366,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G4,muni mo#dep yr#dep,satpm25_pop,c10_numatten,c10,34.690037,38.370689,.36595485,,,,5.862052,14.361518,5,.013468969,6,27368,248,0,1,0
+366,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G4,muni mo#dep yr#dep,satpm25_pop,c5_numpat,c5,-2.7963479,3.1102791,.36861718,,,,5.862052,11.374298,5,.044443548,6,27368,248,0,0,0
+366,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G4,muni mo#dep yr#dep,satpm25_pop,c5_numatten,c5,.39051959,11.465153,.97282815,,,,5.862052,8.3767347,5,.13665894,6,27368,248,0,1,0
+366,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G4,muni mo#dep yr#dep,satpm25_pop,c9_numpat,c9,-33.20018,21.184685,.117073,,,,5.862052,8.2984304,5,.14053738,6,27368,248,0,0,0
+366,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G4,muni mo#dep yr#dep,satpm25_pop,c9_numatten,c9,27.956106,69.677513,.68825716,,,,5.862052,8.7274723,5,.1204407,6,27368,248,0,1,0
+366,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G4,muni mo#dep yr#dep,satpm25_pop,c11a_numpat,c11a,-.063147165,.41333833,.87857687,,,,5.862052,3.5746403,5,.61212492,6,27368,248,0,0,0
+366,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G4,muni mo#dep yr#dep,satpm25_pop,c11a_numatten,c11a,4.5054507,2.7094347,.09633752,,,,5.862052,2.2934089,5,.80723447,6,27368,248,0,1,0
+367,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G5,muni mo#region yr#region,satpm25_area,c10_numpat,c10,22.494322,22.290985,.31291619,,,,4.7606111,8.8400536,5,.11561649,6,27368,248,0,1,0
+367,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G5,muni mo#region yr#region,satpm25_area,c10_numatten,c10,95.627022,51.543259,.063556671,,,,4.7606111,8.2590885,5,.14252296,6,27368,248,0,1,0
+367,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G5,muni mo#region yr#region,satpm25_area,c5_numpat,c5,-1.3158878,3.955323,.73936993,,,,4.7606111,8.7876377,5,.11784031,6,27368,248,0,0,0
+367,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G5,muni mo#region yr#region,satpm25_area,c5_numatten,c5,-9.562089,14.722097,.51601142,,,,4.7606111,8.4015493,5,.13545004,6,27368,248,0,0,0
+367,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G5,muni mo#region yr#region,satpm25_area,c9_numpat,c9,-19.088551,26.375164,.46923029,,,,4.7606111,10.276665,5,.067765027,6,27368,248,0,0,0
+367,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G5,muni mo#region yr#region,satpm25_area,c9_numatten,c9,97.013962,92.634247,.2949706,,,,4.7606111,5.0549922,5,.40920582,6,27368,248,0,1,0
+367,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G5,muni mo#region yr#region,satpm25_area,c11a_numpat,c11a,-.59658092,.40605438,.14177465,,,,4.7606111,2.6601424,5,.7522074,6,27368,248,0,0,0
+367,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G5,muni mo#region yr#region,satpm25_area,c11a_numatten,c11a,3.4432273,2.3534298,.14344883,,,,4.7606111,1.168759,5,.94783914,6,27368,248,0,1,0
+368,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G5,muni mo#region yr#region,satpm25_pop,c10_numpat,c10,25.351421,23.702267,.28480935,,,,4.9086189,8.7995625,5,.11733101,6,27368,248,0,1,0
+368,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G5,muni mo#region yr#region,satpm25_pop,c10_numatten,c10,81.811447,53.940735,.1293446,,,,4.9086189,8.2668581,5,.14212885,6,27368,248,0,1,0
+368,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G5,muni mo#region yr#region,satpm25_pop,c5_numpat,c5,-1.3141391,4.0104313,.74315345,,,,4.9086189,8.6781778,5,.12260982,6,27368,248,0,0,0
+368,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G5,muni mo#region yr#region,satpm25_pop,c5_numatten,c5,-13.635942,15.426901,.37674657,,,,4.9086189,7.6761494,5,.17501003,6,27368,248,0,0,0
+368,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G5,muni mo#region yr#region,satpm25_pop,c9_numpat,c9,-4.6285357,24.595221,.85072893,,,,4.9086189,10.119098,5,.071930148,6,27368,248,0,0,0
+368,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G5,muni mo#region yr#region,satpm25_pop,c9_numatten,c9,109.96874,86.24559,.2022862,,,,4.9086189,4.8868446,5,.42984545,6,27368,248,0,1,0
+368,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G5,muni mo#region yr#region,satpm25_pop,c11a_numpat,c11a,-.57688558,.37768108,.12665138,,,,4.9086189,2.6472976,5,.75416648,6,27368,248,0,0,0
+368,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G5,muni mo#region yr#region,satpm25_pop,c11a_numatten,c11a,3.5337553,2.3269587,.12885933,,,,4.9086189,.97657001,5,.96443331,6,27368,248,0,1,0
+369,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G6,muni mo#dep yr#region,satpm25_area,c10_numpat,c10,-6.3877587,21.098068,.76206887,,,,5.8657842,12.86384,5,.024688698,6,27368,248,0,0,0
+369,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G6,muni mo#dep yr#region,satpm25_area,c10_numatten,c10,14.488831,45.028152,.74762493,,,,5.8657842,14.237671,5,.014168138,6,27368,248,0,1,0
+369,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G6,muni mo#dep yr#region,satpm25_area,c5_numpat,c5,-2.9700239,3.9306524,.44988555,,,,5.8657842,10.130966,5,.071608298,6,27368,248,0,0,0
+369,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G6,muni mo#dep yr#region,satpm25_area,c5_numatten,c5,6.3944159,13.40589,.63337243,,,,5.8657842,10.976912,5,.051839691,6,27368,248,0,1,0
+369,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G6,muni mo#dep yr#region,satpm25_area,c9_numpat,c9,-42.365891,27.610531,.12492866,,,,5.8657842,6.7591524,5,.23917745,6,27368,248,0,0,0
+369,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G6,muni mo#dep yr#region,satpm25_area,c9_numatten,c9,-34.465179,75.345634,.64736366,,,,5.8657842,10.339347,5,.066171549,6,27368,248,0,0,0
+369,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G6,muni mo#dep yr#region,satpm25_area,c11a_numpat,c11a,-.46819758,.45721781,.30582851,,,,5.8657842,2.5855634,5,.76355749,6,27368,248,0,0,0
+369,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G6,muni mo#dep yr#region,satpm25_area,c11a_numatten,c11a,2.4861801,2.8872356,.38918647,,,,5.8657842,3.0663798,5,.68975264,6,27368,248,0,1,0
+370,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G6,muni mo#dep yr#region,satpm25_pop,c10_numpat,c10,-12.101828,20.361166,.5522725,,,,5.981709,12.840725,5,.024917951,6,27368,248,0,0,0
+370,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G6,muni mo#dep yr#region,satpm25_pop,c10_numatten,c10,-4.3873835,43.901897,.92039508,,,,5.981709,14.209298,5,.014333189,6,27368,248,0,0,0
+370,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G6,muni mo#dep yr#region,satpm25_pop,c5_numpat,c5,-4.2352381,3.4706886,.22235592,,,,5.981709,9.7976856,5,.081174947,6,27368,248,0,0,0
+370,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G6,muni mo#dep yr#region,satpm25_pop,c5_numatten,c5,-.15184194,12.128109,.99001086,,,,5.981709,10.655116,5,.05866342,6,27368,248,0,0,0
+370,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G6,muni mo#dep yr#region,satpm25_pop,c9_numpat,c9,-35.969509,24.27096,.13834086,,,,5.981709,6.8399014,5,.23282193,6,27368,248,0,0,0
+370,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G6,muni mo#dep yr#region,satpm25_pop,c9_numatten,c9,-27.966221,68.765259,.68423486,,,,5.981709,10.470692,5,.062945448,6,27368,248,0,0,0
+370,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G6,muni mo#dep yr#region,satpm25_pop,c11a_numpat,c11a,-.48721999,.44694719,.27566627,,,,5.981709,2.1813245,5,.82352889,6,27368,248,0,0,0
+370,sls,wins,idw50,IDW capacity 50km (NEW),1,full (contemp+lag),G6,muni mo#dep yr#region,satpm25_pop,c11a_numatten,c11a,2.6840131,2.8885598,.35279205,,,,5.981709,2.8475811,5,.72347027,6,27368,248,0,1,0
+371,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G1,muni mo yr,satpm25_area,c10_numpat,c10,-41.650867,34.811962,.23151991,,,,9.2783031,6.4415817,2,.039923474,3,27368,248,0,0,0
+371,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G1,muni mo yr,satpm25_area,c10_numatten,c10,-120.20959,82.599281,.14557664,,,,9.2783031,5.5901413,2,.06111056,3,27368,248,0,0,0
+371,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G1,muni mo yr,satpm25_area,c5_numpat,c5,1.001094,4.0834684,.80633432,,,,9.2783031,7.1640797,2,.027818892,3,27368,248,0,1,0
+371,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G1,muni mo yr,satpm25_area,c5_numatten,c5,-8.6818686,13.133179,.50857139,,,,9.2783031,8.6676064,2,.013117566,3,27368,248,0,0,0
+371,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G1,muni mo yr,satpm25_area,c9_numpat,c9,-5.0981765,36.01125,.88741827,,,,9.2783031,4.8672652,2,.0877176,3,27368,248,0,0,0
+371,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G1,muni mo yr,satpm25_area,c9_numatten,c9,80.259499,98.197517,.41374147,,,,9.2783031,2.1758943,2,.33690742,3,27368,248,0,1,0
+371,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G1,muni mo yr,satpm25_area,c11a_numpat,c11a,-.84091181,.39364806,.032662939,,,,9.2783031,4.3830214,2,.11174782,3,27368,248,1,0,0
+371,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G1,muni mo yr,satpm25_area,c11a_numatten,c11a,-6.9270992,2.4220331,.004235941,,,,9.2783031,5.5830746,2,.061326869,3,27368,248,1,0,0
+372,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G1,muni mo yr,satpm25_pop,c10_numpat,c10,-39.056274,32.459263,.22888355,,,,8.8081512,6.1890521,2,.045296472,3,27368,248,0,0,0
+372,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G1,muni mo yr,satpm25_pop,c10_numatten,c10,-114.8774,77.252335,.13700391,,,,8.8081512,5.4562516,2,.065341637,3,27368,248,0,0,0
+372,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G1,muni mo yr,satpm25_pop,c5_numpat,c5,1.3778776,3.9269333,.72567928,,,,8.8081512,6.9919653,2,.030318942,3,27368,248,0,1,0
+372,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G1,muni mo yr,satpm25_pop,c5_numatten,c5,-6.6307945,12.570002,.59783989,,,,8.8081512,8.5340204,2,.014023648,3,27368,248,0,0,0
+372,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G1,muni mo yr,satpm25_pop,c9_numpat,c9,-3.345247,34.896656,.92363054,,,,8.8081512,4.8688235,2,.087649301,3,27368,248,0,0,0
+372,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G1,muni mo yr,satpm25_pop,c9_numatten,c9,76.537323,96.804436,.42915493,,,,8.8081512,2.2159069,2,.33023411,3,27368,248,0,1,0
+372,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G1,muni mo yr,satpm25_pop,c11a_numpat,c11a,-.81159294,.37311098,.029614743,,,,8.8081512,4.1821575,2,.12355378,3,27368,248,1,0,0
+372,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G1,muni mo yr,satpm25_pop,c11a_numatten,c11a,-6.733108,2.278722,.0031289847,,,,8.8081512,5.4140029,2,.066736624,3,27368,248,1,0,0
+373,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G3,muni mo yr yr#dep,satpm25_area,c10_numpat,c10,4.6085587,24.203487,.84898877,,,,12.098787,11.225666,2,.0036507116,3,27368,248,0,1,0
+373,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G3,muni mo yr yr#dep,satpm25_area,c10_numatten,c10,8.8267756,48.973503,.85696751,,,,12.098787,5.1447821,2,.076352775,3,27368,248,0,1,0
+373,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G3,muni mo yr yr#dep,satpm25_area,c5_numpat,c5,7.1531858,3.1211035,.021912731,,,,12.098787,6.1196303,2,.046896357,3,27368,248,1,1,0
+373,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G3,muni mo yr yr#dep,satpm25_area,c5_numatten,c5,13.242168,10.973606,.22753657,,,,12.098787,4.1234207,2,.12723617,3,27368,248,0,1,0
+373,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G3,muni mo yr yr#dep,satpm25_area,c9_numpat,c9,9.4232721,26.886881,.72597963,,,,12.098787,6.8869243,2,.031953864,3,27368,248,0,1,0
+373,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G3,muni mo yr yr#dep,satpm25_area,c9_numatten,c9,81.956764,74.696465,.27255514,,,,12.098787,.66905135,2,.7156775,3,27368,248,0,1,0
+373,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G3,muni mo yr yr#dep,satpm25_area,c11a_numpat,c11a,.096704669,.2092458,.64396787,,,,12.098787,2.4905915,2,.28785577,3,27368,248,0,1,0
+373,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G3,muni mo yr yr#dep,satpm25_area,c11a_numatten,c11a,-2.6941516,1.1420226,.018319046,,,,12.098787,2.1571531,2,.34007928,3,27368,248,1,0,0
+374,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G3,muni mo yr yr#dep,satpm25_pop,c10_numpat,c10,4.55163,23.126026,.84396958,,,,10.82008,11.244077,2,.0036172597,3,27368,248,0,1,0
+374,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G3,muni mo yr yr#dep,satpm25_pop,c10_numatten,c10,8.8407965,46.766235,.85005969,,,,10.82008,5.1426721,2,.076433361,3,27368,248,0,1,0
+374,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G3,muni mo yr yr#dep,satpm25_pop,c5_numpat,c5,6.8794379,2.9723723,.02064248,,,,10.82008,6.1546822,2,.046081617,3,27368,248,1,1,0
+374,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G3,muni mo yr yr#dep,satpm25_pop,c5_numatten,c5,12.870314,10.419981,.21677202,,,,10.82008,4.1709375,2,.12424885,3,27368,248,0,1,0
+374,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G3,muni mo yr yr#dep,satpm25_pop,c9_numpat,c9,9.1188211,25.841875,.72418594,,,,10.82008,6.8580956,2,.032417797,3,27368,248,0,1,0
+374,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G3,muni mo yr yr#dep,satpm25_pop,c9_numatten,c9,78.447632,72.455643,.2789422,,,,10.82008,.66460276,2,.71727115,3,27368,248,0,1,0
+374,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G3,muni mo yr yr#dep,satpm25_pop,c11a_numpat,c11a,.094137721,.1997432,.63743097,,,,10.82008,2.5028033,2,.28610349,3,27368,248,0,1,0
+374,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G3,muni mo yr yr#dep,satpm25_pop,c11a_numatten,c11a,-2.5690653,1.0810524,.017480211,,,,10.82008,2.1049905,2,.34906566,3,27368,248,1,0,0
+375,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G4,muni mo#dep yr#dep,satpm25_area,c10_numpat,c10,-110.85001,64.632599,.086330764,,,,3.0646811,7.2838788,2,.026201477,3,27368,248,0,0,0
+375,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G4,muni mo#dep yr#dep,satpm25_area,c10_numatten,c10,-241.86086,126.53493,.055951182,,,,3.0646811,5.9578466,2,.050847556,3,27368,248,0,0,0
+375,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G4,muni mo#dep yr#dep,satpm25_area,c5_numpat,c5,-11.350945,9.2899818,.2217651,,,,3.0646811,8.2981472,2,.015779026,3,27368,248,0,0,0
+375,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G4,muni mo#dep yr#dep,satpm25_area,c5_numatten,c5,-5.2758145,35.922092,.88323599,,,,3.0646811,4.7040992,2,.095173895,3,27368,248,0,0,0
+375,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G4,muni mo#dep yr#dep,satpm25_area,c9_numpat,c9,-67.764893,60.566757,.26320571,,,,3.0646811,6.0333238,2,.048964396,3,27368,248,0,0,0
+375,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G4,muni mo#dep yr#dep,satpm25_area,c9_numatten,c9,-226.12364,189.41129,.23254704,,,,3.0646811,2.6174333,2,.27016655,3,27368,248,0,0,0
+375,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G4,muni mo#dep yr#dep,satpm25_area,c11a_numpat,c11a,-.011174998,.49160707,.98186439,,,,3.0646811,2.3715465,2,.30550987,3,27368,248,0,0,0
+375,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G4,muni mo#dep yr#dep,satpm25_area,c11a_numatten,c11a,3.2576573,2.4217241,.17856677,,,,3.0646811,2.1361847,2,.34366348,3,27368,248,0,1,0
+376,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G4,muni mo#dep yr#dep,satpm25_pop,c10_numpat,c10,-113.49085,66.606293,.088398665,,,,3.0342045,6.5220804,2,.038348489,3,27368,248,0,0,0
+376,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G4,muni mo#dep yr#dep,satpm25_pop,c10_numatten,c10,-271.75208,135.34326,.04465678,,,,3.0342045,5.0947065,2,.078288607,3,27368,248,1,0,0
+376,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G4,muni mo#dep yr#dep,satpm25_pop,c5_numpat,c5,-12.574086,8.76581,.1514449,,,,3.0342045,7.8383093,2,.019857874,3,27368,248,0,0,0
+376,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G4,muni mo#dep yr#dep,satpm25_pop,c5_numatten,c5,-17.553078,31.672068,.57943296,,,,3.0342045,4.1152225,2,.12775879,3,27368,248,0,0,0
+376,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G4,muni mo#dep yr#dep,satpm25_pop,c9_numpat,c9,-65.290695,68.14621,.33801374,,,,3.0342045,5.9463496,2,.051140696,3,27368,248,0,0,0
+376,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G4,muni mo#dep yr#dep,satpm25_pop,c9_numatten,c9,-275.75769,199.63719,.16718854,,,,3.0342045,2.0674493,2,.35567972,3,27368,248,0,0,0
+376,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G4,muni mo#dep yr#dep,satpm25_pop,c11a_numpat,c11a,-.16741064,.47786042,.72608823,,,,3.0342045,2.2552605,2,.32379967,3,27368,248,0,0,0
+376,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G4,muni mo#dep yr#dep,satpm25_pop,c11a_numatten,c11a,3.5209725,2.4021633,.1427162,,,,3.0342045,1.791803,2,.40823942,3,27368,248,0,1,0
+377,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G5,muni mo#region yr#region,satpm25_area,c10_numpat,c10,60.567028,125.61805,.6296978,,,,.66061097,7.0685678,2,.029179646,3,27368,248,0,1,0
+377,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G5,muni mo#region yr#region,satpm25_area,c10_numatten,c10,-114.1965,271.09058,.67357361,,,,.66061097,6.4668527,2,.039422195,3,27368,248,0,0,0
+377,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G5,muni mo#region yr#region,satpm25_area,c5_numpat,c5,7.9797955,18.383907,.66424185,,,,.66061097,5.7350202,2,.056840286,3,27368,248,0,1,0
+377,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G5,muni mo#region yr#region,satpm25_area,c5_numatten,c5,87.782219,87.312431,.31471369,,,,.66061097,3.1432045,2,.2077121,3,27368,248,0,1,0
+377,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G5,muni mo#region yr#region,satpm25_area,c9_numpat,c9,140.38878,154.83902,.36457831,,,,.66061097,2.7244706,2,.25608772,3,27368,248,0,1,0
+377,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G5,muni mo#region yr#region,satpm25_area,c9_numatten,c9,-99.65007,393.76642,.80021489,,,,.66061097,4.9485979,2,.084222019,3,27368,248,0,0,0
+377,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G5,muni mo#region yr#region,satpm25_area,c11a_numpat,c11a,-.56502843,1.131418,.6174987,,,,.66061097,1.8104924,2,.40444231,3,27368,248,0,0,0
+377,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G5,muni mo#region yr#region,satpm25_area,c11a_numatten,c11a,3.9343789,6.4995141,.54495686,,,,.66061097,.70165515,2,.70410514,3,27368,248,0,1,0
+378,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G5,muni mo#region yr#region,satpm25_pop,c10_numpat,c10,53.981091,96.440674,.57566112,,,,.87294412,7.4027476,2,.024689585,3,27368,248,0,1,0
+378,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G5,muni mo#region yr#region,satpm25_pop,c10_numatten,c10,-96.783005,215.20958,.65291584,,,,.87294412,6.59442,2,.036986213,3,27368,248,0,0,0
+378,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G5,muni mo#region yr#region,satpm25_pop,c5_numpat,c5,4.5326748,14.179001,.74921459,,,,.87294412,6.2982025,2,.042890653,3,27368,248,0,1,0
+378,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G5,muni mo#region yr#region,satpm25_pop,c5_numatten,c5,44.767254,55.006824,.4157314,,,,.87294412,5.6462913,2,.059418738,3,27368,248,0,1,0
+378,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G5,muni mo#region yr#region,satpm25_pop,c9_numpat,c9,131.54706,125.74973,.29551384,,,,.87294412,2.4020896,2,.30087969,3,27368,248,0,1,0
+378,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G5,muni mo#region yr#region,satpm25_pop,c9_numatten,c9,-15.022326,318.30493,.962358,,,,.87294412,4.5511756,2,.10273651,3,27368,248,0,0,0
+378,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G5,muni mo#region yr#region,satpm25_pop,c11a_numpat,c11a,-.53679866,.91205645,.55615741,,,,.87294412,1.5802953,2,.45377779,3,27368,248,0,0,0
+378,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G5,muni mo#region yr#region,satpm25_pop,c11a_numatten,c11a,3.5593913,5.1109905,.48616642,,,,.87294412,.64350289,2,.72487831,3,27368,248,0,1,0
+379,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G6,muni mo#dep yr#region,satpm25_area,c10_numpat,c10,-122.68831,79.725616,.12383313,,,,3.0992424,6.8032928,2,.033318367,3,27368,248,0,0,0
+379,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G6,muni mo#dep yr#region,satpm25_area,c10_numatten,c10,-407.80899,186.45601,.028730892,,,,3.0992424,4.7150664,2,.094653428,3,27368,248,1,0,0
+379,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G6,muni mo#dep yr#region,satpm25_area,c5_numpat,c5,-10.082974,12.429998,.41726193,,,,3.0992424,6.433949,2,.040076122,3,27368,248,0,0,0
+379,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G6,muni mo#dep yr#region,satpm25_area,c5_numatten,c5,39.545914,37.558083,.29237452,,,,3.0992424,6.1490755,2,.046210986,3,27368,248,0,1,0
+379,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G6,muni mo#dep yr#region,satpm25_area,c9_numpat,c9,-52.009808,96.385437,.58947128,,,,3.0992424,6.6205249,2,.03650659,3,27368,248,0,0,0
+379,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G6,muni mo#dep yr#region,satpm25_area,c9_numatten,c9,-544.69409,321.26062,.089982569,,,,3.0992424,2.7198267,2,.25668302,3,27368,248,0,0,0
+379,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G6,muni mo#dep yr#region,satpm25_area,c11a_numpat,c11a,-.54522502,.65822679,.40748706,,,,3.0992424,1.133005,2,.56750685,3,27368,248,0,0,0
+379,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G6,muni mo#dep yr#region,satpm25_area,c11a_numatten,c11a,-1.2426333,2.7497652,.65133721,,,,3.0992424,.83527106,2,.65860224,3,27368,248,0,0,0
+380,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G6,muni mo#dep yr#region,satpm25_pop,c10_numpat,c10,-129.82431,79.483101,.10239385,,,,3.281898,5.7860332,2,.055408813,3,27368,248,0,0,0
+380,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G6,muni mo#dep yr#region,satpm25_pop,c10_numatten,c10,-421.17194,190.59933,.027124317,,,,3.281898,3.9519594,2,.13862544,3,27368,248,1,0,0
+380,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G6,muni mo#dep yr#region,satpm25_pop,c5_numpat,c5,-13.61479,11.839187,.25015345,,,,3.281898,5.7190914,2,.057294786,3,27368,248,0,0,0
+380,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G6,muni mo#dep yr#region,satpm25_pop,c5_numatten,c5,15.239988,33.546913,.64962095,,,,3.281898,7.9171681,2,.019090125,3,27368,248,0,1,0
+380,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G6,muni mo#dep yr#region,satpm25_pop,c9_numpat,c9,-37.315773,97.262245,.70122939,,,,3.281898,6.5868096,2,.037127227,3,27368,248,0,0,0
+380,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G6,muni mo#dep yr#region,satpm25_pop,c9_numatten,c9,-494.41159,306.70865,.1069639,,,,3.281898,3.0402975,2,.21867937,3,27368,248,0,0,0
+380,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G6,muni mo#dep yr#region,satpm25_pop,c11a_numpat,c11a,-.65504318,.63145959,.29957378,,,,3.281898,.7110616,2,.70080137,3,27368,248,0,0,0
+380,sls,wins,idw50,IDW capacity 50km (NEW),2,contemp only,G6,muni mo#dep yr#region,satpm25_pop,c11a_numatten,c11a,-.74358487,2.6201887,.77657086,,,,3.281898,.99138993,2,.60914743,3,27368,248,0,0,0
+381,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G1,muni mo yr,satpm25_area,c10_numpat,c10,-47.822521,33.138824,.14899331,,,,8.6084032,10.103851,4,.038714193,5,27368,248,0,0,0
+381,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G1,muni mo yr,satpm25_area,c10_numatten,c10,-108.29402,80.419235,.17810318,,,,8.6084032,5.881146,4,.20820193,5,27368,248,0,0,0
+381,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G1,muni mo yr,satpm25_area,c5_numpat,c5,-1.5032663,4.3142099,.72750574,,,,8.6084032,16.215981,4,.002742629,5,27368,248,0,0,0
+381,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G1,muni mo yr,satpm25_area,c5_numatten,c5,-11.367942,12.327991,.3564637,,,,8.6084032,10.386938,4,.034390539,5,27368,248,0,0,0
+381,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G1,muni mo yr,satpm25_area,c9_numpat,c9,-18.294304,38.206394,.63206077,,,,8.6084032,11.3407,4,.022990415,5,27368,248,0,0,0
+381,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G1,muni mo yr,satpm25_area,c9_numatten,c9,89.961998,107.7966,.40396929,,,,8.6084032,2.6101615,4,.62502414,5,27368,248,0,1,0
+381,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G1,muni mo yr,satpm25_area,c11a_numpat,c11a,-1.1226671,.46321273,.015365263,,,,8.6084032,9.2780714,4,.054512646,5,27368,248,1,0,0
+381,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G1,muni mo yr,satpm25_area,c11a_numatten,c11a,-6.275208,2.4624217,.010822169,,,,8.6084032,7.1341004,4,.12896906,5,27368,248,1,0,0
+382,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G1,muni mo yr,satpm25_pop,c10_numpat,c10,-44.938644,30.467733,.14022368,,,,6.9496527,9.9166307,4,.041855682,5,27368,248,0,0,0
+382,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G1,muni mo yr,satpm25_pop,c10_numatten,c10,-102.0511,74.603951,.17134187,,,,6.9496527,5.9234324,4,.20493981,5,27368,248,0,0,0
+382,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G1,muni mo yr,satpm25_pop,c5_numpat,c5,-1.2028157,4.1010013,.76929432,,,,6.9496527,16.067129,4,.002930396,5,27368,248,0,0,0
+382,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G1,muni mo yr,satpm25_pop,c5_numatten,c5,-9.6335354,11.654759,.40847784,,,,6.9496527,10.249464,4,.036428757,5,27368,248,0,0,0
+382,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G1,muni mo yr,satpm25_pop,c9_numpat,c9,-16.670481,36.44276,.64735276,,,,6.9496527,11.416055,4,.02226538,5,27368,248,0,0,0
+382,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G1,muni mo yr,satpm25_pop,c9_numatten,c9,85.580513,105.31907,.41645703,,,,6.9496527,2.5521493,4,.63532263,5,27368,248,0,1,0
+382,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G1,muni mo yr,satpm25_pop,c11a_numpat,c11a,-1.0802487,.43189546,.012377994,,,,6.9496527,8.868289,4,.064477265,5,27368,248,1,0,0
+382,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G1,muni mo yr,satpm25_pop,c11a_numatten,c11a,-6.0023251,2.2850749,.0086204177,,,,6.9496527,7.334269,4,.1192433,5,27368,248,1,0,0
+383,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G3,muni mo yr yr#dep,satpm25_area,c10_numpat,c10,1.2299336,22.725061,.95683771,,,,10.323816,12.568325,4,.013589468,5,27368,248,0,1,0
+383,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G3,muni mo yr yr#dep,satpm25_area,c10_numatten,c10,34.884483,46.493404,.45306781,,,,10.323816,8.978385,4,.061642036,5,27368,248,0,1,0
+383,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G3,muni mo yr yr#dep,satpm25_area,c5_numpat,c5,5.0920658,3.050473,.095063709,,,,10.323816,10.815493,4,.028717786,5,27368,248,0,1,0
+383,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G3,muni mo yr yr#dep,satpm25_area,c5_numatten,c5,12.963033,10.741356,.2274961,,,,10.323816,4.1854215,4,.38149303,5,27368,248,0,1,0
+383,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G3,muni mo yr yr#dep,satpm25_area,c9_numpat,c9,-2.8029032,30.194349,.92603964,,,,10.323816,9.2363977,4,.055454761,5,27368,248,0,0,0
+383,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G3,muni mo yr yr#dep,satpm25_area,c9_numatten,c9,99.909004,87.058975,.25113314,,,,10.323816,3.845803,4,.42727616,5,27368,248,0,1,0
+383,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G3,muni mo yr yr#dep,satpm25_area,c11a_numpat,c11a,-.11945169,.23087485,.60488588,,,,10.323816,5.3564591,4,.25263792,5,27368,248,0,0,0
+383,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G3,muni mo yr yr#dep,satpm25_area,c11a_numatten,c11a,-1.4990894,1.1368191,.18727942,,,,10.323816,6.7098207,4,.15204081,5,27368,248,0,0,0
+384,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G3,muni mo yr yr#dep,satpm25_pop,c10_numpat,c10,2.1247704,21.51433,.92132825,,,,8.3734713,12.597677,4,.013418469,5,27368,248,0,1,0
+384,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G3,muni mo yr yr#dep,satpm25_pop,c10_numatten,c10,35.150803,44.626759,.43089443,,,,8.3734713,8.9716291,4,.061812531,5,27368,248,0,1,0
+384,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G3,muni mo yr yr#dep,satpm25_pop,c5_numpat,c5,4.9539108,2.9199314,.089775212,,,,8.3734713,10.829981,4,.028542727,5,27368,248,0,1,0
+384,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G3,muni mo yr yr#dep,satpm25_pop,c5_numatten,c5,12.383136,10.249019,.22696012,,,,8.3734713,4.2399974,4,.37449899,5,27368,248,0,1,0
+384,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G3,muni mo yr yr#dep,satpm25_pop,c9_numpat,c9,-1.7196945,28.463444,.951823,,,,8.3734713,9.1608162,4,.057203159,5,27368,248,0,0,0
+384,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G3,muni mo yr yr#dep,satpm25_pop,c9_numatten,c9,97.435951,83.794876,.24491422,,,,8.3734713,3.7011199,4,.44796306,5,27368,248,0,1,0
+384,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G3,muni mo yr yr#dep,satpm25_pop,c11a_numpat,c11a,-.1088714,.21728006,.61632544,,,,8.3734713,5.3396063,4,.25419205,5,27368,248,0,0,0
+384,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G3,muni mo yr yr#dep,satpm25_pop,c11a_numatten,c11a,-1.3779317,1.0655574,.19595718,,,,8.3734713,6.82971,4,.14516562,5,27368,248,0,0,0
+385,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G4,muni mo#dep yr#dep,satpm25_area,c10_numpat,c10,-47.494221,24.62536,.053771693,,,,5.2808232,9.915556,4,.041874409,5,27368,248,0,0,0
+385,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G4,muni mo#dep yr#dep,satpm25_area,c10_numatten,c10,-25.554682,46.177464,.57998848,,,,5.2808232,9.6149521,4,.047438074,5,27368,248,0,0,0
+385,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G4,muni mo#dep yr#dep,satpm25_area,c5_numpat,c5,-7.5048075,4.7954249,.1175845,,,,5.2808232,11.246352,4,.023930512,5,27368,248,0,0,0
+385,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G4,muni mo#dep yr#dep,satpm25_area,c5_numatten,c5,-3.2430851,19.774696,.86972976,,,,5.2808232,7.557457,4,.10920221,5,27368,248,0,0,0
+385,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G4,muni mo#dep yr#dep,satpm25_area,c9_numpat,c9,-59.015858,30.119577,.050067671,,,,5.2808232,7.7950459,4,.099381089,5,27368,248,0,0,0
+385,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G4,muni mo#dep yr#dep,satpm25_area,c9_numatten,c9,-40.412155,77.346451,.60133451,,,,5.2808232,7.2378812,4,.12383872,5,27368,248,0,0,0
+385,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G4,muni mo#dep yr#dep,satpm25_area,c11a_numpat,c11a,-.41666541,.44637147,.35058773,,,,5.2808232,3.3001914,4,.50890195,5,27368,248,0,0,0
+385,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G4,muni mo#dep yr#dep,satpm25_area,c11a_numatten,c11a,2.6057396,2.1257179,.22026777,,,,5.2808232,3.2246914,4,.52095211,5,27368,248,0,1,0
+386,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G4,muni mo#dep yr#dep,satpm25_pop,c10_numpat,c10,-52.789181,23.704363,.0259485,,,,5.5276523,9.8263693,4,.043456268,5,27368,248,1,0,0
+386,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G4,muni mo#dep yr#dep,satpm25_pop,c10_numatten,c10,-52.943851,42.570518,.21361952,,,,5.5276523,9.5327501,4,.049078632,5,27368,248,0,0,0
+386,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G4,muni mo#dep yr#dep,satpm25_pop,c5_numpat,c5,-8.274374,3.9997244,.038570859,,,,5.5276523,11.059706,4,.025901133,5,27368,248,1,0,0
+386,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G4,muni mo#dep yr#dep,satpm25_pop,c5_numatten,c5,-9.7615786,17.992941,.58745849,,,,5.5276523,6.999258,4,.13592745,5,27368,248,0,0,0
+386,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G4,muni mo#dep yr#dep,satpm25_pop,c9_numpat,c9,-56.239708,24.232677,.020296507,,,,5.5276523,7.8759341,4,.096230075,5,27368,248,1,0,0
+386,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G4,muni mo#dep yr#dep,satpm25_pop,c9_numatten,c9,-70.00592,65.659439,.2863344,,,,5.5276523,6.8424444,4,.14445227,5,27368,248,0,0,0
+386,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G4,muni mo#dep yr#dep,satpm25_pop,c11a_numpat,c11a,-.48509398,.42012271,.24823445,,,,5.5276523,2.9116304,4,.57272112,5,27368,248,0,0,0
+386,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G4,muni mo#dep yr#dep,satpm25_pop,c11a_numatten,c11a,3.0896866,2.0286691,.12775579,,,,5.5276523,2.4836326,4,.647569,5,27368,248,0,1,0
+387,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G5,muni mo#region yr#region,satpm25_area,c10_numpat,c10,16.133764,21.795908,.45916659,,,,5.4678597,8.0575724,4,.089491859,5,27368,248,0,1,0
+387,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G5,muni mo#region yr#region,satpm25_area,c10_numatten,c10,87.989609,52.354794,.092832662,,,,5.4678597,7.5279651,4,.11048245,5,27368,248,0,1,0
+387,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G5,muni mo#region yr#region,satpm25_area,c5_numpat,c5,-2.2133689,3.585041,.53697741,,,,5.4678597,8.2344961,4,.083356276,5,27368,248,0,0,0
+387,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G5,muni mo#region yr#region,satpm25_area,c5_numatten,c5,-10.919406,14.939606,.4648383,,,,5.4678597,8.3975277,4,.07805489,5,27368,248,0,0,0
+387,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G5,muni mo#region yr#region,satpm25_area,c9_numpat,c9,-20.959843,25.687479,.41452554,,,,5.4678597,9.3212376,4,.053552877,5,27368,248,0,0,0
+387,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G5,muni mo#region yr#region,satpm25_area,c9_numatten,c9,82.49633,93.078293,.37544987,,,,5.4678597,4.7384186,4,.31520525,5,27368,248,0,1,0
+387,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G5,muni mo#region yr#region,satpm25_area,c11a_numpat,c11a,-.62345934,.38684392,.10703681,,,,5.4678597,2.6282294,4,.62183064,5,27368,248,0,0,0
+387,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G5,muni mo#region yr#region,satpm25_area,c11a_numatten,c11a,2.9703801,1.8391376,.10629033,,,,5.4678597,1.2010752,4,.87792158,5,27368,248,0,1,0
+388,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G5,muni mo#region yr#region,satpm25_pop,c10_numpat,c10,19.534019,23.451906,.40487882,,,,5.5300107,8.1249247,4,.087107763,5,27368,248,0,1,0
+388,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G5,muni mo#region yr#region,satpm25_pop,c10_numatten,c10,73.334061,55.093822,.18316403,,,,5.5300107,7.4650149,4,.11326192,5,27368,248,0,1,0
+388,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G5,muni mo#region yr#region,satpm25_pop,c5_numpat,c5,-2.1842473,3.6234448,.54663539,,,,5.5300107,8.0500956,4,.089760281,5,27368,248,0,0,0
+388,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G5,muni mo#region yr#region,satpm25_pop,c5_numatten,c5,-15.361386,15.659695,.32661712,,,,5.5300107,7.6153417,4,.10672946,5,27368,248,0,0,0
+388,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G5,muni mo#region yr#region,satpm25_pop,c9_numpat,c9,-5.0936351,23.709316,.82989454,,,,5.5300107,9.1832533,4,.056678712,5,27368,248,0,0,0
+388,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G5,muni mo#region yr#region,satpm25_pop,c9_numatten,c9,97.417702,84.430313,.24857244,,,,5.5300107,4.6126919,4,.32939345,5,27368,248,0,1,0
+388,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G5,muni mo#region yr#region,satpm25_pop,c11a_numpat,c11a,-.60238874,.35150477,.086576007,,,,5.5300107,2.6253273,4,.62234312,5,27368,248,0,0,0
+388,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G5,muni mo#region yr#region,satpm25_pop,c11a_numatten,c11a,3.0938141,1.7700788,.080491781,,,,5.5300107,.99330336,4,.9108097,5,27368,248,0,1,0
+389,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G6,muni mo#dep yr#region,satpm25_area,c10_numpat,c10,-46.419933,25.72192,.071124166,,,,5.6568708,7.3924546,4,.11654617,5,27368,248,0,0,0
+389,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G6,muni mo#dep yr#region,satpm25_area,c10_numatten,c10,-70.258163,51.226265,.17021099,,,,5.6568708,8.0096188,4,.091226466,5,27368,248,0,0,0
+389,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G6,muni mo#dep yr#region,satpm25_area,c5_numpat,c5,-7.0593801,4.9620118,.15482748,,,,5.6568708,8.7006416,4,.069033429,5,27368,248,0,0,0
+389,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G6,muni mo#dep yr#region,satpm25_area,c5_numatten,c5,3.8310511,19.90213,.84735483,,,,5.6568708,9.7942858,4,.044039208,5,27368,248,0,1,0
+389,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G6,muni mo#dep yr#region,satpm25_area,c9_numpat,c9,-69.143486,34.103348,.042614441,,,,5.6568708,7.1878638,4,.12628733,5,27368,248,1,0,0
+389,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G6,muni mo#dep yr#region,satpm25_area,c9_numatten,c9,-166.56628,89.877151,.063844226,,,,5.6568708,6.6750355,4,.15409043,5,27368,248,0,0,0
+389,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G6,muni mo#dep yr#region,satpm25_area,c11a_numpat,c11a,-.84609348,.4873932,.082571492,,,,5.6568708,1.4495395,4,.83554071,5,27368,248,0,0,0
+389,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G6,muni mo#dep yr#region,satpm25_area,c11a_numatten,c11a,.34874508,2.1282542,.86983788,,,,5.6568708,2.9470234,4,.56672972,5,27368,248,0,1,0
+390,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G6,muni mo#dep yr#region,satpm25_pop,c10_numpat,c10,-57.502644,24.067345,.01688331,,,,5.7722297,7.143528,4,.12849507,5,27368,248,1,0,0
+390,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G6,muni mo#dep yr#region,satpm25_pop,c10_numatten,c10,-104.38181,47.354469,.027505694,,,,5.7722297,8.0340052,4,.09034045,5,27368,248,1,0,0
+390,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G6,muni mo#dep yr#region,satpm25_pop,c5_numpat,c5,-9.3078346,4.2943096,.03019819,,,,5.7722297,7.8838434,4,.09592703,5,27368,248,1,0,0
+390,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G6,muni mo#dep yr#region,satpm25_pop,c5_numatten,c5,-6.7606344,18.31876,.71208656,,,,5.7722297,8.6318083,4,.070991077,5,27368,248,0,0,0
+390,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G6,muni mo#dep yr#region,satpm25_pop,c9_numpat,c9,-60.451054,28.54808,.034215972,,,,5.7722297,7.2349472,4,.12398113,5,27368,248,1,0,0
+390,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G6,muni mo#dep yr#region,satpm25_pop,c9_numatten,c9,-162.47116,75.150215,.030621883,,,,5.7722297,7.3037658,4,.12068025,5,27368,248,1,0,0
+390,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G6,muni mo#dep yr#region,satpm25_pop,c11a_numpat,c11a,-.89809,.45809764,.049940035,,,,5.7722297,1.1147664,4,.89192235,5,27368,248,1,0,0
+390,sls,wins,idw50,IDW capacity 50km (NEW),3,no coal lag,G6,muni mo#dep yr#region,satpm25_pop,c11a_numatten,c11a,.59051079,2.0130157,.76925743,,,,5.7722297,2.8381028,4,.58527356,5,27368,248,0,1,0
+391,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G1,muni mo yr,satpm25_area,c10_numpat,c10,-43.543041,32.223331,.1766028,,,,8.1604671,7.0429058,3,.070542723,4,27368,248,0,0,0
+391,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G1,muni mo yr,satpm25_area,c10_numatten,c10,-103.56097,78.833916,.18896064,,,,8.1604671,5.8572536,3,.11876549,4,27368,248,0,0,0
+391,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G1,muni mo yr,satpm25_area,c5_numpat,c5,-1.4825979,4.2950768,.72995496,,,,8.1604671,13.00949,3,.0046161269,4,27368,248,0,0,0
+391,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G1,muni mo yr,satpm25_area,c5_numatten,c5,-14.893359,12.455082,.23178801,,,,8.1604671,10.223748,3,.016756881,4,27368,248,0,0,0
+391,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G1,muni mo yr,satpm25_area,c9_numpat,c9,-15.535188,36.242706,.66818297,,,,8.1604671,8.5936623,3,.03521087,4,27368,248,0,0,0
+391,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G1,muni mo yr,satpm25_area,c9_numatten,c9,98.611572,102.52982,.33615798,,,,8.1604671,2.475399,3,.47975343,4,27368,248,0,1,0
+391,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G1,muni mo yr,satpm25_area,c11a_numpat,c11a,-1.027409,.42039058,.014527877,,,,8.1604671,8.060833,3,.044771068,4,27368,248,1,0,0
+391,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G1,muni mo yr,satpm25_area,c11a_numatten,c11a,-6.0225153,2.3158143,.0093059819,,,,8.1604671,7.3083982,3,.062691383,4,27368,248,1,0,0
+392,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G1,muni mo yr,satpm25_pop,c10_numpat,c10,-40.761871,29.662218,.16937906,,,,7.2692165,6.6464744,3,.084061496,4,27368,248,0,0,0
+392,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G1,muni mo yr,satpm25_pop,c10_numatten,c10,-97.459267,73.108757,.18250805,,,,7.2692165,5.9018636,3,.11648363,4,27368,248,0,0,0
+392,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G1,muni mo yr,satpm25_pop,c5_numpat,c5,-1.1768912,4.0804195,.77302217,,,,7.2692165,12.884494,3,.0048931711,4,27368,248,0,0,0
+392,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G1,muni mo yr,satpm25_pop,c5_numatten,c5,-13.060925,11.739572,.26589942,,,,7.2692165,10.116194,3,.017603831,4,27368,248,0,0,0
+392,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G1,muni mo yr,satpm25_pop,c9_numpat,c9,-13.957888,34.542366,.68615371,,,,7.2692165,8.4315367,3,.037886303,4,27368,248,0,0,0
+392,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G1,muni mo yr,satpm25_pop,c9_numatten,c9,94.117767,100.22182,.34768221,,,,7.2692165,2.4484012,3,.48468834,4,27368,248,0,1,0
+392,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G1,muni mo yr,satpm25_pop,c11a_numpat,c11a,-.98804295,.39172962,.011660433,,,,7.2692165,7.6169667,3,.054628026,4,27368,248,1,0,0
+392,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G1,muni mo yr,satpm25_pop,c11a_numatten,c11a,-5.7600036,2.1473451,.0073099565,,,,7.2692165,7.4313912,3,.059347752,4,27368,248,1,0,0
+393,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G3,muni mo yr yr#dep,satpm25_area,c10_numpat,c10,10.223879,22.21529,.64535964,,,,10.398531,11.261424,3,.010393077,4,27368,248,0,1,0
+393,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G3,muni mo yr yr#dep,satpm25_area,c10_numatten,c10,41.389763,47.273102,.38127702,,,,10.398531,8.9565773,3,.029873826,4,27368,248,0,1,0
+393,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G3,muni mo yr yr#dep,satpm25_area,c5_numpat,c5,6.4249935,3.1470091,.041189346,,,,10.398531,8.5935755,3,.035212252,4,27368,248,1,1,0
+393,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G3,muni mo yr yr#dep,satpm25_area,c5_numatten,c5,11.88074,11.034206,.28160581,,,,10.398531,4.1857648,3,.24209099,4,27368,248,0,1,0
+393,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G3,muni mo yr yr#dep,satpm25_area,c9_numpat,c9,9.3136292,26.406973,.72431648,,,,10.398531,7.1827078,3,.066296726,4,27368,248,0,1,0
+393,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G3,muni mo yr yr#dep,satpm25_area,c9_numatten,c9,114.04612,79.989075,.1539344,,,,10.398531,2.9715824,3,.39602739,4,27368,248,0,1,0
+393,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G3,muni mo yr yr#dep,satpm25_area,c11a_numpat,c11a,-.014005229,.20091447,.94442654,,,,10.398531,4.2896762,3,.23183554,4,27368,248,0,0,0
+393,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G3,muni mo yr yr#dep,satpm25_area,c11a_numatten,c11a,-1.4595498,1.0536085,.16596487,,,,10.398531,6.640316,3,.08429005,4,27368,248,0,0,0
+394,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G3,muni mo yr yr#dep,satpm25_pop,c10_numpat,c10,10.004008,21.032907,.63433373,,,,8.882823,11.302445,3,.010197966,4,27368,248,0,1,0
+394,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G3,muni mo yr yr#dep,satpm25_pop,c10_numatten,c10,40.724445,45.160217,.36717537,,,,8.882823,8.9402037,3,.030096563,4,27368,248,0,1,0
+394,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G3,muni mo yr yr#dep,satpm25_pop,c5_numpat,c5,6.0843444,2.9726007,.040676884,,,,8.882823,9.0876894,3,.028147444,4,27368,248,1,1,0
+394,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G3,muni mo yr yr#dep,satpm25_pop,c5_numatten,c5,11.357703,10.420687,.27574885,,,,8.882823,4.254981,3,.23521455,4,27368,248,0,1,0
+394,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G3,muni mo yr yr#dep,satpm25_pop,c9_numpat,c9,8.8962479,25.09823,.72299629,,,,8.882823,7.20046,3,.065775603,4,27368,248,0,1,0
+394,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G3,muni mo yr yr#dep,satpm25_pop,c9_numatten,c9,109.21223,77.301102,.15770984,,,,8.882823,2.9205899,3,.4040314,4,27368,248,0,1,0
+394,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G3,muni mo yr yr#dep,satpm25_pop,c11a_numpat,c11a,-.016125668,.19032162,.93247724,,,,8.882823,4.2882948,3,.23196922,4,27368,248,0,0,0
+394,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G3,muni mo yr yr#dep,satpm25_pop,c11a_numatten,c11a,-1.3288201,.99003553,.17953299,,,,8.882823,6.7161055,3,.081518561,4,27368,248,0,0,0
+395,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G4,muni mo#dep yr#dep,satpm25_area,c10_numpat,c10,-55.450764,30.027555,.06479606,,,,4.4433494,9.8966532,3,.019465361,4,27368,248,0,0,0
+395,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G4,muni mo#dep yr#dep,satpm25_area,c10_numatten,c10,-68.478836,51.247707,.1814734,,,,4.4433494,9.4439907,3,.023934729,4,27368,248,0,0,0
+395,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G4,muni mo#dep yr#dep,satpm25_area,c5_numpat,c5,-6.1631808,4.7249708,.19210236,,,,4.4433494,8.9048605,3,.030582925,4,27368,248,0,0,0
+395,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G4,muni mo#dep yr#dep,satpm25_area,c5_numatten,c5,.064810395,21.527439,.99759787,,,,4.4433494,5.3492041,3,.14794128,4,27368,248,0,1,0
+395,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G4,muni mo#dep yr#dep,satpm25_area,c9_numpat,c9,-38.934887,28.127264,.16628495,,,,4.4433494,7.1522036,3,.06720154,4,27368,248,0,0,0
+395,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G4,muni mo#dep yr#dep,satpm25_area,c9_numatten,c9,-33.452816,74.592064,.65380907,,,,4.4433494,3.9529905,3,.26658523,4,27368,248,0,0,0
+395,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G4,muni mo#dep yr#dep,satpm25_area,c11a_numpat,c11a,-.22909164,.4329662,.59672129,,,,4.4433494,3.202239,3,.36148253,4,27368,248,0,0,0
+395,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G4,muni mo#dep yr#dep,satpm25_area,c11a_numatten,c11a,3.7767057,1.8978624,.046593286,,,,4.4433494,2.3611202,3,.50091314,4,27368,248,1,1,0
+396,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G4,muni mo#dep yr#dep,satpm25_pop,c10_numpat,c10,-56.891895,31.186914,.068118319,,,,4.5293832,9.7923555,3,.020416217,4,27368,248,0,0,0
+396,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G4,muni mo#dep yr#dep,satpm25_pop,c10_numatten,c10,-90.045998,55.448784,.10438669,,,,4.5293832,9.3942337,3,.024483571,4,27368,248,0,0,0
+396,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G4,muni mo#dep yr#dep,satpm25_pop,c5_numpat,c5,-6.9846649,4.4718599,.11830804,,,,4.5293832,8.7905455,3,.0322093,4,27368,248,0,0,0
+396,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G4,muni mo#dep yr#dep,satpm25_pop,c5_numatten,c5,-8.7851839,19.229109,.64776522,,,,4.5293832,5.1911435,3,.15832393,4,27368,248,0,0,0
+396,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G4,muni mo#dep yr#dep,satpm25_pop,c9_numpat,c9,-36.77494,34.260361,.28309339,,,,4.5293832,7.27175,3,.063722521,4,27368,248,0,0,0
+396,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G4,muni mo#dep yr#dep,satpm25_pop,c9_numatten,c9,-69.827759,80.319458,.38464183,,,,4.5293832,3.9363906,3,.26841521,4,27368,248,0,0,0
+396,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G4,muni mo#dep yr#dep,satpm25_pop,c11a_numpat,c11a,-.33655006,.40801677,.40946034,,,,4.5293832,2.7838144,3,.42617127,4,27368,248,0,0,0
+396,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G4,muni mo#dep yr#dep,satpm25_pop,c11a_numatten,c11a,3.9074996,1.8462913,.034310404,,,,4.5293832,1.9121045,3,.59084862,4,27368,248,1,1,0
+397,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G5,muni mo#region yr#region,satpm25_area,c10_numpat,c10,20.406029,24.466242,.40425372,,,,4.7891135,7.8002973,3,.050324392,4,27368,248,0,1,0
+397,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G5,muni mo#region yr#region,satpm25_area,c10_numatten,c10,77.359512,55.877232,.16621919,,,,4.7891135,7.4358339,3,.059230279,4,27368,248,0,1,0
+397,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G5,muni mo#region yr#region,satpm25_area,c5_numpat,c5,-1.9900625,3.8627694,.60641986,,,,4.7891135,7.4107924,3,.059895433,4,27368,248,0,0,0
+397,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G5,muni mo#region yr#region,satpm25_area,c5_numatten,c5,-18.203968,16.029297,.25609532,,,,4.7891135,8.3999062,3,.03843094,4,27368,248,0,0,0
+397,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G5,muni mo#region yr#region,satpm25_area,c9_numpat,c9,-3.2294593,25.750397,.90019584,,,,4.7891135,8.5195065,3,.036410883,4,27368,248,0,0,0
+397,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G5,muni mo#region yr#region,satpm25_area,c9_numatten,c9,114.53973,86.461357,.1852539,,,,4.7891135,4.3723617,3,.22396183,4,27368,248,0,1,0
+397,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G5,muni mo#region yr#region,satpm25_area,c11a_numpat,c11a,-.56084299,.35124412,.11032527,,,,4.7891135,1.8717749,3,.59944183,4,27368,248,0,0,0
+397,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G5,muni mo#region yr#region,satpm25_area,c11a_numatten,c11a,3.3791041,1.6572289,.041449163,,,,4.7891135,.90793753,3,.8235119,4,27368,248,1,1,0
+398,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G5,muni mo#region yr#region,satpm25_pop,c10_numpat,c10,22.08889,25.442743,.38529563,,,,4.5551271,7.8564148,3,.049074285,4,27368,248,0,1,0
+398,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G5,muni mo#region yr#region,satpm25_pop,c10_numatten,c10,63.991405,57.992107,.26983169,,,,4.5551271,7.3339052,3,.061983284,4,27368,248,0,1,0
+398,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G5,muni mo#region yr#region,satpm25_pop,c5_numpat,c5,-1.9948843,4.0532446,.62259936,,,,4.5551271,7.2933793,3,.063111983,4,27368,248,0,0,0
+398,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G5,muni mo#region yr#region,satpm25_pop,c5_numatten,c5,-19.992088,16.763971,.23304068,,,,4.5551271,7.5525937,3,.056222383,4,27368,248,0,0,0
+398,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G5,muni mo#region yr#region,satpm25_pop,c9_numpat,c9,7.4282665,27.268768,.78530729,,,,4.5551271,8.4936066,3,.036839336,4,27368,248,0,1,0
+398,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G5,muni mo#region yr#region,satpm25_pop,c9_numatten,c9,116.8308,84.174644,.16515008,,,,4.5551271,4.2998896,3,.23084939,4,27368,248,0,1,0
+398,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G5,muni mo#region yr#region,satpm25_pop,c11a_numpat,c11a,-.54856116,.33046669,.096922711,,,,4.5551271,1.6623756,3,.64533073,4,27368,248,0,0,0
+398,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G5,muni mo#region yr#region,satpm25_pop,c11a_numatten,c11a,3.2980826,1.6802756,.049666815,,,,4.5551271,.80222666,3,.84893435,4,27368,248,1,1,0
+399,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G6,muni mo#dep yr#region,satpm25_area,c10_numpat,c10,-60.601593,27.460457,.027323311,,,,4.5091376,7.4414911,3,.059081003,4,27368,248,1,0,0
+399,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G6,muni mo#dep yr#region,satpm25_area,c10_numatten,c10,-126.44635,53.037964,.017122231,,,,4.5091376,7.4683456,3,.058377393,4,27368,248,1,0,0
+399,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G6,muni mo#dep yr#region,satpm25_area,c5_numpat,c5,-7.9273653,4.6328878,.08706142,,,,4.5091376,6.3687954,3,.094983004,4,27368,248,0,0,0
+399,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G6,muni mo#dep yr#region,satpm25_area,c5_numatten,c5,-.40880707,19.001995,.98283571,,,,4.5091376,8.7714596,3,.03248895,4,27368,248,0,0,0
+399,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G6,muni mo#dep yr#region,satpm25_area,c9_numpat,c9,-48.622982,31.887283,.1272992,,,,4.5091376,6.6587768,3,.08360672,4,27368,248,0,0,0
+399,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G6,muni mo#dep yr#region,satpm25_area,c9_numatten,c9,-144.13071,83.622238,.084781341,,,,4.5091376,6.2337151,3,.10077689,4,27368,248,0,0,0
+399,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G6,muni mo#dep yr#region,satpm25_area,c11a_numpat,c11a,-.73485953,.48052579,.12619449,,,,4.5091376,1.3435152,3,.71882683,4,27368,248,0,0,0
+399,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G6,muni mo#dep yr#region,satpm25_area,c11a_numatten,c11a,.72477967,1.8907971,.70148277,,,,4.5091376,2.5405693,3,.4680039,4,27368,248,0,1,0
+400,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G6,muni mo#dep yr#region,satpm25_pop,c10_numpat,c10,-67.770363,29.181246,.020211698,,,,4.6887116,7.1455998,3,.067398988,4,27368,248,1,0,0
+400,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G6,muni mo#dep yr#region,satpm25_pop,c10_numatten,c10,-149.09152,59.084389,.011623741,,,,4.6887116,7.5489364,3,.056314312,4,27368,248,1,0,0
+400,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G6,muni mo#dep yr#region,satpm25_pop,c5_numpat,c5,-10.046619,4.6255145,.029855628,,,,4.6887116,5.8395367,3,.11968353,4,27368,248,1,0,0
+400,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G6,muni mo#dep yr#region,satpm25_pop,c5_numatten,c5,-12.353481,18.521662,.50478822,,,,4.6887116,7.8930187,3,.048275206,4,27368,248,0,0,0
+400,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G6,muni mo#dep yr#region,satpm25_pop,c9_numpat,c9,-39.816456,35.293484,.25925526,,,,4.6887116,6.6736331,3,.083060682,4,27368,248,0,0,0
+400,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G6,muni mo#dep yr#region,satpm25_pop,c9_numatten,c9,-136.16441,85.987015,.11329702,,,,4.6887116,6.6599689,3,.083562776,4,27368,248,0,0,0
+400,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G6,muni mo#dep yr#region,satpm25_pop,c11a_numpat,c11a,-.7821359,.44903204,.081538819,,,,4.6887116,.81100863,3,.84683216,4,27368,248,0,0,0
+400,sls,wins,idw50,IDW capacity 50km (NEW),4,contemp + gas lag,G6,muni mo#dep yr#region,satpm25_pop,c11a_numatten,c11a,.89916754,1.8064758,.61866254,,,,4.6887116,2.4460595,3,.48511827,4,27368,248,0,1,0
+401,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G1,muni mo yr,satpm25_area,c10_numpat,c10,-27.799517,24.886541,.26397285,,,,12.928463,9.8693171,2,.0071929158,3,27368,248,0,0,0
+401,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G1,muni mo yr,satpm25_area,c10_numatten,c10,-46.405502,65.934296,.4815484,,,,12.928463,8.0598078,2,.01777604,3,27368,248,0,0,0
+401,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G1,muni mo yr,satpm25_area,c5_numpat,c5,-1.2658441,4.3312521,.77008921,,,,12.928463,5.4910865,2,.064213403,3,27368,248,0,0,0
+401,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G1,muni mo yr,satpm25_area,c5_numatten,c5,-7.8018885,12.212665,.52292967,,,,12.928463,8.8029451,2,.012259275,3,27368,248,0,0,0
+401,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G1,muni mo yr,satpm25_area,c9_numpat,c9,-20.052982,37.768394,.59545612,,,,12.928463,2.8337286,2,.24247317,3,27368,248,0,0,0
+401,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G1,muni mo yr,satpm25_area,c9_numatten,c9,127.39433,111.30193,.25238183,,,,12.928463,2.0606067,2,.35689867,3,27368,248,0,1,0
+401,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G1,muni mo yr,satpm25_area,c11a_numpat,c11a,-1.1600422,.48483166,.016726278,,,,12.928463,5.3442607,2,.069104858,3,27368,248,1,0,0
+401,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G1,muni mo yr,satpm25_area,c11a_numatten,c11a,-4.148644,2.2285235,.062657937,,,,12.928463,6.7577562,2,.034085676,3,27368,248,0,0,0
+402,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G1,muni mo yr,satpm25_pop,c10_numpat,c10,-28.17724,23.51922,.23089692,,,,11.47979,9.6024094,2,.00821984,3,27368,248,0,0,0
+402,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G1,muni mo yr,satpm25_pop,c10_numatten,c10,-47.718868,62.554501,.44556081,,,,11.47979,7.9415092,2,.018859196,3,27368,248,0,0,0
+402,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G1,muni mo yr,satpm25_pop,c5_numpat,c5,-1.254196,4.1097131,.76023024,,,,11.47979,5.4798779,2,.064574294,3,27368,248,0,0,0
+402,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G1,muni mo yr,satpm25_pop,c5_numatten,c5,-7.063838,11.536967,.54035342,,,,11.47979,8.7216549,2,.012767821,3,27368,248,0,0,0
+402,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G1,muni mo yr,satpm25_pop,c9_numpat,c9,-19.505981,35.920399,.5871067,,,,11.47979,2.8090899,2,.24547873,3,27368,248,0,0,0
+402,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G1,muni mo yr,satpm25_pop,c9_numatten,c9,117.59488,108.47507,.27833244,,,,11.47979,2.1263902,2,.34535059,3,27368,248,0,1,0
+402,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G1,muni mo yr,satpm25_pop,c11a_numpat,c11a,-1.1206515,.45214951,.013193704,,,,11.47979,5.2369552,2,.072913788,3,27368,248,1,0,0
+402,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G1,muni mo yr,satpm25_pop,c11a_numatten,c11a,-4.0694098,2.0891669,.051431436,,,,11.47979,6.7239108,2,.034667403,3,27368,248,0,0,0
+403,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G3,muni mo yr yr#dep,satpm25_area,c10_numpat,c10,13.517951,20.229836,.50399411,,,,17.121523,13.59079,2,.0011189162,3,27368,248,0,1,0
+403,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G3,muni mo yr yr#dep,satpm25_area,c10_numatten,c10,82.389397,44.382145,.063401744,,,,17.121523,6.3349509,2,.042109773,3,27368,248,0,1,0
+403,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G3,muni mo yr yr#dep,satpm25_area,c5_numpat,c5,5.5199151,3.4263642,.10717701,,,,17.121523,4.7943387,2,.090975113,3,27368,248,0,1,0
+403,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G3,muni mo yr yr#dep,satpm25_area,c5_numatten,c5,16.998758,11.62087,.143528,,,,17.121523,2.0684874,2,.35549515,3,27368,248,0,1,0
+403,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G3,muni mo yr yr#dep,satpm25_area,c9_numpat,c9,-3.0430002,32.120144,.92452288,,,,17.121523,3.7401044,2,.1541156,3,27368,248,0,0,0
+403,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G3,muni mo yr yr#dep,satpm25_area,c9_numatten,c9,129.25638,97.735146,.18599612,,,,17.121523,1.1074238,2,.57481217,3,27368,248,0,1,0
+403,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G3,muni mo yr yr#dep,satpm25_area,c11a_numpat,c11a,-.17246513,.28260228,.54167962,,,,17.121523,2.3811491,2,.30404651,3,27368,248,0,0,0
+403,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G3,muni mo yr yr#dep,satpm25_area,c11a_numatten,c11a,.23779072,1.3282739,.85792017,,,,17.121523,3.4577835,2,.177481,3,27368,248,0,1,0
+404,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G3,muni mo yr yr#dep,satpm25_pop,c10_numpat,c10,12.968193,19.371998,.50322133,,,,14.217565,13.594315,2,.001116946,3,27368,248,0,1,0
+404,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G3,muni mo yr yr#dep,satpm25_pop,c10_numatten,c10,78.272606,42.999836,.068713322,,,,14.217565,6.2981262,2,.042892296,3,27368,248,0,1,0
+404,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G3,muni mo yr yr#dep,satpm25_pop,c5_numpat,c5,5.1971955,3.2544186,.1102733,,,,14.217565,4.8614969,2,.087970972,3,27368,248,0,1,0
+404,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G3,muni mo yr yr#dep,satpm25_pop,c5_numatten,c5,15.678209,11.12163,.15862702,,,,14.217565,2.2206955,2,.32944438,3,27368,248,0,1,0
+404,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G3,muni mo yr yr#dep,satpm25_pop,c9_numpat,c9,-2.4994664,30.203573,.93404716,,,,14.217565,3.7476845,2,.15353262,3,27368,248,0,0,0
+404,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G3,muni mo yr yr#dep,satpm25_pop,c9_numatten,c9,124.09308,93.655228,.18517148,,,,14.217565,1.0323119,2,.59681034,3,27368,248,0,1,0
+404,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G3,muni mo yr yr#dep,satpm25_pop,c11a_numpat,c11a,-.16733198,.26606649,.52940774,,,,14.217565,2.3915341,2,.30247185,3,27368,248,0,0,0
+404,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G3,muni mo yr yr#dep,satpm25_pop,c11a_numatten,c11a,.21287678,1.2452645,.86426383,,,,14.217565,3.4302332,2,.17994273,3,27368,248,0,1,0
+405,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G4,muni mo#dep yr#dep,satpm25_area,c10_numpat,c10,98.706573,53.137951,.063232489,,,,2.441613,6.1527352,2,.046126503,3,27368,248,0,1,0
+405,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G4,muni mo#dep yr#dep,satpm25_area,c10_numatten,c10,308.23776,124.75623,.013484124,,,,2.441613,5.8084812,2,.054790385,3,27368,248,1,1,0
+405,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G4,muni mo#dep yr#dep,satpm25_area,c5_numpat,c5,12.33045,10.625201,.24584897,,,,2.441613,3.2379839,2,.19809829,3,27368,248,0,1,0
+405,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G4,muni mo#dep yr#dep,satpm25_area,c5_numatten,c5,53.841904,32.167011,.094165273,,,,2.441613,.74223816,2,.68996179,3,27368,248,0,1,0
+405,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G4,muni mo#dep yr#dep,satpm25_area,c9_numpat,c9,11.546415,69.371796,.8678087,,,,2.441613,3.2362354,2,.19827157,3,27368,248,0,1,0
+405,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G4,muni mo#dep yr#dep,satpm25_area,c9_numatten,c9,250.35715,215.45947,.24524821,,,,2.441613,3.5040629,2,.17342129,3,27368,248,0,1,0
+405,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G4,muni mo#dep yr#dep,satpm25_area,c11a_numpat,c11a,.68789935,.83272457,.40875721,,,,2.441613,1.3723259,2,.50350434,3,27368,248,0,1,0
+405,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G4,muni mo#dep yr#dep,satpm25_area,c11a_numatten,c11a,5.7407484,5.4773412,.29459697,,,,2.441613,1.9870057,2,.37027737,3,27368,248,0,1,0
+406,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G4,muni mo#dep yr#dep,satpm25_pop,c10_numpat,c10,139.58603,61.478828,.023178896,,,,2.0548854,3.8369465,2,.14683098,3,27368,248,1,1,0
+406,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G4,muni mo#dep yr#dep,satpm25_pop,c10_numatten,c10,389.94208,148.42422,.0086087398,,,,2.0548854,4.2961617,2,.11670791,3,27368,248,1,1,0
+406,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G4,muni mo#dep yr#dep,satpm25_pop,c5_numpat,c5,18.255814,12.452736,.14264606,,,,2.0548854,2.0622425,2,.35660687,3,27368,248,0,1,0
+406,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G4,muni mo#dep yr#dep,satpm25_pop,c5_numatten,c5,68.547485,34.959267,.049904514,,,,2.0548854,.23594849,2,.88871896,3,27368,248,1,1,0
+406,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G4,muni mo#dep yr#dep,satpm25_pop,c9_numpat,c9,38.731647,73.237129,.59690768,,,,2.0548854,2.5720315,2,.27636972,3,27368,248,0,1,0
+406,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G4,muni mo#dep yr#dep,satpm25_pop,c9_numatten,c9,321.22885,267.41315,.22965594,,,,2.0548854,2.8374314,2,.24202465,3,27368,248,0,1,0
+406,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G4,muni mo#dep yr#dep,satpm25_pop,c11a_numpat,c11a,.9832896,1.0429263,.34577405,,,,2.0548854,1.0492138,2,.59178799,3,27368,248,0,1,0
+406,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G4,muni mo#dep yr#dep,satpm25_pop,c11a_numatten,c11a,8.0516853,7.2325549,.26559851,,,,2.0548854,1.2781919,2,.52776933,3,27368,248,0,1,0
+407,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G5,muni mo#region yr#region,satpm25_area,c10_numpat,c10,134.68349,63.666439,.034391183,,,,2.8651073,1.3582247,2,.50706691,3,27368,248,1,1,0
+407,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G5,muni mo#region yr#region,satpm25_area,c10_numatten,c10,394.69644,161.59439,.014585396,,,,2.8651073,.0062559512,2,.9968769,3,27368,248,1,1,0
+407,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G5,muni mo#region yr#region,satpm25_area,c5_numpat,c5,13.510981,11.005238,.21956469,,,,2.8651073,1.1981491,2,.5493198,3,27368,248,0,1,0
+407,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G5,muni mo#region yr#region,satpm25_area,c5_numatten,c5,1.8360373,31.107935,.95293498,,,,2.8651073,6.2137876,2,.044739712,3,27368,248,0,1,0
+407,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G5,muni mo#region yr#region,satpm25_area,c9_numpat,c9,8.5848589,77.697777,.91202044,,,,2.8651073,3.0143812,2,.22153147,3,27368,248,0,1,0
+407,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G5,muni mo#region yr#region,satpm25_area,c9_numatten,c9,374.44205,260.25418,.1502199,,,,2.8651073,1.3843226,2,.50049317,3,27368,248,0,1,0
+407,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G5,muni mo#region yr#region,satpm25_area,c11a_numpat,c11a,-.072843701,.75523216,.92316157,,,,2.8651073,.097024277,2,.95264578,3,27368,248,0,0,0
+407,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G5,muni mo#region yr#region,satpm25_area,c11a_numatten,c11a,5.3161335,5.1255207,.29964778,,,,2.8651073,.54951459,2,.75975651,3,27368,248,0,1,0
+408,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G5,muni mo#region yr#region,satpm25_pop,c10_numpat,c10,146.00745,63.239002,.020953592,,,,2.8036618,.82418126,2,.66226423,3,27368,248,1,1,0
+408,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G5,muni mo#region yr#region,satpm25_pop,c10_numatten,c10,385.32925,157.94026,.014698848,,,,2.8036618,.52139491,2,.77051401,3,27368,248,1,1,0
+408,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G5,muni mo#region yr#region,satpm25_pop,c5_numpat,c5,14.002343,11.170051,.21000148,,,,2.8036618,1.1091313,2,.57432169,3,27368,248,0,1,0
+408,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G5,muni mo#region yr#region,satpm25_pop,c5_numatten,c5,-8.775527,33.897011,.79572171,,,,2.8036618,6.3725252,2,.041326039,3,27368,248,0,0,0
+408,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G5,muni mo#region yr#region,satpm25_pop,c9_numpat,c9,37.071747,71.60173,.60463315,,,,2.8036618,2.4813828,2,.28918418,3,27368,248,0,1,0
+408,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G5,muni mo#region yr#region,satpm25_pop,c9_numatten,c9,426.13342,262.47351,.10447633,,,,2.8036618,.51101905,2,.77452177,3,27368,248,0,1,0
+408,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G5,muni mo#region yr#region,satpm25_pop,c11a_numpat,c11a,-.027772294,.76741761,.97113144,,,,2.8036618,.1188568,2,.942303,3,27368,248,0,0,0
+408,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G5,muni mo#region yr#region,satpm25_pop,c11a_numatten,c11a,5.9526138,5.5844836,.28645974,,,,2.8036618,.19341138,2,.90782315,3,27368,248,0,1,0
+409,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G6,muni mo#dep yr#region,satpm25_area,c10_numpat,c10,147.88734,74.546738,.047275867,,,,2.2165432,2.2878983,2,.31855851,3,27368,248,1,1,0
+409,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G6,muni mo#dep yr#region,satpm25_area,c10_numatten,c10,359.88287,165.64955,.029813774,,,,2.2165432,4.0871553,2,.12956434,3,27368,248,1,1,0
+409,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G6,muni mo#dep yr#region,satpm25_area,c5_numpat,c5,17.350441,14.180671,.22113052,,,,2.2165432,.28324887,2,.86794716,3,27368,248,0,1,0
+409,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G6,muni mo#dep yr#region,satpm25_area,c5_numatten,c5,67.682999,44.02095,.12416656,,,,2.2165432,3.3319457,2,.18900669,3,27368,248,0,1,0
+409,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G6,muni mo#dep yr#region,satpm25_area,c9_numpat,c9,14.247136,80.321205,.85921228,,,,2.2165432,2.6726053,2,.26281559,3,27368,248,0,1,0
+409,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G6,muni mo#dep yr#region,satpm25_area,c9_numatten,c9,222.41653,231.33731,.33633187,,,,2.2165432,7.134696,2,.028230624,3,27368,248,0,1,0
+409,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G6,muni mo#dep yr#region,satpm25_area,c11a_numpat,c11a,.029372934,.9165203,.97443354,,,,2.2165432,.68753839,2,.70909256,3,27368,248,0,1,0
+409,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G6,muni mo#dep yr#region,satpm25_area,c11a_numatten,c11a,4.9102087,6.4415903,.44590098,,,,2.2165432,2.5840523,2,.27471361,3,27368,248,0,1,0
+410,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G6,muni mo#dep yr#region,satpm25_pop,c10_numpat,c10,183.94827,87.241661,.034988519,,,,1.850886,1.0567646,2,.58955795,3,27368,248,1,1,0
+410,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G6,muni mo#dep yr#region,satpm25_pop,c10_numatten,c10,426.07764,198.57344,.031897482,,,,1.850886,3.0498681,2,.21763541,3,27368,248,1,1,0
+410,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G6,muni mo#dep yr#region,satpm25_pop,c5_numpat,c5,20.883804,16.196693,.19726363,,,,1.850886,.065377794,2,.9678396,3,27368,248,0,1,0
+410,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G6,muni mo#dep yr#region,satpm25_pop,c5_numatten,c5,73.389908,47.790359,.12462093,,,,1.850886,3.3792338,2,.18459022,3,27368,248,0,1,0
+410,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G6,muni mo#dep yr#region,satpm25_pop,c9_numpat,c9,46.598866,85.337692,.58502984,,,,1.850886,1.9455353,2,.37803531,3,27368,248,0,1,0
+410,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G6,muni mo#dep yr#region,satpm25_pop,c9_numatten,c9,327.9942,278.24289,.23847565,,,,1.850886,5.4770083,2,.064667009,3,27368,248,0,1,0
+410,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G6,muni mo#dep yr#region,satpm25_pop,c11a_numpat,c11a,.14190434,1.1076393,.89805859,,,,1.850886,.71415925,2,.69971681,3,27368,248,0,1,0
+410,sls,wins,idw50,IDW capacity 50km (NEW),5,lag only,G6,muni mo#dep yr#region,satpm25_pop,c11a_numatten,c11a,6.6397457,8.2641697,.42172179,,,,1.850886,1.8851795,2,.3896175,3,27368,248,0,1,0
+411,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G1,muni mo yr,satpm25_area,c10_numpat,c10,1.4145389,25.213253,.95525974,,,,12.75938,1.1347154,1,.28677174,2,27368,248,0,1,0
+411,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G1,muni mo yr,satpm25_area,c10_numatten,c10,-3.4646049,60.82795,.95457911,,,,12.75938,.68277222,1,.40863374,2,27368,248,0,0,0
+411,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G1,muni mo yr,satpm25_area,c5_numpat,c5,.63181919,4.6959987,.89297229,,,,12.75938,10.780041,1,.0010260043,2,27368,248,0,1,0
+411,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G1,muni mo yr,satpm25_area,c5_numatten,c5,-12.354693,14.525146,.39500672,,,,12.75938,2.9118323,1,.087931924,2,27368,248,0,0,0
+411,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G1,muni mo yr,satpm25_area,c9_numpat,c9,-4.0539584,33.080402,.90246451,,,,12.75938,5.6903744,1,.017058214,2,27368,248,0,0,0
+411,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G1,muni mo yr,satpm25_area,c9_numatten,c9,171.64606,98.689354,.081989713,,,,12.75938,.05807592,1,.80956328,2,27368,248,0,1,0
+411,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G1,muni mo yr,satpm25_area,c11a_numpat,c11a,-.68104255,.34204349,.046469968,,,,12.75938,2.8247144,1,.092823401,2,27368,248,1,0,0
+411,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G1,muni mo yr,satpm25_area,c11a_numatten,c11a,-2.9023154,1.7117537,.089976512,,,,12.75938,2.4481063,1,.11766674,2,27368,248,0,0,0
+412,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G1,muni mo yr,satpm25_pop,c10_numpat,c10,1.2106409,24.122412,.95997304,,,,11.649065,1.1067119,1,.29279783,2,27368,248,0,1,0
+412,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G1,muni mo yr,satpm25_pop,c10_numatten,c10,-3.0897543,58.219425,.95767546,,,,11.649065,.67849177,1,.41010657,2,27368,248,0,0,0
+412,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G1,muni mo yr,satpm25_pop,c5_numpat,c5,.54317814,4.4968548,.90385681,,,,11.649065,10.737884,1,.0010496434,2,27368,248,0,1,0
+412,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G1,muni mo yr,satpm25_pop,c5_numatten,c5,-12.000277,13.946339,.38953513,,,,11.649065,2.8332603,1,.092330746,2,27368,248,0,0,0
+412,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G1,muni mo yr,satpm25_pop,c9_numpat,c9,-4.2168298,31.674967,.89409202,,,,11.649065,5.6096754,1,.017861573,2,27368,248,0,0,0
+412,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G1,muni mo yr,satpm25_pop,c9_numatten,c9,164.7052,96.732323,.08862602,,,,11.649065,.037086077,1,.84728992,2,27368,248,0,1,0
+412,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G1,muni mo yr,satpm25_pop,c11a_numpat,c11a,-.657619,.32514107,.043118011,,,,11.649065,2.7584777,1,.096740246,2,27368,248,1,0,0
+412,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G1,muni mo yr,satpm25_pop,c11a_numatten,c11a,-2.758455,1.6240872,.089420073,,,,11.649065,2.5418551,1,.11086446,2,27368,248,0,0,0
+413,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G3,muni mo yr yr#dep,satpm25_area,c10_numpat,c10,55.773106,22.439648,.012937995,,,,13.3738,1.0026249,1,.3166762,2,27368,248,1,1,0
+413,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G3,muni mo yr yr#dep,satpm25_area,c10_numatten,c10,124.18191,46.82077,.0079949647,,,,13.3738,1.4549823,1,.22773018,2,27368,248,1,1,0
+413,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G3,muni mo yr yr#dep,satpm25_area,c5_numpat,c5,10.604416,4.6896911,.023745734,,,,13.3738,6.4676037,1,.010985857,2,27368,248,1,1,0
+413,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G3,muni mo yr yr#dep,satpm25_area,c5_numatten,c5,17.929121,15.92588,.26025644,,,,13.3738,1.6909342,1,.19347787,2,27368,248,0,1,0
+413,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G3,muni mo yr yr#dep,satpm25_area,c9_numpat,c9,34.29348,24.393263,.15976611,,,,13.3738,3.4179327,1,.064491726,2,27368,248,0,1,0
+413,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G3,muni mo yr yr#dep,satpm25_area,c9_numatten,c9,162.56564,86.282082,.059548989,,,,13.3738,1.0047733,1,.31615829,2,27368,248,0,1,0
+413,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G3,muni mo yr yr#dep,satpm25_area,c11a_numpat,c11a,.17863657,.25038996,.47557762,,,,13.3738,2.3393228,1,.12614438,2,27368,248,0,1,0
+413,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G3,muni mo yr yr#dep,satpm25_area,c11a_numatten,c11a,.77130532,1.3219777,.55959177,,,,13.3738,3.2854369,1,.069897026,2,27368,248,0,1,0
+414,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G3,muni mo yr yr#dep,satpm25_pop,c10_numpat,c10,52.773594,21.427574,.013782511,,,,12.19114,1.1054926,1,.29306388,2,27368,248,1,1,0
+414,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G3,muni mo yr yr#dep,satpm25_pop,c10_numatten,c10,118.13974,45.479259,.009386085,,,,12.19114,1.3545916,1,.24447702,2,27368,248,1,1,0
+414,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G3,muni mo yr yr#dep,satpm25_pop,c5_numpat,c5,10.009953,4.3838172,.022407567,,,,12.19114,7.1424103,1,.0075281905,2,27368,248,1,1,0
+414,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G3,muni mo yr yr#dep,satpm25_pop,c5_numatten,c5,16.907621,15.012291,.26005891,,,,12.19114,1.7329113,1,.18803951,2,27368,248,0,1,0
+414,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G3,muni mo yr yr#dep,satpm25_pop,c9_numpat,c9,32.317913,23.403784,.16731462,,,,12.19114,3.5348852,1,.060090497,2,27368,248,0,1,0
+414,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G3,muni mo yr yr#dep,satpm25_pop,c9_numatten,c9,154.6156,83.676743,.064635232,,,,12.19114,.95251089,1,.329081,2,27368,248,0,1,0
+414,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G3,muni mo yr yr#dep,satpm25_pop,c11a_numpat,c11a,.16596307,.23715286,.48404297,,,,12.19114,2.3662941,1,.12398107,2,27368,248,0,1,0
+414,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G3,muni mo yr yr#dep,satpm25_pop,c11a_numatten,c11a,.75998181,1.2564074,.54525548,,,,12.19114,3.2742364,1,.070375666,2,27368,248,0,1,0
+415,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G4,muni mo#dep yr#dep,satpm25_area,c10_numpat,c10,-50.371609,18.419222,.0062431376,,,,9.3218632,7.002656,1,.0081388876,2,27368,248,1,0,0
+415,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G4,muni mo#dep yr#dep,satpm25_area,c10_numatten,c10,-29.493725,46.732315,.52796173,,,,9.3218632,9.5448618,1,.0020050996,2,27368,248,0,0,0
+415,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G4,muni mo#dep yr#dep,satpm25_area,c5_numpat,c5,-7.9249043,3.2656116,.015233709,,,,9.3218632,4.2458005,1,.039347515,2,27368,248,1,0,0
+415,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G4,muni mo#dep yr#dep,satpm25_area,c5_numatten,c5,-14.961605,16.265833,.35766789,,,,9.3218632,1.3355807,1,.24781482,2,27368,248,0,0,0
+415,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G4,muni mo#dep yr#dep,satpm25_area,c9_numpat,c9,-46.774048,17.487537,.0074794488,,,,9.3218632,1.9347398,1,.16424081,2,27368,248,1,0,0
+415,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G4,muni mo#dep yr#dep,satpm25_area,c9_numatten,c9,27.796972,64.796089,.66792941,,,,9.3218632,3.6145952,1,.057274662,2,27368,248,0,1,0
+415,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G4,muni mo#dep yr#dep,satpm25_area,c11a_numpat,c11a,-.39180836,.40994534,.33919472,,,,9.3218632,.14541568,1,.70295537,2,27368,248,0,0,0
+415,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G4,muni mo#dep yr#dep,satpm25_area,c11a_numatten,c11a,3.4799194,2.0832186,.094829708,,,,9.3218632,1.0758693,1,.29962346,2,27368,248,0,1,0
+416,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G4,muni mo#dep yr#dep,satpm25_pop,c10_numpat,c10,-48.736797,17.729952,.0059806625,,,,9.0722866,7.1415195,1,.0075319302,2,27368,248,1,0,0
+416,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G4,muni mo#dep yr#dep,satpm25_pop,c10_numatten,c10,-28.258148,45.16584,.53154248,,,,9.0722866,9.6104012,1,.0019347834,2,27368,248,0,0,0
+416,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G4,muni mo#dep yr#dep,satpm25_pop,c5_numpat,c5,-7.6734681,3.1357417,.014401153,,,,9.0722866,4.2999616,1,.038113236,2,27368,248,1,0,0
+416,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G4,muni mo#dep yr#dep,satpm25_pop,c5_numatten,c5,-14.484587,15.721045,.35686764,,,,9.0722866,1.3401369,1,.24700983,2,27368,248,0,0,0
+416,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G4,muni mo#dep yr#dep,satpm25_pop,c9_numpat,c9,-45.310013,16.736202,.0067831837,,,,9.0722866,1.98104,1,.15928088,2,27368,248,1,0,0
+416,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G4,muni mo#dep yr#dep,satpm25_pop,c9_numatten,c9,27.31674,62.927525,.664217,,,,9.0722866,3.5972831,1,.05787408,2,27368,248,0,1,0
+416,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G4,muni mo#dep yr#dep,satpm25_pop,c11a_numpat,c11a,-.38000065,.39650869,.33787796,,,,9.0722866,.14666541,1,.70174259,2,27368,248,0,0,0
+416,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G4,muni mo#dep yr#dep,satpm25_pop,c11a_numatten,c11a,3.3790269,2.013329,.09328305,,,,9.0722866,1.0684671,1,.30129194,2,27368,248,0,1,0
+417,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G5,muni mo#region yr#region,satpm25_area,c10_numpat,c10,-6.7423348,15.405252,.66162938,,,,10.791718,5.8987913,1,.015151279,2,27368,248,0,0,0
+417,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G5,muni mo#region yr#region,satpm25_area,c10_numatten,c10,65.668159,43.246677,.12889956,,,,10.791718,6.9218397,1,.0085149333,2,27368,248,0,1,0
+417,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G5,muni mo#region yr#region,satpm25_area,c5_numpat,c5,-6.2154045,3.6651146,.08991842,,,,10.791718,3.5593517,1,.059210859,2,27368,248,0,0,0
+417,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G5,muni mo#region yr#region,satpm25_area,c5_numatten,c5,-37.914066,14.039,.0069209435,,,,10.791718,.0063710273,1,.93638146,2,27368,248,1,0,0
+417,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G5,muni mo#region yr#region,satpm25_area,c9_numpat,c9,-46.727165,28.14131,.09682446,,,,10.791718,.853091,1,.35567936,2,27368,248,0,0,0
+417,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G5,muni mo#region yr#region,satpm25_area,c9_numatten,c9,104.04508,92.587883,.2611216,,,,10.791718,2.9841671,1,.084082536,2,27368,248,0,1,0
+417,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G5,muni mo#region yr#region,satpm25_area,c11a_numpat,c11a,-.65654951,.41609141,.11458923,,,,10.791718,1.2130662,1,.2707257,2,27368,248,0,0,0
+417,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G5,muni mo#region yr#region,satpm25_area,c11a_numatten,c11a,3.4177043,2.0647311,.097868115,,,,10.791718,.75691837,1,.38429463,2,27368,248,0,1,0
+418,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G5,muni mo#region yr#region,satpm25_pop,c10_numpat,c10,-6.004056,15.233845,.69348794,,,,9.8151627,5.9320426,1,.014867997,2,27368,248,0,0,0
+418,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G5,muni mo#region yr#region,satpm25_pop,c10_numatten,c10,66.380905,43.241493,.12475425,,,,9.8151627,6.8089437,1,.00907024,2,27368,248,0,1,0
+418,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G5,muni mo#region yr#region,satpm25_pop,c5_numpat,c5,-6.0564675,3.6432135,.096433178,,,,9.8151627,3.6592238,1,.055759601,2,27368,248,0,0,0
+418,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G5,muni mo#region yr#region,satpm25_pop,c5_numatten,c5,-37.42701,13.611097,.0059642172,,,,9.8151627,.005326224,1,.94182128,2,27368,248,1,0,0
+418,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G5,muni mo#region yr#region,satpm25_pop,c9_numpat,c9,-45.810982,27.751842,.098792382,,,,9.8151627,.89143175,1,.34508961,2,27368,248,0,0,0
+418,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G5,muni mo#region yr#region,satpm25_pop,c9_numatten,c9,104.41084,92.292831,.25792906,,,,9.8151627,2.9286807,1,.087018579,2,27368,248,0,1,0
+418,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G5,muni mo#region yr#region,satpm25_pop,c11a_numpat,c11a,-.64524776,.40681809,.11272019,,,,9.8151627,1.2585667,1,.26192257,2,27368,248,0,0,0
+418,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G5,muni mo#region yr#region,satpm25_pop,c11a_numatten,c11a,3.3830898,2.0564511,.099946961,,,,9.8151627,.75519812,1,.38483545,2,27368,248,0,1,0
+419,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G6,muni mo#dep yr#region,satpm25_area,c10_numpat,c10,-58.231892,18.194294,.0013716184,,,,9.8962584,5.3366284,1,.020881822,2,27368,248,1,0,0
+419,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G6,muni mo#dep yr#region,satpm25_area,c10_numatten,c10,-68.954582,50.306564,.1704724,,,,9.8962584,8.5305347,1,.0034923702,2,27368,248,0,0,0
+419,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G6,muni mo#dep yr#region,satpm25_area,c5_numpat,c5,-10.287651,3.3668253,.0022461535,,,,9.8962584,1.4346126,1,.23101312,2,27368,248,1,0,0
+419,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G6,muni mo#dep yr#region,satpm25_area,c5_numatten,c5,-25.507849,15.603026,.10209068,,,,9.8962584,.084028922,1,.77191001,2,27368,248,0,0,0
+419,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G6,muni mo#dep yr#region,satpm25_area,c9_numpat,c9,-63.613419,20.140795,.0015861792,,,,9.8962584,.49431551,1,.48200855,2,27368,248,1,0,0
+419,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G6,muni mo#dep yr#region,satpm25_area,c9_numatten,c9,-40.074596,74.538742,.59082943,,,,9.8962584,4.2655549,1,.038892545,2,27368,248,0,0,0
+419,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G6,muni mo#dep yr#region,satpm25_area,c11a_numpat,c11a,-.67062598,.40713242,.099518225,,,,9.8962584,.037482277,1,.84648645,2,27368,248,0,0,0
+419,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G6,muni mo#dep yr#region,satpm25_area,c11a_numatten,c11a,1.8151072,1.9943821,.36276445,,,,9.8962584,1.8219755,1,.17707831,2,27368,248,0,1,0
+420,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G6,muni mo#dep yr#region,satpm25_pop,c10_numpat,c10,-58.57959,17.992668,.0011309417,,,,9.8224945,5.4522367,1,.019543288,2,27368,248,1,0,0
+420,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G6,muni mo#dep yr#region,satpm25_pop,c10_numatten,c10,-73.404274,48.856915,.13298514,,,,9.8224945,8.6786461,1,.0032196008,2,27368,248,0,0,0
+420,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G6,muni mo#dep yr#region,satpm25_pop,c5_numpat,c5,-10.150337,3.2843318,.0019979719,,,,9.8224945,1.414462,1,.23431709,2,27368,248,1,0,0
+420,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G6,muni mo#dep yr#region,satpm25_pop,c5_numatten,c5,-24.548267,15.253377,.10753632,,,,9.8224945,.093843676,1,.75934643,2,27368,248,0,0,0
+420,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G6,muni mo#dep yr#region,satpm25_pop,c9_numpat,c9,-62.436275,19.50288,.0013676742,,,,9.8224945,.48968887,1,.48406613,2,27368,248,1,0,0
+420,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G6,muni mo#dep yr#region,satpm25_pop,c9_numatten,c9,-47.081383,71.926605,.51274121,,,,9.8224945,4.2808895,1,.038543176,2,27368,248,0,0,0
+420,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G6,muni mo#dep yr#region,satpm25_pop,c11a_numpat,c11a,-.65083647,.39269584,.097447678,,,,9.8224945,.028981792,1,.86482108,2,27368,248,0,0,0
+420,sls,wins,idwtot50,IDW total capacity 50km (NEW),1,full (contemp+lag),G6,muni mo#dep yr#region,satpm25_pop,c11a_numatten,c11a,1.6983781,1.9210138,.37663949,,,,9.8224945,1.8356581,1,.1754607,2,27368,248,0,1,0
+421,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G1,muni mo yr,satpm25_area,c10_numpat,c10,9.4955893,29.108194,.74426013,,,,18.57885,0,0,,1,27368,248,0,1,0
+421,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G1,muni mo yr,satpm25_area,c10_numatten,c10,-16.351509,66.602547,.80606252,,,,18.57885,0,0,,1,27368,248,0,0,0
+421,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G1,muni mo yr,satpm25_area,c5_numpat,c5,4.1064553,5.1862164,.42847624,,,,18.57885,0,0,,1,27368,248,0,1,0
+421,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G1,muni mo yr,satpm25_area,c5_numatten,c5,-3.8456643,17.572104,.82676649,,,,18.57885,0,0,,1,27368,248,0,0,0
+421,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G1,muni mo yr,satpm25_area,c9_numpat,c9,14.216606,33.869946,.67467469,,,,18.57885,0,0,,1,27368,248,0,1,0
+421,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G1,muni mo yr,satpm25_area,c9_numatten,c9,165.25507,100.49326,.10008547,,,,18.57885,0,0,,1,27368,248,0,1,0
+421,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G1,muni mo yr,satpm25_area,c11a_numpat,c11a,-.42748317,.33812404,.20612983,,,,18.57885,0,0,,1,27368,248,0,0,0
+421,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G1,muni mo yr,satpm25_area,c11a_numatten,c11a,-4.2635069,1.7195734,.013160439,,,,18.57885,0,0,,1,27368,248,1,0,0
+422,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G1,muni mo yr,satpm25_pop,c10_numpat,c10,9.1771765,28.188742,.74475592,,,,18.632643,0,0,,1,27368,248,0,1,0
+422,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G1,muni mo yr,satpm25_pop,c10_numatten,c10,-15.8032,64.183319,.80551213,,,,18.632643,0,0,,1,27368,248,0,0,0
+422,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G1,muni mo yr,satpm25_pop,c5_numpat,c5,3.968755,4.9977508,.42713243,,,,18.632643,0,0,,1,27368,248,0,1,0
+422,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G1,muni mo yr,satpm25_pop,c5_numatten,c5,-3.7167091,17.011572,.8270542,,,,18.632643,0,0,,1,27368,248,0,0,0
+422,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G1,muni mo yr,satpm25_pop,c9_numpat,c9,13.739885,32.890408,.67613173,,,,18.632643,0,0,,1,27368,248,0,1,0
+422,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G1,muni mo yr,satpm25_pop,c9_numatten,c9,159.71364,99.205933,.10741529,,,,18.632643,0,0,,1,27368,248,0,1,0
+422,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G1,muni mo yr,satpm25_pop,c11a_numpat,c11a,-.41314855,.32646826,.20568889,,,,18.632643,0,0,,1,27368,248,0,0,0
+422,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G1,muni mo yr,satpm25_pop,c11a_numatten,c11a,-4.1205401,1.6348802,.011722394,,,,18.632643,0,0,,1,27368,248,1,0,0
+423,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G3,muni mo yr yr#dep,satpm25_area,c10_numpat,c10,63.215134,25.897207,.014646575,,,,19.815193,0,0,,1,27368,248,1,1,0
+423,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G3,muni mo yr yr#dep,satpm25_area,c10_numatten,c10,99.511292,53.918068,.064950034,,,,19.815193,0,0,,1,27368,248,0,1,0
+423,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G3,muni mo yr yr#dep,satpm25_area,c5_numpat,c5,13.584457,5.6617022,.01642379,,,,19.815193,0,0,,1,27368,248,1,1,0
+423,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G3,muni mo yr yr#dep,satpm25_area,c5_numatten,c5,24.032095,19.108847,.20852116,,,,19.815193,0,0,,1,27368,248,0,1,0
+423,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G3,muni mo yr yr#dep,satpm25_area,c9_numpat,c9,47.374241,25.114031,.059245721,,,,19.815193,0,0,,1,27368,248,0,1,0
+423,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G3,muni mo yr yr#dep,satpm25_area,c9_numatten,c9,132.87962,84.879402,.11746319,,,,19.815193,0,0,,1,27368,248,0,1,0
+423,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G3,muni mo yr yr#dep,satpm25_area,c11a_numpat,c11a,.40117565,.3033202,.18596368,,,,19.815193,0,0,,1,27368,248,0,1,0
+423,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G3,muni mo yr yr#dep,satpm25_area,c11a_numatten,c11a,-1.0800613,1.3915201,.43764642,,,,19.815193,0,0,,1,27368,248,0,0,0
+424,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G3,muni mo yr yr#dep,satpm25_pop,c10_numpat,c10,60.412205,25.023272,.015768034,,,,19.881969,0,0,,1,27368,248,1,1,0
+424,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G3,muni mo yr yr#dep,satpm25_pop,c10_numatten,c10,95.099007,52.443905,.069778301,,,,19.881969,0,0,,1,27368,248,0,1,0
+424,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G3,muni mo yr yr#dep,satpm25_pop,c5_numpat,c5,12.982129,5.3237891,.014747826,,,,19.881969,0,0,,1,27368,248,1,1,0
+424,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G3,muni mo yr yr#dep,satpm25_pop,c5_numatten,c5,22.966522,18.096607,.20440307,,,,19.881969,0,0,,1,27368,248,0,1,0
+424,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G3,muni mo yr yr#dep,satpm25_pop,c9_numpat,c9,45.273689,24.406839,.063602068,,,,19.881969,0,0,,1,27368,248,0,1,0
+424,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G3,muni mo yr yr#dep,satpm25_pop,c9_numatten,c9,126.9878,82.828621,.12524158,,,,19.881969,0,0,,1,27368,248,0,1,0
+424,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G3,muni mo yr yr#dep,satpm25_pop,c11a_numpat,c11a,.38338771,.28691876,.18147609,,,,19.881969,0,0,,1,27368,248,0,1,0
+424,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G3,muni mo yr yr#dep,satpm25_pop,c11a_numatten,c11a,-1.032172,1.3321086,.43843383,,,,19.881969,0,0,,1,27368,248,0,0,0
+425,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G4,muni mo#dep yr#dep,satpm25_area,c10_numpat,c10,-206.78174,87.955566,.018724067,,,,8.8979206,0,0,,1,27368,248,1,0,0
+425,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G4,muni mo#dep yr#dep,satpm25_area,c10_numatten,c10,-436.06635,179.40901,.015075049,,,,8.8979206,0,0,,1,27368,248,1,0,0
+425,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G4,muni mo#dep yr#dep,satpm25_area,c5_numpat,c5,-26.006588,12.618499,.039304085,,,,8.8979206,0,0,,1,27368,248,1,0,0
+425,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G4,muni mo#dep yr#dep,satpm25_area,c5_numatten,c5,-51.731232,44.857872,.24881794,,,,8.8979206,0,0,,1,27368,248,0,0,0
+425,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G4,muni mo#dep yr#dep,satpm25_area,c9_numpat,c9,-130.8871,73.546616,.075133577,,,,8.8979206,0,0,,1,27368,248,0,0,0
+425,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G4,muni mo#dep yr#dep,satpm25_area,c9_numatten,c9,-363.33725,233.84938,.12025043,,,,8.8979206,0,0,,1,27368,248,0,0,0
+425,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G4,muni mo#dep yr#dep,satpm25_area,c11a_numpat,c11a,-.58041888,.68851423,.39922732,,,,8.8979206,0,0,,1,27368,248,0,0,0
+425,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G4,muni mo#dep yr#dep,satpm25_area,c11a_numatten,c11a,.6514858,3.2455065,.84090602,,,,8.8979206,0,0,,1,27368,248,0,1,0
+426,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G4,muni mo#dep yr#dep,satpm25_pop,c10_numpat,c10,-200.86986,82.140938,.014467983,,,,10.029044,0,0,,1,27368,248,1,0,0
+426,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G4,muni mo#dep yr#dep,satpm25_pop,c10_numatten,c10,-423.59924,165.88707,.01066341,,,,10.029044,0,0,,1,27368,248,1,0,0
+426,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G4,muni mo#dep yr#dep,satpm25_pop,c5_numpat,c5,-25.26306,11.909093,.033894438,,,,10.029044,0,0,,1,27368,248,1,0,0
+426,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G4,muni mo#dep yr#dep,satpm25_pop,c5_numatten,c5,-50.252235,43.398552,.24689493,,,,10.029044,0,0,,1,27368,248,0,0,0
+426,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G4,muni mo#dep yr#dep,satpm25_pop,c9_numpat,c9,-127.14503,68.572632,.063715428,,,,10.029044,0,0,,1,27368,248,0,0,0
+426,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G4,muni mo#dep yr#dep,satpm25_pop,c9_numatten,c9,-352.94943,217.95135,.10536219,,,,10.029044,0,0,,1,27368,248,0,0,0
+426,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G4,muni mo#dep yr#dep,satpm25_pop,c11a_numpat,c11a,-.56382471,.66743207,.3982408,,,,10.029044,0,0,,1,27368,248,0,0,0
+426,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G4,muni mo#dep yr#dep,satpm25_pop,c11a_numatten,c11a,.63285983,3.1508198,.84081149,,,,10.029044,0,0,,1,27368,248,0,1,0
+427,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G5,muni mo#region yr#region,satpm25_area,c10_numpat,c10,-604.6499,810.18182,.45547786,,,,.59682244,0,0,,1,27368,248,0,0,0
+427,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G5,muni mo#region yr#region,satpm25_area,c10_numatten,c10,-1385.948,1810.0587,.4438594,,,,.59682244,0,0,,1,27368,248,0,0,0
+427,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G5,muni mo#region yr#region,satpm25_area,c5_numpat,c5,-77.220917,102.83501,.45270053,,,,.59682244,0,0,,1,27368,248,0,0,0
+427,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G5,muni mo#region yr#region,satpm25_area,c5_numatten,c5,-26.942348,130.09703,.83593625,,,,.59682244,0,0,,1,27368,248,0,0,0
+427,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G5,muni mo#region yr#region,satpm25_area,c9_numpat,c9,-324.00146,510.06647,.52528876,,,,.59682244,0,0,,1,27368,248,0,0,0
+427,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G5,muni mo#region yr#region,satpm25_area,c9_numatten,c9,-1493.0841,2100.1987,.47713059,,,,.59682244,0,0,,1,27368,248,0,0,0
+427,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G5,muni mo#region yr#region,satpm25_area,c11a_numpat,c11a,-3.1060479,4.5861979,.49824107,,,,.59682244,0,0,,1,27368,248,0,0,0
+427,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G5,muni mo#region yr#region,satpm25_area,c11a_numatten,c11a,-6.1234317,12.118486,.61335045,,,,.59682244,0,0,,1,27368,248,0,0,0
+428,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G5,muni mo#region yr#region,satpm25_pop,c10_numpat,c10,-612.39166,773.60999,.42859247,,,,.68228829,0,0,,1,27368,248,0,0,0
+428,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G5,muni mo#region yr#region,satpm25_pop,c10_numatten,c10,-1403.6931,1712.261,.41233626,,,,.68228829,0,0,,1,27368,248,0,0,0
+428,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G5,muni mo#region yr#region,satpm25_pop,c5_numpat,c5,-78.209625,98.287857,.42619473,,,,.68228829,0,0,,1,27368,248,0,0,0
+428,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G5,muni mo#region yr#region,satpm25_pop,c5_numatten,c5,-27.287308,132.13986,.83639783,,,,.68228829,0,0,,1,27368,248,0,0,0
+428,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G5,muni mo#region yr#region,satpm25_pop,c9_numpat,c9,-328.14984,485.42172,.4990344,,,,.68228829,0,0,,1,27368,248,0,0,0
+428,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G5,muni mo#region yr#region,satpm25_pop,c9_numatten,c9,-1512.201,1977.5118,.44445089,,,,.68228829,0,0,,1,27368,248,0,0,0
+428,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G5,muni mo#region yr#region,satpm25_pop,c11a_numpat,c11a,-3.1458166,4.4964871,.48416683,,,,.68228829,0,0,,1,27368,248,0,0,0
+428,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G5,muni mo#region yr#region,satpm25_pop,c11a_numatten,c11a,-6.2018342,12.005282,.60544091,,,,.68228829,0,0,,1,27368,248,0,0,0
+429,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G6,muni mo#dep yr#region,satpm25_area,c10_numpat,c10,-240.15065,112.89909,.033409569,,,,7.4167895,0,0,,1,27368,248,1,0,0
+429,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G6,muni mo#dep yr#region,satpm25_area,c10_numatten,c10,-617.48486,261.57791,.018244645,,,,7.4167895,0,0,,1,27368,248,1,0,0
+429,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G6,muni mo#dep yr#region,satpm25_area,c5_numpat,c5,-26.031584,16.996315,.12562077,,,,7.4167895,0,0,,1,27368,248,0,0,0
+429,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G6,muni mo#dep yr#region,satpm25_area,c5_numatten,c5,-13.46998,49.920044,.78729022,,,,7.4167895,0,0,,1,27368,248,0,0,0
+429,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G6,muni mo#dep yr#region,satpm25_area,c9_numpat,c9,-133.90144,111.42076,.22945499,,,,7.4167895,0,0,,1,27368,248,0,0,0
+429,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G6,muni mo#dep yr#region,satpm25_area,c9_numatten,c9,-723.55609,388.79343,.062739998,,,,7.4167895,0,0,,1,27368,248,0,0,0
+429,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G6,muni mo#dep yr#region,satpm25_area,c11a_numpat,c11a,-.80281812,.83832884,.33824378,,,,7.4167895,0,0,,1,27368,248,0,0,0
+429,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G6,muni mo#dep yr#region,satpm25_area,c11a_numatten,c11a,-3.0380991,3.9185219,.43815202,,,,7.4167895,0,0,,1,27368,248,0,0,0
+430,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G6,muni mo#dep yr#region,satpm25_pop,c10_numpat,c10,-226.85735,99.451317,.022543151,,,,9.5234947,0,0,,1,27368,248,1,0,0
+430,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G6,muni mo#dep yr#region,satpm25_pop,c10_numatten,c10,-583.30457,225.01279,.0095331762,,,,9.5234947,0,0,,1,27368,248,1,0,0
+430,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G6,muni mo#dep yr#region,satpm25_pop,c5_numpat,c5,-24.59063,15.524639,.11319955,,,,9.5234947,0,0,,1,27368,248,0,0,0
+430,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G6,muni mo#dep yr#region,satpm25_pop,c5_numatten,c5,-12.724362,47.192726,.78744841,,,,9.5234947,0,0,,1,27368,248,0,0,0
+430,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G6,muni mo#dep yr#region,satpm25_pop,c9_numpat,c9,-126.48946,100.79861,.20952483,,,,9.5234947,0,0,,1,27368,248,0,0,0
+430,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G6,muni mo#dep yr#region,satpm25_pop,c9_numatten,c9,-683.50433,336.82742,.042433657,,,,9.5234947,0,0,,1,27368,248,1,0,0
+430,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G6,muni mo#dep yr#region,satpm25_pop,c11a_numpat,c11a,-.75837892,.78389585,.33331987,,,,9.5234947,0,0,,1,27368,248,0,0,0
+430,sls,wins,idwtot50,IDW total capacity 50km (NEW),2,contemp only,G6,muni mo#dep yr#region,satpm25_pop,c11a_numatten,c11a,-2.8699281,3.6798306,.43544522,,,,9.5234947,0,0,,1,27368,248,0,0,0
+431,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G1,muni mo yr,satpm25_area,c10_numpat,c10,-3.5054765,23.444733,.88114268,,,,25.163244,0,0,,1,27368,248,0,0,0
+431,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G1,muni mo yr,satpm25_area,c10_numatten,c10,4.3813758,58.935535,.94073838,,,,25.163244,0,0,,1,27368,248,0,1,0
+431,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G1,muni mo yr,satpm25_area,c5_numpat,c5,-1.4836563,4.6231194,.74827021,,,,25.163244,0,0,,1,27368,248,0,0,0
+431,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G1,muni mo yr,satpm25_area,c5_numatten,c5,-17.535276,13.593687,.19706544,,,,25.163244,0,0,,1,27368,248,0,0,0
+431,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G1,muni mo yr,satpm25_area,c9_numpat,c9,-15.177692,33.398872,.64951408,,,,25.163244,0,0,,1,27368,248,0,0,0
+431,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G1,muni mo yr,satpm25_area,c9_numatten,c9,175.53711,100.73833,.081419989,,,,25.163244,0,0,,1,27368,248,0,1,0
+431,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G1,muni mo yr,satpm25_area,c11a_numpat,c11a,-.83541805,.3792713,.027616439,,,,25.163244,0,0,,1,27368,248,1,0,0
+431,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G1,muni mo yr,satpm25_area,c11a_numatten,c11a,-2.0735762,1.8859613,.27155888,,,,25.163244,0,0,,1,27368,248,0,0,0
+432,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G1,muni mo yr,satpm25_pop,c10_numpat,c10,-3.3461807,22.367899,.88108224,,,,23.292854,0,0,,1,27368,248,0,0,0
+432,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G1,muni mo yr,satpm25_pop,c10_numatten,c10,4.1822772,56.301132,.94078434,,,,23.292854,0,0,,1,27368,248,0,1,0
+432,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G1,muni mo yr,satpm25_pop,c5_numpat,c5,-1.416236,4.4166031,.74846667,,,,23.292854,0,0,,1,27368,248,0,0,0
+432,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G1,muni mo yr,satpm25_pop,c5_numatten,c5,-16.73844,13.004503,.19805026,,,,23.292854,0,0,,1,27368,248,0,0,0
+432,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G1,muni mo yr,satpm25_pop,c9_numpat,c9,-14.487988,31.725803,.64791358,,,,23.292854,0,0,,1,27368,248,0,0,0
+432,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G1,muni mo yr,satpm25_pop,c9_numatten,c9,167.56035,98.197159,.087939844,,,,23.292854,0,0,,1,27368,248,0,1,0
+432,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G1,muni mo yr,satpm25_pop,c11a_numpat,c11a,-.79745495,.35596323,.025073187,,,,23.292854,0,0,,1,27368,248,1,0,0
+432,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G1,muni mo yr,satpm25_pop,c11a_numatten,c11a,-1.9793487,1.7846801,.26739675,,,,23.292854,0,0,,1,27368,248,0,0,0
+433,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G3,muni mo yr yr#dep,satpm25_area,c10_numpat,c10,51.504448,21.43265,.016257472,,,,26.841448,0,0,,1,27368,248,1,1,0
+433,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G3,muni mo yr yr#dep,satpm25_area,c10_numatten,c10,138.33267,44.929874,.0020779616,,,,26.841448,0,0,,1,27368,248,1,1,0
+433,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G3,muni mo yr yr#dep,satpm25_area,c5_numpat,c5,8.8951006,4.4099026,.043687776,,,,26.841448,0,0,,1,27368,248,1,1,0
+433,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G3,muni mo yr yr#dep,satpm25_area,c5_numatten,c5,14.42853,14.885553,.33239678,,,,26.841448,0,0,,1,27368,248,0,1,0
+433,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G3,muni mo yr yr#dep,satpm25_area,c9_numpat,c9,26.790516,25.140493,.28659001,,,,26.841448,0,0,,1,27368,248,0,1,0
+433,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G3,muni mo yr yr#dep,satpm25_area,c9_numatten,c9,179.59319,89.851593,.045632616,,,,26.841448,0,0,,1,27368,248,1,1,0
+433,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G3,muni mo yr yr#dep,satpm25_area,c11a_numpat,c11a,.050990876,.27107155,.85079157,,,,26.841448,0,0,,1,27368,248,0,1,0
+433,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G3,muni mo yr yr#dep,satpm25_area,c11a_numatten,c11a,1.8332266,1.4755174,.2140781,,,,26.841448,0,0,,1,27368,248,0,1,0
+434,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G3,muni mo yr yr#dep,satpm25_pop,c10_numpat,c10,48.634544,20.350821,.016857209,,,,24.575285,0,0,,1,27368,248,1,1,0
+434,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G3,muni mo yr yr#dep,satpm25_pop,c10_numatten,c10,130.62457,43.727337,.0028149758,,,,24.575285,0,0,,1,27368,248,1,1,0
+434,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G3,muni mo yr yr#dep,satpm25_pop,c5_numpat,c5,8.3994522,4.1233125,.041643601,,,,24.575285,0,0,,1,27368,248,1,1,0
+434,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G3,muni mo yr yr#dep,satpm25_pop,c5_numatten,c5,13.624551,14.054069,.33232662,,,,24.575285,0,0,,1,27368,248,0,1,0
+434,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G3,muni mo yr yr#dep,satpm25_pop,c9_numpat,c9,25.297709,23.919048,.29022026,,,,24.575285,0,0,,1,27368,248,0,1,0
+434,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G3,muni mo yr yr#dep,satpm25_pop,c9_numatten,c9,169.58598,86.60244,.050205074,,,,24.575285,0,0,,1,27368,248,0,1,0
+434,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G3,muni mo yr yr#dep,satpm25_pop,c11a_numpat,c11a,.048149589,.2560432,.85083544,,,,24.575285,0,0,,1,27368,248,0,1,0
+434,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G3,muni mo yr yr#dep,satpm25_pop,c11a_numatten,c11a,1.7310765,1.3970723,.21531798,,,,24.575285,0,0,,1,27368,248,0,1,0
+435,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G4,muni mo#dep yr#dep,satpm25_area,c10_numpat,c10,482.97278,338.23343,.15331276,,,,1.7345972,0,0,,1,27368,248,0,1,0
+435,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G4,muni mo#dep yr#dep,satpm25_area,c10_numatten,c10,1356.8822,940.42004,.14906362,,,,1.7345972,0,0,,1,27368,248,0,1,0
+435,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G4,muni mo#dep yr#dep,satpm25_area,c5_numpat,c5,53.731998,46.449505,.247361,,,,1.7345972,0,0,,1,27368,248,0,1,0
+435,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G4,muni mo#dep yr#dep,satpm25_area,c5_numatten,c5,110.41949,129.24481,.39291459,,,,1.7345972,0,0,,1,27368,248,0,1,0
+435,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G4,muni mo#dep yr#dep,satpm25_area,c9_numpat,c9,240.04382,238.62477,.31444114,,,,1.7345972,0,0,,1,27368,248,0,1,0
+435,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G4,muni mo#dep yr#dep,satpm25_area,c9_numatten,c9,1361.5293,1053.5842,.19625907,,,,1.7345972,0,0,,1,27368,248,0,1,0
+435,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G4,muni mo#dep yr#dep,satpm25_area,c11a_numpat,c11a,.2513364,1.6593411,.8796069,,,,1.7345972,0,0,,1,27368,248,0,1,0
+435,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G4,muni mo#dep yr#dep,satpm25_area,c11a_numatten,c11a,13.124622,13.646789,.3361817,,,,1.7345972,0,0,,1,27368,248,0,1,0
+436,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G4,muni mo#dep yr#dep,satpm25_pop,c10_numpat,c10,466.78833,329.92404,.15711667,,,,1.6736104,0,0,,1,27368,248,0,1,0
+436,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G4,muni mo#dep yr#dep,satpm25_pop,c10_numatten,c10,1311.413,923.9184,.15578143,,,,1.6736104,0,0,,1,27368,248,0,1,0
+436,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G4,muni mo#dep yr#dep,satpm25_pop,c5_numpat,c5,51.931438,44.856041,.24697195,,,,1.6736104,0,0,,1,27368,248,0,1,0
+436,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G4,muni mo#dep yr#dep,satpm25_pop,c5_numatten,c5,106.71933,125.31744,.39444056,,,,1.6736104,0,0,,1,27368,248,0,1,0
+436,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G4,muni mo#dep yr#dep,satpm25_pop,c9_numpat,c9,231.99994,236.76808,.32715446,,,,1.6736104,0,0,,1,27368,248,0,1,0
+436,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G4,muni mo#dep yr#dep,satpm25_pop,c9_numatten,c9,1315.9043,1051.9978,.21098474,,,,1.6736104,0,0,,1,27368,248,0,1,0
+436,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G4,muni mo#dep yr#dep,satpm25_pop,c11a_numpat,c11a,.2429141,1.6059536,.87977183,,,,1.6736104,0,0,,1,27368,248,0,1,0
+436,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G4,muni mo#dep yr#dep,satpm25_pop,c11a_numatten,c11a,12.684815,13.1976,.33647898,,,,1.6736104,0,0,,1,27368,248,0,1,0
+437,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G5,muni mo#region yr#region,satpm25_area,c10_numpat,c10,127.57036,58.268429,.028570943,,,,7.1375198,0,0,,1,27368,248,1,1,0
+437,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G5,muni mo#region yr#region,satpm25_area,c10_numatten,c10,391.75613,150.10966,.0090595307,,,,7.1375198,0,0,,1,27368,248,1,1,0
+437,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G5,muni mo#region yr#region,satpm25_area,c5_numpat,c5,9.7351236,10.478314,.35285103,,,,7.1375198,0,0,,1,27368,248,0,1,0
+437,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G5,muni mo#region yr#region,satpm25_area,c5_numatten,c5,-40.378731,37.654682,.28356609,,,,7.1375198,0,0,,1,27368,248,0,0,0
+437,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G5,muni mo#region yr#region,satpm25_area,c9_numpat,c9,15.559142,80.343521,.84644389,,,,7.1375198,0,0,,1,27368,248,0,1,0
+437,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G5,muni mo#region yr#region,satpm25_area,c9_numatten,c9,462.8208,266.14938,.08204335,,,,7.1375198,0,0,,1,27368,248,0,1,0
+437,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G5,muni mo#region yr#region,satpm25_area,c11a_numpat,c11a,-.10629934,.6250627,.86496145,,,,7.1375198,0,0,,1,27368,248,0,0,0
+437,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G5,muni mo#region yr#region,satpm25_area,c11a_numatten,c11a,5.5610046,3.960319,.16026497,,,,7.1375198,0,0,,1,27368,248,0,1,0
+438,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G5,muni mo#region yr#region,satpm25_pop,c10_numpat,c10,125.1749,55.137428,.02319335,,,,7.5909181,0,0,,1,27368,248,1,1,0
+438,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G5,muni mo#region yr#region,satpm25_pop,c10_numatten,c10,384.3999,143.51389,.0073955883,,,,7.5909181,0,0,,1,27368,248,1,1,0
+438,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G5,muni mo#region yr#region,satpm25_pop,c5_numpat,c5,9.5523214,10.182821,.34820226,,,,7.5909181,0,0,,1,27368,248,0,1,0
+438,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G5,muni mo#region yr#region,satpm25_pop,c5_numatten,c5,-39.620514,36.55854,.27847329,,,,7.5909181,0,0,,1,27368,248,0,0,0
+438,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G5,muni mo#region yr#region,satpm25_pop,c9_numpat,c9,15.266979,79.123795,.84699768,,,,7.5909181,0,0,,1,27368,248,0,1,0
+438,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G5,muni mo#region yr#region,satpm25_pop,c9_numatten,c9,454.13016,263.55966,.084876962,,,,7.5909181,0,0,,1,27368,248,0,1,0
+438,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G5,muni mo#region yr#region,satpm25_pop,c11a_numpat,c11a,-.10430329,.61262155,.86480778,,,,7.5909181,0,0,,1,27368,248,0,0,0
+438,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G5,muni mo#region yr#region,satpm25_pop,c11a_numatten,c11a,5.4565825,3.8768556,.15928619,,,,7.5909181,0,0,,1,27368,248,0,1,0
+439,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G6,muni mo#dep yr#region,satpm25_area,c10_numpat,c10,304.75775,185.16145,.099783786,,,,2.6262207,0,0,,1,27368,248,0,1,0
+439,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G6,muni mo#dep yr#region,satpm25_area,c10_numatten,c10,1025.5494,581.71704,.07790564,,,,2.6262207,0,0,,1,27368,248,0,1,0
+439,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G6,muni mo#dep yr#region,satpm25_area,c5_numpat,c5,21.126837,24.336145,.38532543,,,,2.6262207,0,0,,1,27368,248,0,1,0
+439,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G6,muni mo#dep yr#region,satpm25_area,c5_numatten,c5,-49.527481,82.418159,.54788715,,,,2.6262207,0,0,,1,27368,248,0,0,0
+439,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G6,muni mo#dep yr#region,satpm25_area,c9_numpat,c9,76.635048,184.77156,.67832077,,,,2.6262207,0,0,,1,27368,248,0,1,0
+439,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G6,muni mo#dep yr#region,satpm25_area,c9_numatten,c9,1323.7029,842.90112,.11631908,,,,2.6262207,0,0,,1,27368,248,0,1,0
+439,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G6,muni mo#dep yr#region,satpm25_area,c11a_numpat,c11a,-.40685782,1.360057,.76482743,,,,2.6262207,0,0,,1,27368,248,0,0,0
+439,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G6,muni mo#dep yr#region,satpm25_area,c11a_numatten,c11a,11.4989,10.100015,.25491038,,,,2.6262207,0,0,,1,27368,248,0,1,0
+440,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G6,muni mo#dep yr#region,satpm25_pop,c10_numpat,c10,310.72415,196.58667,.11397038,,,,2.3461895,0,0,,1,27368,248,0,1,0
+440,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G6,muni mo#dep yr#region,satpm25_pop,c10_numatten,c10,1045.6271,625.96857,.094837368,,,,2.3461895,0,0,,1,27368,248,0,1,0
+440,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G6,muni mo#dep yr#region,satpm25_pop,c5_numpat,c5,21.540447,25.025225,.3893761,,,,2.3461895,0,0,,1,27368,248,0,1,0
+440,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G6,muni mo#dep yr#region,satpm25_pop,c5_numatten,c5,-50.497105,84.518402,.55019444,,,,2.3461895,0,0,,1,27368,248,0,0,0
+440,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G6,muni mo#dep yr#region,satpm25_pop,c9_numpat,c9,78.135376,192.0408,.6841045,,,,2.3461895,0,0,,1,27368,248,0,1,0
+440,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G6,muni mo#dep yr#region,satpm25_pop,c9_numatten,c9,1349.6176,919.47687,.14215575,,,,2.3461895,0,0,,1,27368,248,0,1,0
+440,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G6,muni mo#dep yr#region,satpm25_pop,c11a_numpat,c11a,-.41482306,1.3834143,.76428813,,,,2.3461895,0,0,,1,27368,248,0,0,0
+440,sls,wins,idwtot50,IDW total capacity 50km (NEW),3,lag only,G6,muni mo#dep yr#region,satpm25_pop,c11a_numatten,c11a,11.72402,10.507331,.26451018,,,,2.3461895,0,0,,1,27368,248,0,1,0

@@ -1,0 +1,551 @@
+<title>Upwind Fire Instrument</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<style>
+/* Layout: one reading column (~68ch) that steps out to wide figure plates for the two instruments and the coefficient chart. */
+:root {
+  --bg: #f3f5f4;
+  --plate: #ffffff;
+  --ink: #18222c;
+  --muted: #5b6672;
+  --rule: #d5dbdf;
+  --ember: #c9501a;
+  --ember-soft: #f6dccd;
+  --down: #5a4fa3;
+  --down-soft: #e2dff3;
+  --cross: #9aa3ad;
+  --wind: #1d6b86;
+  --wind-soft: #d3e7ee;
+  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-data: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f151b; --plate: #161e26; --ink: #e2e8ed; --muted: #97a3ae; --rule: #2b3843;
+    --ember: #ef7b40; --ember-soft: #43271a; --down: #a296e6; --down-soft: #2c2847; --cross: #66717c;
+    --wind: #62b6d3; --wind-soft: #183543; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f151b; --plate: #161e26; --ink: #e2e8ed; --muted: #97a3ae; --rule: #2b3843;
+  --ember: #ef7b40; --ember-soft: #43271a; --down: #a296e6; --down-soft: #2c2847; --cross: #66717c;
+  --wind: #62b6d3; --wind-soft: #183543; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 18px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 80px;
+}
+main { max-width: 1080px; margin: 0 auto; display: grid; gap: 28px; }
+.col { max-width: 68ch; width: 100%; margin: 0 auto; min-width: 0; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; line-height: 1.1; margin: 0; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: 1.6rem; font-weight: 700; margin-top: 28px; }
+h3 { font-size: 1.1rem; font-weight: 700; }
+p { margin: 0 0 14px; }
+.eyebrow { font-family: var(--f-data); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.lede { font-size: 1.2rem; color: var(--muted); }
+.step { display: grid; grid-template-columns: 3.2rem 1fr; gap: 0 14px; align-items: start; }
+.step > .n { font-family: var(--f-display); font-weight: 800; font-size: 2rem; color: var(--ember); line-height: 1; padding-top: 4px; }
+.step > div { min-width: 0; }
+.math { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+mjx-container[display="true"] { margin: 0.6em 0 !important; }
+.plate { background: var(--plate); border: 1px solid var(--rule); border-radius: 6px; padding: 22px; display: grid; gap: 16px; min-width: 0; }
+.plate-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; align-items: baseline; }
+.plate-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 760px) { .plate-grid { grid-template-columns: 1fr; } body { font-size: 17px; } }
+.note { font-size: 0.88rem; color: var(--muted); }
+svg text { font-family: var(--f-data); }
+.controls { display: grid; gap: 14px; }
+.ctrl { display: grid; gap: 4px; }
+.ctrl label { font-family: var(--f-data); font-size: 0.82rem; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+.ctrl label b { color: var(--ink); font-weight: 500; }
+input[type=range] { width: 100%; accent-color: var(--wind); }
+.seg { display: flex; gap: 6px; flex-wrap: wrap; }
+.seg button { font-family: var(--f-data); font-size: 0.82rem; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); padding: 5px 12px; border-radius: 4px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--wind); border-color: var(--wind); color: var(--plate); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--wind); outline-offset: 2px; }
+.tbl-wrap { overflow-x: auto; }
+table { border-collapse: collapse; font-family: var(--f-data); font-size: 0.82rem; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 8px; text-align: right; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--muted); font-weight: 500; }
+.k-up { color: var(--ember); } .k-down { color: var(--down); } .k-cross { color: var(--cross); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-family: var(--f-data); font-size: 0.8rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.callout { border-left: 3px solid var(--wind); padding: 4px 0 4px 16px; color: var(--ink); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.fact { border-top: 2px solid var(--ink); padding-top: 8px; }
+.fact .v { font-family: var(--f-display); font-weight: 700; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.fact .l { font-size: 0.85rem; color: var(--muted); line-height: 1.35; }
+.strip-out { font-family: var(--f-data); font-size: 0.9rem; }
+@keyframes drift { to { stroke-dashoffset: -40; } }
+.stream { animation: drift 2.4s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .stream { animation: none; } }
+</style>
+
+<main>
+  <header class="col" style="display:grid; gap:14px;">
+    <div class="eyebrow">Colombia · 1,122 municipalities · 108 months, 2010–2018</div>
+    <h1>How the upwind-fire instrument works</h1>
+    <p class="lede">A fire 600 km away raises PM2.5 in a municipality only if the wind carries its smoke there. The instrument counts fire power, but weights each fire by how often the wind was blowing from it while its smoke was in transit.</p>
+  </header>
+
+  <section class="col">
+    <p>Fires across northern South America, especially in the Llanos and Amazon, are large, seasonal and far from most Colombian towns. How much of their smoke a given town receives depends on which way the wind blew that week. The design compares two fire seasons of the same size: one in which the wind happened to blow from the fires toward the town, and one in which it blew the other way. Total fire activity is held fixed, so the remaining variation comes from wind direction.</p>
+    <p>The construction has six steps, applied to every <em>(municipality, fire)</em> pair between 50 and 1,000 km apart. The results are then summed by month and distance band.</p>
+  </section>
+
+  <!-- STEP 1 -->
+  <section class="col step">
+    <div class="n">1</div>
+    <div>
+      <h3>The inputs</h3>
+      <p>Each fire detection \(i\) comes from FIRMS MODIS (vegetation fires only, confidence ≥ 30). It has a location \((\phi_i,\lambda_i)\), a detection time \(t_i\) and a fire radiative power \(\text{FRP}_i\) in MW. Each municipality \(m\) is represented by its cabecera, the town centre. Winds are ERA5 \(u,v\) every 3 hours, read at a transport level \(\ell_m\) chosen from the cabecera's elevation:</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Cabecera elevation</th><th>Level \(\ell_m\)</th><th>Municipalities</th></tr></thead>
+        <tbody>
+          <tr><td>below 1,000 m</td><td>850 hPa</td><td>426</td></tr>
+          <tr><td>1,000–2,000 m</td><td>775 hPa (750 near the surface)</td><td>280 + 74</td></tr>
+          <tr><td>above 2,000 m</td><td>700 hPa</td><td>185</td></tr>
+          <tr><td>moved up to stay ≥ 50 hPa above the surface</td><td>650 / 600 hPa</td><td>154 + 3</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note" style="margin-top:8px">Smoke travels in the lower free troposphere, not at 10 m. A 10 m version is built as a robustness check.</p>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="col step">
+    <div class="n">2</div>
+    <div>
+      <h3>Geometry: how far away the fire is, and in which direction</h3>
+      <p>Great-circle distance sorts each pair into a distance band \(b\), and the initial bearing \(\theta_{mi}\) records where the fire lies as seen from the town (0° = north, clockwise):</p>
+      <div class="math">\[
+        d_{mi} = 2R\arcsin\sqrt{\sin^2\tfrac{\phi_i-\phi_m}{2}+\cos\phi_m\cos\phi_i\sin^2\tfrac{\lambda_i-\lambda_m}{2}},
+        \qquad
+        b(d)=\begin{cases}B_1 & 50\le d<150\text{ km}\\ B_2 & 150\le d<400\\ B_3 & 400\le d\le 1000\end{cases}
+      \]</div>
+      <div class="math">\[
+        \theta_{mi}=\operatorname{atan2}\!\big(\sin\Delta\lambda\cos\phi_i,\;\cos\phi_m\sin\phi_i-\sin\phi_m\cos\phi_i\cos\Delta\lambda\big)\bmod 360^\circ
+      \]</div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="col step">
+    <div class="n">3</div>
+    <div>
+      <h3>Which wind counts</h3>
+      <p>For nearby fires (\(B_1\)) the wind is read at the town itself. For distant fires (\(B_2, B_3\)) smoke crosses several weather systems, so \(u\) and \(v\) are averaged at five points along the path, at fractions \(f\in\{.1,.3,.5,.7,.9\}\) of the way from the town to the fire. The vectors are averaged before the direction is computed, never the angles:</p>
+      <div class="math">\[
+        \bar u_{k}=\tfrac15\sum_{f}u\big(p_f,\ell_m,k\big),\quad
+        \bar v_{k}=\tfrac15\sum_{f}v\big(p_f,\ell_m,k\big),\qquad
+        \text{WD}_k=\operatorname{atan2}(-\bar u_k,-\bar v_k)\bmod 360^\circ
+      \]</div>
+      <p>\(\text{WD}_k\) is the direction the wind comes <em>from</em> at 3-hour step \(k\). A fire is upwind when it lies in that direction, that is, when its bearing is close to \(\text{WD}_k\):</p>
+      <div class="math">\[
+        \delta_{mik}=\Big|\big((\theta_{mi}-\text{WD}_k+180^\circ)\bmod 360^\circ\big)-180^\circ\Big|\;\in[0^\circ,180^\circ]
+      \]</div>
+    </div>
+  </section>
+
+  <!-- FIGURE A: compass -->
+  <section class="plate" aria-labelledby="figA">
+    <div class="plate-head">
+      <h3 id="figA">Figure A · Turn the wind and watch the fires change sides</h3>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--ember)"></i>upwind, δ ≤ w</span>
+        <span><i class="dot" style="background:var(--down)"></i>downwind, δ ≥ 180° − w</span>
+        <span><i class="dot" style="background:var(--cross)"></i>crosswind</span>
+      </div>
+    </div>
+    <div class="plate-grid">
+      <div style="min-width:0">
+        <svg id="compass" viewBox="0 0 600 600" role="img" aria-label="A town at the centre of three distance rings with fires coloured by their position relative to the wind" style="width:100%; height:auto; display:block"></svg>
+      </div>
+      <div class="controls">
+        <div class="ctrl">
+          <label for="wd">Wind blows from <b id="wdv">070°</b></label>
+          <input id="wd" type="range" min="0" max="359" value="70">
+        </div>
+        <div class="ctrl">
+          <label>Wedge half-width w</label>
+          <div class="seg" id="wedge">
+            <button type="button" data-w="30" aria-pressed="false">±30°</button>
+            <button type="button" data-w="45" aria-pressed="true">±45° main</button>
+            <button type="button" data-w="60" aria-pressed="false">±60°</button>
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table id="ctab">
+            <thead><tr><th>Band</th><th>Tot</th><th class="k-up">Up</th><th class="k-down">Down</th><th class="k-cross">Cross</th><th>Up / Tot</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="note">FRP in MW, summed over the 70 illustrative fires shown. Fires cluster to the east and north-east, as the Llanos and Venezuelan savanna fires do. The rings use a log scale, so the 50–150 km band is visible. Here every fire is all-up or all-down because the wind is held constant. Step 4 lets the wind change over the plume's journey.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="col step">
+    <div class="n">4</div>
+    <div>
+      <h3>How long the smoke travels, and what the wind did meanwhile</h3>
+      <p><strong>The 3-hour steps.</strong> ERA5 is a sequence of snapshots of the wind field. We use one every 3 hours, at 00, 03, 06, …, 21 UTC, and number them on a single clock: step \(k\) is the snapshot \(3k\) hours after 1 December 2009, 00 UTC. Each step gives one \(\bar u_k,\bar v_k\) per pair (step 3), so one wind direction \(\text{WD}_k\) and one speed \(|\bar w_k|=\sqrt{\bar u_k^2+\bar v_k^2}\). A fire's detection time \(t_i\), the satellite overpass, is placed on this clock at the nearest step, \(k_0=\operatorname{round}(t_i/3)\). Nothing is interpolated in time.</p>
+      <p>The smoke's travel time is the distance divided by the mean wind speed over the first 24 hours after detection, that is the 9 steps \(k_0,\dots,k_0+8\). It is kept between 3 and 72 hours:</p>
+      <div class="math">\[
+        T_{mi}=\min\Big\{72,\;\max\Big\{3,\;\frac{d_{mi}}{3.6\,\bar s_{mi}}\Big\}\Big\}\ \text{h},\qquad
+        \bar s_{mi}=\tfrac19\sum_{k=0}^{8}\sqrt{\bar u_k^2+\bar v_k^2}\ \ (\text{m/s})
+      \]</div>
+      <p>The transport window runs over the 3-hourly steps from \(k_0=\operatorname{round}(t_i/3)\) to \(k_1=\operatorname{round}((t_i+T_{mi})/3)\). The <strong>upwind share</strong> is the fraction of those steps in which the wind came from the fire's direction and was not calm (speed ≥ 1.5 m/s). The downwind share is defined the same way, for steps when the wind blew from the opposite side:</p>
+      <div class="math">\[
+        s^{\text{up}}_{mi}=\frac{1}{K}\sum_{k=k_0}^{k_1}\mathbb 1\big[\delta_{mik}\le 45^\circ\big]\,\mathbb 1\big[|\bar w_k|\ge 1.5\big],
+        \qquad
+        s^{\text{down}}_{mi}=\frac{1}{K}\sum_{k=k_0}^{k_1}\mathbb 1\big[\delta_{mik}\ge 135^\circ\big]\,\mathbb 1\big[|\bar w_k|\ge 1.5\big]
+      \]</div>
+      <p class="note">\(K=k_1-k_0+1\). Calm steps count in the denominator but in neither numerator, so \(s^{\text{up}}+s^{\text{down}}\le 1\). Whatever is left over is crosswind or calm.</p>
+      <p><strong>A worked example.</strong> A fire 420 km east-north-east of a town (bearing 75°) is detected at 13:30 local, 18:30 UTC. That rounds to the 18 UTC step, \(k_0\). Over the next 24 hours the path-averaged wind averages 6 m/s, so \(T=420/(3.6\times 6)=19.4\) h and \(k_1=\operatorname{round}((18.5+19.4)/3)\), 7 steps later: \(K=8\). In each of those 8 snapshots the wind direction is compared with 75°. Say the wind comes from 40–110° in 5 of them, from the west in 1, and is weak (below 1.5 m/s) in 2. Then \(s^{\text{up}}=5/8\) and \(s^{\text{down}}=1/8\), and a 100 MW fire adds 62.5 MW to Up and 12.5 MW to Down in the month the smoke arrives. Figure B runs the same calculation interactively.</p>
+      <p><strong>What this is and is not.</strong> It is not a plume trajectory. The wind is always read at the same five fixed points between the town and the fire (step 3), at each step of the window. It is not read where the smoke actually is at that time. The share answers one question: during the hours the smoke should have been in transit, how often did the wind along that line blow from the fire towards the town? Two details follow from the code:</p>
+      <ul style="margin:0 0 14px; padding-left:1.2em; display:grid; gap:6px">
+        <li>For the two far bands, "calm" is the speed of the <em>averaged</em> vector. If the wind blows one way near the town and the opposite way near the fire, the average cancels, and the step counts as calm, in neither share.</li>
+        <li>The 24-hour speed sets only the window length. Each step's direction is still judged step by step, so a sudden wind reversal halfway through the trip moves part of the fire from Up to Down.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FIGURE B: strip -->
+  <section class="plate" aria-labelledby="figB">
+    <div class="plate-head">
+      <h3 id="figB">Figure B · One fire, one town, 72 hours of wind</h3>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--ember)"></i>upwind step</span>
+        <span><i class="dot" style="background:var(--down)"></i>downwind step</span>
+        <span><i class="dot" style="background:var(--cross)"></i>crosswind</span>
+        <span><i class="dot" style="background:transparent; border:1.5px dashed var(--muted)"></i>calm</span>
+      </div>
+    </div>
+    <div class="plate-grid">
+      <div style="min-width:0; overflow-x:auto">
+        <svg id="strip" viewBox="0 0 640 190" role="img" aria-label="25 three-hourly wind steps; those inside the travel window are coloured by direction" style="width:100%; min-width:520px; height:auto; display:block"></svg>
+      </div>
+      <div class="controls">
+        <div class="ctrl">
+          <label for="dist">Distance to the fire <b id="distv">420 km</b></label>
+          <input id="dist" type="range" min="50" max="1000" step="10" value="420">
+        </div>
+        <div class="ctrl">
+          <label for="spd">Mean wind speed, first 24 h <b id="spdv">6.0 m/s</b></label>
+          <input id="spd" type="range" min="1" max="15" step="0.5" value="6">
+        </div>
+        <div class="strip-out" id="stripout"></div>
+        <p class="note">The fire lies at bearing 75° (east-north-east). The wind sequence is illustrative. A longer trip spans more steps, so the share averages over more changes in the wind.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="col step">
+    <div class="n">5</div>
+    <div>
+      <h3>Arrival month</h3>
+      <p>Each pair is assigned to the month in which its smoke <em>arrives</em>, in local time (UTC−5): \(t=\text{month}(t_i+T_{mi})\). A fire detected on 31 January at 20:00 with a 40-hour trip counts toward February. Building month \(t\) therefore needs fires and winds from months \(t-1\) and \(t\).</p>
+    </div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="col step">
+    <div class="n">6</div>
+    <div>
+      <h3>Add it up</h3>
+      <p>Let \(\mathcal F(m,t,b)\) be the set of fires in band \(b\) of municipality \(m\) whose smoke arrives in month \(t\). Summing each fire's FRP times its share gives the instrument, its placebo and the total:</p>
+      <div class="math">\[
+        \underbrace{\text{Up}_{mtb}=\!\!\sum_{i\in\mathcal F(m,t,b)}\!\!\text{FRP}_i\,s^{\text{up}}_{mi}}_{\text{instrument}}
+        \qquad
+        \underbrace{\text{Down}_{mtb}=\!\!\sum_{i\in\mathcal F(m,t,b)}\!\!\text{FRP}_i\,s^{\text{down}}_{mi}}_{\text{placebo}}
+        \qquad
+        \underbrace{\text{Tot}_{mtb}=\!\!\sum_{i\in\mathcal F(m,t,b)}\!\!\text{FRP}_i}_{\text{control}}
+      \]</div>
+      <p>The rest is crosswind and calm: \(\text{Cross}_{mtb}=\text{Tot}_{mtb}-\text{Up}_{mtb}-\text{Down}_{mtb}\). All of these are stored in GW, summed over detections. A municipality-month with no fires in range is a true zero, not missing.</p>
+      <p class="note">Robustness versions change one ingredient at a time: ±30° and ±60° wedges; a cosine weight \(\max(0,\cos\delta)\) instead of the 0/1 wedge; 10 m winds; high-confidence detections only (≥ 80); and VIIRS 375 m detections in place of MODIS.</p>
+    </div>
+  </section>
+
+  <!-- FIRST STAGE -->
+  <section class="col" style="display:grid; gap:4px">
+    <div class="eyebrow">Estimation</div>
+    <h2 style="margin-top:0">The first stage</h2>
+    <p style="margin-top:10px">PM2.5 is the WashU V6.GL.03 satellite-derived surface concentration, averaged over a 5 km buffer around the cabecera. It is regressed on the three upwind bands, holding total fire power in each band fixed:</p>
+    <div class="math">\[
+      \text{PM}_{mt}=\sum_{b=1}^{3}\pi_b\,\text{Up}_{mtb}+\sum_{b=1}^{3}\lambda_b\,\text{Tot}_{mtb}+X_{mt}'\beta+\alpha_m+\gamma_{g(m),t}+\varepsilon_{mt}
+    \]</div>
+    <div class="callout">
+      <p style="margin:0">Because \(\text{Tot}\) is in the regression, \(\pi_b\) compares months with the same fire power in band \(b\) that differ only in how much of it was upwind. Fire seasons, droughts and where fires burn are absorbed by \(\lambda_b\) and the fixed effects. What identifies \(\pi_b\) is the direction of the wind during transport.</p>
+    </div>
+    <p style="margin-top:14px">The pieces of the equation:</p>
+    <ul style="margin:0 0 14px; padding-left:1.2em; display:grid; gap:6px">
+      <li>\(X_{mt}\): local weather. Days in each 2 m temperature bin (below 15, 15–18, …, ≥ 30 °C; 21–24 omitted), CHIRPS precipitation, relative humidity, wind speed at \(\ell_m\), and the share of 3-hour steps with wind from each of 8 compass sectors.</li>
+      <li>\(\alpha_m\): municipality fixed effects. \(\gamma_{g(m),t}\): year-month effects, either national (\(g\) = country) or by department (\(g\) = department). Robustness versions replace \(\alpha_m\) with municipality × calendar-month effects, which absorb each town's own seasonal PM cycle.</li>
+      <li>Standard errors are clustered by municipality.</li>
+    </ul>
+    <p>Instrument strength is tested jointly, \(H_0:\pi_1=\pi_2=\pi_3=0\), with a clustered Wald F. The effective F of Montiel Olea and Pflueger is computed directly:</p>
+    <div class="math">\[
+      F_{\text{eff}}=\frac{\hat\pi'\,Q\,\hat\pi}{\operatorname{tr}\big(\hat V_{\pi}\,Q\big)},\qquad Q=\tilde Z'\tilde Z
+    \]</div>
+    <p class="note">\(\tilde Z\) is the three Up variables after partialling out controls and fixed effects, and \(\hat V_\pi\) is the clustered variance of \(\hat\pi\). With one endogenous variable, the clustered Wald F equals the Kleibergen–Paap F.</p>
+
+    <h3 style="margin-top:18px">The placebo, and its weakness</h3>
+    <p style="margin-top:8px">The spec's placebo replaces Up with Down. Downwind fires should not raise PM2.5, so \(\psi_b\approx 0\) is expected:</p>
+    <div class="math">\[
+      \text{PM}_{mt}=\sum_b\psi_b\,\text{Down}_{mtb}+\sum_b\lambda_b\,\text{Tot}_{mtb}+X_{mt}'\beta+\alpha_m+\gamma_{g(m),t}+\varepsilon_{mt}
+    \]</div>
+    <p>With Tot held fixed, though, more Down means less Up + Cross. So \(\psi_b\) is really the effect of shifting fire power from the other directions to downwind, and it should come out <em>negative</em> even when the design is valid. The clean version enters all three directions with no total, and asks for \(\pi^{\text{up}}_b>0\) and \(\psi^{\text{down}}_b\approx 0\):</p>
+    <div class="math">\[
+      \text{PM}_{mt}=\sum_b\big(\pi^{\text{up}}_b\,\text{Up}_{mtb}+\psi^{\text{down}}_b\,\text{Down}_{mtb}+\kappa_b\,\text{Cross}_{mtb}\big)+X_{mt}'\beta+\alpha_m+\gamma_{g(m),t}+\varepsilon_{mt}
+    \]</div>
+    <p>A second placebo adds <em>next</em> month's Up and Tot to the first stage. Smoke that has not yet arrived cannot raise this month's PM2.5, so the lead coefficients should be zero. If they are not, Up is picking up something persistent, such as a seasonal wind regime that moves PM through another channel.</p>
+  </section>
+
+  <!-- FIGURE C: coefficients -->
+  <section class="plate" aria-labelledby="figC">
+    <div class="plate-head">
+      <h3 id="figC">Figure C · First stage and the clean placebo, 108 months, by fixed effects</h3>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--ember)"></i>First stage: Up, \(\hat\pi_b\)</span>
+        <span><i class="dot" style="background:var(--plate); border:2px solid var(--ember)"></i>Joint: Up, \(\hat\pi^{\text{up}}_b\)</span>
+        <span><i class="dot" style="background:var(--down)"></i>Joint: Down, \(\hat\psi^{\text{down}}_b\) (placebo, should be 0)</span>
+        <span>bars: 95% CI</span>
+      </div>
+    </div>
+    <div style="overflow-x:auto"><svg id="coef" viewBox="0 0 1100 640" role="img" aria-label="Coefficient plot by distance band for four fixed-effect structures: first-stage upwind, joint upwind and joint downwind" style="width:100%; min-width:620px; height:auto; display:block"></svg></div>
+    <div class="facts">
+      <div class="fact"><div class="v">138 / 133</div><div class="l">F / effective F, municipality + year-month (was 210 / 215 at 48 months)</div></div>
+      <div class="fact"><div class="v">74 / 67</div><div class="l">F / effective F, municipality + department × year-month</div></div>
+      <div class="fact"><div class="v">+1.4 µg/m³</div><div class="l">one SD of Up in the 400–1,000 km band (62 GW) × 0.022; mean PM2.5 is 13.8. With municipality × calendar-month effects: +0.8</div></div>
+      <div class="fact"><div class="v">119,947</div><div class="l">municipality-months (1,121 municipalities × 108 months, 2010–2018)</div></div>
+    </div>
+    <p class="note">μg/m³ per GW of FRP, base weather controls. Main version: pressure-level winds, ±45° wedge. Sources: <span style="font-family:var(--f-data)">output/tables/table_main_108m.csv</span> and <span style="font-family:var(--f-data)">first_stage_windows.csv</span> (effective F). Some far-band intervals are narrower than their dots.</p>
+  </section>
+
+  <!-- TABLE: all tests -->
+  <section class="plate" aria-labelledby="tblMain">
+    <div class="plate-head">
+      <h3 id="tblMain">Main results by band and fixed effects</h3>
+      <div class="legend"><span>* p&lt;0.10 · ** p&lt;0.05 · *** p&lt;0.01 · s.e. clustered by municipality</span></div>
+    </div>
+    <div class="tbl-wrap"><table id="maintab">
+      <thead><tr><th>Regression · band</th><th>Muni + YM</th><th>Muni + Dept×YM</th><th>Muni×CalMonth + YM</th><th>Muni×CalMonth + Dept×YM</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="note">The last column of each block is a joint F test: instrument strength for the first stage, \(H_0\): all Down = 0 for the joint regression, and \(H_0\): all lead Up = 0 for the lead test. Each cell was re-run with four more control sets: next month's weather, local ventilation (boundary-layer height and 10 m wind), weather in the 50–150 km ring, and all of them together. The far-band upwind coefficient keeps its sign and significance in all five, in every column.</p>
+  </section>
+
+  <section class="col">
+    <h2>What the 108 months show</h2>
+    <ul style="margin:10px 0 14px; padding-left:1.2em; display:grid; gap:8px">
+      <li><strong>The far band carries the instrument.</strong> In the 400–1,000 km band, Up is positive and highly significant under every fixed-effect structure and control set. It shrinks from +0.022 to about +0.013 once municipality × calendar-month effects absorb each town's seasonal cycle.</li>
+      <li><strong>The near band fails the placebo everywhere.</strong> In the 50–150 km band, downwind fire raises PM2.5 by more than upwind fire, under all four structures. Near fires most likely raise PM2.5 regardless of wind direction, for example through local smoke or the same regional dry spell. The near band does not isolate wind-carried smoke.</li>
+      <li><strong>No structure passes both far-band placebos.</strong> With year-month effects only, far downwind is about zero, but the lead test fails. With municipality × calendar-month + department × year-month effects, the lead test passes (p = 0.21), but far downwind (−0.009) is larger in absolute value than far upwind (+0.007).</li>
+      <li><strong>The joint downwind test rejects in every column</strong> (F 14–25). Much of that comes from the near band.</li>
+    </ul>
+  </section>
+
+  <section class="col">
+    <h2>What comes next</h2>
+    <p style="margin-top:10px">The second stage replaces PM2.5 with its fitted value \(\widehat{\text{PM}}_{mt}\) from the first stage, in a regression of a health outcome \(Y_{mt}\) on the same controls and fixed effects:</p>
+    <div class="math">\[
+      Y_{mt}=\tau\,\widehat{\text{PM}}_{mt}+\sum_b\lambda^{Y}_b\,\text{Tot}_{mtb}+X_{mt}'\beta^{Y}+\alpha^{Y}_m+\gamma^{Y}_{g(m),t}+u_{mt}
+    \]</div>
+    <p>\(\tau\) is identified if, once Tot, weather and fixed effects are held fixed, the direction of transport winds affects health only through the smoke it brings. Health outcomes are not merged yet. The panel now covers all 108 arrival months from 2010 to 2018, with winds, fires and controls complete.</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+  const angdiff = (a, b) => Math.abs(((a - b + 180) % 360 + 360) % 360 - 180);
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const gauss = () => { let u = 0, v = 0; while (!u) u = rnd(); while (!v) v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+
+  /* ---------- Figure A ---------- */
+  const C = 300, rOf = d => 40 + 230 * Math.log(d / 50) / Math.log(20);
+  const fires = [];
+  for (let i = 0; i < 70; i++) {
+    const r = rnd();
+    const center = r < 0.5 ? 65 : r < 0.8 ? 115 : rnd() * 360;
+    const th = ((center + gauss() * (r < 0.8 ? 22 : 40)) % 360 + 360) % 360;
+    const d = 50 * Math.pow(20, Math.min(1, Math.pow(rnd(), 0.6)));
+    const frp = Math.round(Math.exp(3.4 + 0.9 * gauss()));
+    fires.push({ th, d, frp, band: d < 150 ? 0 : d < 400 ? 1 : 2 });
+  }
+  const svgA = document.getElementById("compass");
+  const pt = (th, r) => [C + r * Math.sin(th * Math.PI / 180), C - r * Math.cos(th * Math.PI / 180)];
+  const gWedge = el("g", {}, svgA), gStream = el("g", {}, svgA), gRings = el("g", {}, svgA), gFires = el("g", {}, svgA), gTop = el("g", {}, svgA);
+  [[50, "50"], [150, "150"], [400, "400"], [1000, "1,000 km"]].forEach(([d, lab]) => {
+    el("circle", { cx: C, cy: C, r: rOf(d), fill: "none", stroke: "var(--rule)", "stroke-width": d === 1000 ? 1.5 : 1 }, gRings);
+    const t = el("text", { x: C + 4, y: C - rOf(d) - 4, "font-size": 11, fill: "var(--muted)" }, gRings); t.textContent = lab;
+  });
+  [["B1", 95], ["B2", 165], ["B3", 238]].forEach(([b, r]) => { const t = el("text", { x: C - r * 0.72, y: C + r * 0.72, "font-size": 13, "font-weight": 500, fill: "var(--muted)", "text-anchor": "middle" }, gRings); t.textContent = b; });
+  ["N", "E", "S", "W"].forEach((n, k) => { const [x, y] = pt(k * 90, 290); const t = el("text", { x, y: y + 4, "font-size": 12, fill: "var(--muted)", "text-anchor": "middle" }, gRings); t.textContent = n; });
+  el("rect", { x: C - 6, y: C - 6, width: 12, height: 12, fill: "var(--ink)", transform: `rotate(45 ${C} ${C})` }, gTop);
+  const lt = el("text", { x: C + 10, y: C + 20, "font-size": 11, fill: "var(--ink)" }, gTop); lt.textContent = "cabecera m";
+  const fireEls = fires.map(f => { const [x, y] = pt(f.th, rOf(f.d)); return el("circle", { cx: x, cy: y, r: 2.5 + Math.sqrt(f.frp) * 0.45, "fill-opacity": 0.85, stroke: "var(--plate)", "stroke-width": 1 }, gFires); });
+
+  function wedgePath(center, half, R) {
+    const [x1, y1] = pt(center - half, R), [x2, y2] = pt(center + half, R);
+    return `M${C},${C} L${x1},${y1} A${R},${R} 0 ${half * 2 > 180 ? 1 : 0} 1 ${x2},${y2} Z`;
+  }
+  let W = 45;
+  function drawA() {
+    const wd = +document.getElementById("wd").value;
+    document.getElementById("wdv").textContent = String(wd).padStart(3, "0") + "°";
+    gWedge.innerHTML = ""; gStream.innerHTML = "";
+    el("path", { d: wedgePath(wd, W, 270), fill: "var(--ember-soft)", "fill-opacity": 0.9 }, gWedge);
+    el("path", { d: wedgePath(wd + 180, W, 270), fill: "var(--down-soft)", "fill-opacity": 0.9 }, gWedge);
+    const flow = wd + 180, rad = flow * Math.PI / 180, dx = Math.sin(rad), dy = -Math.cos(rad), px = -dy, py = dx;
+    for (let o = -200; o <= 200; o += 50) {
+      const L = Math.sqrt(Math.max(0, 270 * 270 - o * o));
+      el("line", { x1: C + px * o - dx * L, y1: C + py * o - dy * L, x2: C + px * o + dx * L, y2: C + py * o + dy * L, stroke: "var(--wind)", "stroke-opacity": 0.35, "stroke-width": 1.2, "stroke-dasharray": "6 14", class: "stream" }, gStream);
+    }
+    const [ax, ay] = pt(wd, 282), [bx, by] = pt(wd, 230);
+    el("line", { x1: ax, y1: ay, x2: bx, y2: by, stroke: "var(--wind)", "stroke-width": 3 }, gStream);
+    const hx = bx, hy = by, a1 = pt(wd + 6, 244), a2 = pt(wd - 6, 244);
+    el("path", { d: `M${hx},${hy} L${a1[0]},${a1[1]} L${a2[0]},${a2[1]} Z`, fill: "var(--wind)" }, gStream);
+    const sums = [0, 1, 2].map(() => ({ tot: 0, up: 0, down: 0 }));
+    fires.forEach((f, i) => {
+      const dl = angdiff(f.th, wd), k = dl <= W ? "up" : dl >= 180 - W ? "down" : "cross";
+      fireEls[i].setAttribute("fill", k === "up" ? "var(--ember)" : k === "down" ? "var(--down)" : "var(--cross)");
+      const s = sums[f.band]; s.tot += f.frp; if (k !== "cross") s[k] += f.frp;
+    });
+    const tb = document.querySelector("#ctab tbody"); tb.innerHTML = "";
+    ["B1 50–150", "B2 150–400", "B3 400–1,000"].forEach((lab, b) => {
+      const s = sums[b], cr = s.tot - s.up - s.down;
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${lab}</td><td>${s.tot.toLocaleString()}</td><td class="k-up">${s.up.toLocaleString()}</td><td class="k-down">${s.down.toLocaleString()}</td><td class="k-cross">${cr.toLocaleString()}</td><td>${s.tot ? (s.up / s.tot).toFixed(2) : "–"}</td>`;
+      tb.appendChild(tr);
+    });
+  }
+  document.getElementById("wd").addEventListener("input", drawA);
+  document.querySelectorAll("#wedge button").forEach(b => b.addEventListener("click", () => {
+    W = +b.dataset.w; document.querySelectorAll("#wedge button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); drawA();
+  }));
+  drawA();
+
+  /* ---------- Figure B ---------- */
+  const TH = 75, N = 25;
+  const steps = Array.from({ length: N }, (_, k) => {
+    const wd = ((75 + 95 * Math.sin((k + 0.5) / 3.4) + (k > 15 ? 60 : 0)) % 360 + 360) % 360;
+    const sp = [6, 7, 6.5, 5, 3, 1.1, 0.9, 3.5, 6, 8, 7, 6, 4, 2.5, 1.2, 4, 6, 7, 8, 6, 5, 4, 5, 6, 7][k];
+    return { wd, sp };
+  });
+  const svgB = document.getElementById("strip");
+  function drawB() {
+    const d = +document.getElementById("dist").value, s = +document.getElementById("spd").value;
+    document.getElementById("distv").textContent = d + " km";
+    document.getElementById("spdv").textContent = s.toFixed(1) + " m/s";
+    const raw = d / (3.6 * s), T = Math.min(72, Math.max(3, raw)), k1 = Math.round(T / 3), K = k1 + 1;
+    svgB.innerHTML = "";
+    const cw = 24, x0 = 20, y0 = 54;
+    let up = 0, down = 0, calm = 0;
+    const lab = el("text", { x: x0, y: 22, "font-size": 12, fill: "var(--muted)" }, svgB); lab.textContent = "3-hourly step k after detection →";
+    steps.forEach((st, k) => {
+      const x = x0 + k * cw, inW = k <= k1, dl = angdiff(TH, st.wd), isCalm = st.sp < 1.5;
+      const kind = isCalm ? "calm" : dl <= 45 ? "up" : dl >= 135 ? "down" : "cross";
+      if (inW) { if (kind === "up") up++; else if (kind === "down") down++; else if (kind === "calm") calm++; }
+      const fill = kind === "up" ? "var(--ember)" : kind === "down" ? "var(--down)" : kind === "cross" ? "var(--cross)" : "none";
+      el("rect", { x: x + 2, y: y0, width: cw - 4, height: 50, rx: 3, fill, "fill-opacity": inW ? 0.9 : 0.15, stroke: kind === "calm" ? "var(--muted)" : "none", "stroke-dasharray": "3 2", "stroke-opacity": inW ? 1 : 0.3 }, svgB);
+      const g = el("g", { transform: `translate(${x + cw / 2},${y0 + 25}) rotate(${st.wd + 180})`, opacity: inW ? 1 : 0.3 }, svgB);
+      if (!isCalm) {
+        el("line", { x1: 0, y1: 13, x2: 0, y2: -9, stroke: kind === "calm" || kind === "cross" ? "var(--ink)" : "var(--plate)", "stroke-width": 1.8 }, g);
+        el("path", { d: "M0,-14 L-4.5,-6 L4.5,-6 Z", fill: kind === "cross" ? "var(--ink)" : "var(--plate)" }, g);
+      }
+      if (k % 4 === 0) { const t = el("text", { x: x + cw / 2, y: y0 + 68, "font-size": 10, fill: "var(--muted)", "text-anchor": "middle" }, svgB); t.textContent = (k * 3) + "h"; }
+    });
+    const xe = x0 + (k1 + 1) * cw;
+    el("line", { x1: xe, y1: y0 - 12, x2: xe, y2: y0 + 60, stroke: "var(--ink)", "stroke-width": 1.5 }, svgB);
+    const tt = el("text", { x: Math.min(xe, 600), y: y0 - 16, "font-size": 11, fill: "var(--ink)", "text-anchor": xe > 560 ? "end" : "middle" }, svgB); tt.textContent = `arrival, T = ${T.toFixed(0)} h`;
+    el("line", { x1: x0, y1: 150, x2: x0 + N * cw, y2: 150, stroke: "var(--rule)" }, svgB);
+    const bw = N * cw, bx = x0;
+    const parts = [[up, "var(--ember)"], [down, "var(--down)"], [K - up - down - calm, "var(--cross)"], [calm, "var(--rule)"]];
+    let acc = 0; parts.forEach(([n, c]) => { if (!n) return; el("rect", { x: bx + bw * acc / K, y: 160, width: bw * n / K, height: 14, fill: c }, svgB); acc += n; });
+    const lb = el("text", { x: bx, y: 146, "font-size": 11, fill: "var(--muted)" }, svgB); lb.textContent = "composition of the window";
+    const clip = raw < 3 ? " (floored at 3 h)" : raw > 72 ? " (capped at 72 h)" : "";
+    document.getElementById("stripout").innerHTML =
+      `T = ${d} / (3.6 × ${s.toFixed(1)}) = ${raw.toFixed(1)} h${clip}<br>K = ${K} steps · up ${up} · down ${down} · calm ${calm}<br>` +
+      `<span class="k-up">s<sup>up</sup> = ${up}/${K} = ${(up / K).toFixed(2)}</span> · <span class="k-down">s<sup>down</sup> = ${down}/${K} = ${(down / K).toFixed(2)}</span><br>` +
+      `A 100 MW fire contributes <span class="k-up">${(100 * up / K).toFixed(0)} MW</span> to Up and <span class="k-down">${(100 * down / K).toFixed(0)} MW</span> to Down.`;
+  }
+  ["dist", "spd"].forEach(id => document.getElementById(id).addEventListener("input", drawB));
+  drawB();
+
+  /* ---------- Figure C (108 months, table_main_108m.csv, C0) ---------- */
+  // per FE: [b, se] for bands B1..B3; fs = first-stage Up, ju = joint Up, jd = joint Down
+  const est = [
+    { name: "Muni + year-month", F: "F 143 · downwind F 16.8 · lead F 13.3 (p<0.001)",
+      fs: [[-.0125, .0174], [.0053, .0033], [.0221, .0012]], ju: [[.0782, .0128], [.0206, .0032], [.0242, .0009]], jd: [[.1276, .0189], [-.0038, .0020], [-.0010, .0011]] },
+    { name: "Muni + dept × year-month", F: "F 74 · downwind F 20.3 · lead F 6.1 (p<0.001)",
+      fs: [[-.1034, .0250], [.0083, .0037], [.0203, .0014]], ju: [[.0360, .0169], [.0179, .0040], [.0254, .0022]], jd: [[.1752, .0245], [-.0140, .0044], [.0037, .0020]] },
+    { name: "Muni × cal-month + year-month", F: "F 90 · downwind F 14.2 · lead F 3.8 (p=0.010)",
+      fs: [[-.0035, .0224], [.0136, .0024], [.0129, .0009]], ju: [[.0555, .0175], [.0285, .0021], [.0121, .0007]], jd: [[.0691, .0183], [-.0037, .0019], [-.0043, .0009]] },
+    { name: "Muni × cal-month + dept × year-month", F: "F 62 · downwind F 24.9 · lead F 1.5 (p=0.21)",
+      fs: [[-.0455, .0234], [.0128, .0033], [.0139, .0010]], ju: [[.0786, .0212], [.0237, .0031], [.0070, .0015]], jd: [[.1130, .0234], [-.0173, .0040], [-.0090, .0014]] }
+  ];
+  const svgC = document.getElementById("coef");
+  const lo = -0.16, hi = 0.23, pw = 400, gapX = 120, left = 120, rowH = 66, panelH = 3 * rowH, gapY = 110, top0 = 46;
+  est.forEach((e, p) => {
+    const ox = left + (p % 2) * (pw + gapX), top = top0 + Math.floor(p / 2) * (panelH + gapY);
+    const X = v => ox + (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * pw;
+    const h = el("text", { x: ox, y: top - 26, "font-size": 13, "font-weight": 500, fill: "var(--ink)" }, svgC); h.textContent = e.name;
+    const f = el("text", { x: ox, y: top - 10, "font-size": 11, fill: "var(--muted)" }, svgC); f.textContent = e.F;
+    [-0.1, 0, 0.1, 0.2].forEach(t => {
+      el("line", { x1: X(t), y1: top, x2: X(t), y2: top + panelH, stroke: t === 0 ? "var(--ink)" : "var(--rule)", "stroke-width": t === 0 ? 1.2 : 1 }, svgC);
+      const tx = el("text", { x: X(t), y: top + panelH + 16, "font-size": 11, fill: "var(--muted)", "text-anchor": "middle" }, svgC); tx.textContent = (t > 0 ? "+" : "") + t;
+    });
+    ["B1 50–150", "B2 150–400", "B3 400–1,000"].forEach((b, k) => {
+      const yc = top + k * rowH + rowH / 2;
+      if (p % 2 === 0) { const t = el("text", { x: left - 14, y: yc + 4, "font-size": 12, fill: "var(--ink)", "text-anchor": "end" }, svgC); t.textContent = b; }
+      [["fs", -16, "var(--ember)", true], ["ju", 0, "var(--ember)", false], ["jd", 16, "var(--down)", true]].forEach(([s, dy, col, solid]) => {
+        const [b0, se] = e[s][k], y = yc + dy;
+        el("line", { x1: X(b0 - 1.96 * se), y1: y, x2: X(b0 + 1.96 * se), y2: y, stroke: col, "stroke-width": 2.5 }, svgC);
+        el("circle", { cx: X(b0), cy: y, r: 5, fill: solid ? col : "var(--plate)", stroke: solid ? "var(--plate)" : col, "stroke-width": solid ? 1.5 : 2 }, svgC);
+        const lab = el("text", { x: X(b0 + 1.96 * se) + 8, y: y + 4, "font-size": 10.5, fill: col }, svgC);
+        lab.textContent = (b0 > 0 ? "+" : "") + b0.toFixed(3);
+      });
+    });
+  });
+  const ax = el("text", { x: 550, y: 632, "font-size": 11, fill: "var(--muted)", "text-anchor": "middle" }, svgC); ax.textContent = "µg/m³ PM2.5 per GW of fire radiative power";
+
+  /* ---------- Main table ---------- */
+  const T = [["FS","First stage: upwind","50–150 km","Muni + YM",-0.0125273638,0.017431094,119947,0.0,null],["FS","First stage: upwind","50–150 km","Muni + Dept×YM",-0.103414546,0.0250238027,119733,5.0,null],["FS","First stage: upwind","50–150 km","Muni×CalMonth + YM",-0.0035083289,0.0223642043,119947,0.0,null],["FS","First stage: upwind","50–150 km","Muni×CalMonth + Dept×YM",-0.0454891873,0.0234426747,119733,3.0,null],["FS","First stage: upwind","150–400 km","Muni + YM",0.0053337601,0.0033463647,119947,2.0,null],["FS","First stage: upwind","150–400 km","Muni + Dept×YM",0.0083039456,0.0037393469,119733,5.0,null],["FS","First stage: upwind","150–400 km","Muni×CalMonth + YM",0.0135539982,0.0023882604,119947,5.0,null],["FS","First stage: upwind","150–400 km","Muni×CalMonth + Dept×YM",0.0127997238,0.0033377355,119733,5.0,null],["FS","First stage: upwind","400–1,000 km","Muni + YM",0.0221113803,0.0011747918,119947,5.0,null],["FS","First stage: upwind","400–1,000 km","Muni + Dept×YM",0.0203398095,0.0014346709,119733,5.0,null],["FS","First stage: upwind","400–1,000 km","Muni×CalMonth + YM",0.0129413085,0.0008799344,119947,5.0,null],["FS","First stage: upwind","400–1,000 km","Muni×CalMonth + Dept×YM",0.0139066956,0.0010274996,119733,5.0,null],["FS","First stage: upwind","joint F","Muni + YM",142.6378341603,null,119947,null,2.835313122e-78],["FS","First stage: upwind","joint F","Muni + Dept×YM",74.3279835777,null,119733,null,7.726722863e-44],["FS","First stage: upwind","joint F","Muni×CalMonth + YM",89.906644126,null,119947,null,3.937706281e-52],["FS","First stage: upwind","joint F","Muni×CalMonth + Dept×YM",62.0293096543,null,119733,null,4.250050396e-37],["JT","Joint: upwind","50–150 km","Muni + YM",0.0781942151,0.0127805427,119947,5.0,null],["JT","Joint: upwind","50–150 km","Muni + Dept×YM",0.0360270936,0.0168709052,119733,5.0,null],["JT","Joint: upwind","50–150 km","Muni×CalMonth + YM",0.0554832597,0.0175223436,119947,5.0,null],["JT","Joint: upwind","50–150 km","Muni×CalMonth + Dept×YM",0.0786019473,0.0212278075,119733,5.0,null],["JT","Joint: upwind","150–400 km","Muni + YM",0.0206091619,0.0032257943,119947,5.0,null],["JT","Joint: upwind","150–400 km","Muni + Dept×YM",0.0179443049,0.0040186111,119733,5.0,null],["JT","Joint: upwind","150–400 km","Muni×CalMonth + YM",0.0284991915,0.0021293458,119947,5.0,null],["JT","Joint: upwind","150–400 km","Muni×CalMonth + Dept×YM",0.0237266856,0.0030775706,119733,5.0,null],["JT","Joint: upwind","400–1,000 km","Muni + YM",0.0242056201,0.0009302623,119947,5.0,null],["JT","Joint: upwind","400–1,000 km","Muni + Dept×YM",0.0254232955,0.0022434183,119733,5.0,null],["JT","Joint: upwind","400–1,000 km","Muni×CalMonth + YM",0.0120911715,0.0006715509,119947,5.0,null],["JT","Joint: upwind","400–1,000 km","Muni×CalMonth + Dept×YM",0.0070277117,0.0015104073,119733,5.0,null],["JT","Joint: downwind (placebo)","50–150 km","Muni + YM",0.127596006,0.0189278746,119947,5.0,null],["JT","Joint: downwind (placebo)","50–150 km","Muni + Dept×YM",0.1752394332,0.0245009618,119733,5.0,null],["JT","Joint: downwind (placebo)","50–150 km","Muni×CalMonth + YM",0.0691005682,0.0183082906,119947,5.0,null],["JT","Joint: downwind (placebo)","50–150 km","Muni×CalMonth + Dept×YM",0.112954395,0.0234491765,119733,5.0,null],["JT","Joint: downwind (placebo)","150–400 km","Muni + YM",-0.003789752,0.0020054454,119947,0.0,null],["JT","Joint: downwind (placebo)","150–400 km","Muni + Dept×YM",-0.0139971098,0.0043643532,119733,5.0,null],["JT","Joint: downwind (placebo)","150–400 km","Muni×CalMonth + YM",-0.0037488035,0.0018792352,119947,4.0,null],["JT","Joint: downwind (placebo)","150–400 km","Muni×CalMonth + Dept×YM",-0.0172724716,0.0039652344,119733,5.0,null],["JT","Joint: downwind (placebo)","400–1,000 km","Muni + YM",-0.0010317013,0.0011330072,119947,0.0,null],["JT","Joint: downwind (placebo)","400–1,000 km","Muni + Dept×YM",0.0036543622,0.0020250167,119733,0.0,null],["JT","Joint: downwind (placebo)","400–1,000 km","Muni×CalMonth + YM",-0.0042735625,0.0009014663,119947,5.0,null],["JT","Joint: downwind (placebo)","400–1,000 km","Muni×CalMonth + Dept×YM",-0.0089894661,0.0013514201,119733,5.0,null],["JT","Joint: downwind (placebo)","joint F","Muni + YM",16.8262398836,null,119947,null,0.0000000001],["JT","Joint: downwind (placebo)","joint F","Muni + Dept×YM",20.2858468393,null,119733,null,0.0],["JT","Joint: downwind (placebo)","joint F","Muni×CalMonth + YM",14.1612362498,null,119947,null,0.0000000046],["JT","Joint: downwind (placebo)","joint F","Muni×CalMonth + Dept×YM",24.9354090334,null,119733,null,0.0],["LD","Lead: next month's upwind (placebo)","50–150 km","Muni + YM",0.0209914156,0.0099478252,119947,1.0,null],["LD","Lead: next month's upwind (placebo)","50–150 km","Muni + Dept×YM",0.0157574128,0.0102280988,119733,2.0,null],["LD","Lead: next month's upwind (placebo)","50–150 km","Muni×CalMonth + YM",-0.0093777038,0.0082748081,119947,0.0,null],["LD","Lead: next month's upwind (placebo)","50–150 km","Muni×CalMonth + Dept×YM",0.0137101474,0.0112728021,119733,0.0,null],["LD","Lead: next month's upwind (placebo)","150–400 km","Muni + YM",-0.0097820131,0.0020233263,119947,5.0,null],["LD","Lead: next month's upwind (placebo)","150–400 km","Muni + Dept×YM",-0.002723853,0.0020572547,119733,0.0,null],["LD","Lead: next month's upwind (placebo)","150–400 km","Muni×CalMonth + YM",-0.00101352,0.0016313152,119947,0.0,null],["LD","Lead: next month's upwind (placebo)","150–400 km","Muni×CalMonth + Dept×YM",0.0026197833,0.0017699404,119733,0.0,null],["LD","Lead: next month's upwind (placebo)","400–1,000 km","Muni + YM",0.0029951936,0.0007360832,119947,5.0,null],["LD","Lead: next month's upwind (placebo)","400–1,000 km","Muni + Dept×YM",0.0034156336,0.0009818311,119733,4.0,null],["LD","Lead: next month's upwind (placebo)","400–1,000 km","Muni×CalMonth + YM",-0.0015804066,0.0006549283,119947,5.0,null],["LD","Lead: next month's upwind (placebo)","400–1,000 km","Muni×CalMonth + Dept×YM",0.0007481211,0.0007473568,119733,0.0,null],["LD","Lead: next month's upwind (placebo)","joint F","Muni + YM",13.2659880892,null,119947,null,0.0000000163],["LD","Lead: next month's upwind (placebo)","joint F","Muni + Dept×YM",6.0556183883,null,119733,null,0.0004338582],["LD","Lead: next month's upwind (placebo)","joint F","Muni×CalMonth + YM",3.8026023649,null,119947,null,0.0099525292],["LD","Lead: next month's upwind (placebo)","joint F","Muni×CalMonth + Dept×YM",1.5159831117,null,119733,null,0.2086839464]];
+  const star = (b, se) => { const z = Math.abs(b / se); return z > 2.576 ? "***" : z > 1.96 ? "**" : z > 1.645 ? "*" : ""; };
+  const tbody = document.querySelector("#maintab tbody");
+  const fes = ["Muni + YM", "Muni + Dept×YM", "Muni×CalMonth + YM", "Muni×CalMonth + Dept×YM"];
+  const blocks = [...new Set(T.map(r => r[1]))];
+  blocks.forEach(blk => {
+    const hr = document.createElement("tr");
+    const cls = blk.startsWith("Joint: down") || blk.startsWith("Lead") ? "k-down" : "k-up";
+    hr.innerHTML = `<td colspan="5" class="${cls}" style="font-weight:500; padding-top:14px">${blk}</td>`;
+    tbody.appendChild(hr);
+    [...new Set(T.filter(r => r[1] === blk).map(r => r[2]))].forEach(band => {
+      const tr = document.createElement("tr");
+      const cells = fes.map(fe => {
+        const r = T.find(x => x[1] === blk && x[2] === band && x[3] === fe);
+        if (band === "joint F") return `F = ${r[4].toFixed(1)} <span style="color:var(--muted)">(p ${r[8] < 0.001 ? "&lt;0.001" : "= " + r[8].toFixed(3)})</span>`;
+        return `${r[4] > 0 ? "+" : "−"}${Math.abs(r[4]).toFixed(3)}${star(r[4], r[5])} <span style="color:var(--muted)">(${r[5].toFixed(3)})</span>`;
+      });
+      tr.innerHTML = `<td style="padding-left:16px">${band}</td>` + cells.map(c => `<td>${c}</td>`).join("");
+      tbody.appendChild(tr);
+    });
+  });
+})();
+</script>

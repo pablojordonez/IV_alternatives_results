@@ -1,0 +1,6 @@
+feset,param,placebo,boot_b,boot_se,boot_p,kpf,reps_done
+G1 muni+month+year,b_resp,0,-.32784629,.27870247,.23946272,18.827162,200
+G1 muni+month+year,b_ment,0,-.3897371,.28039885,.16454761,18.827162,200
+G1 muni+month+year,b_card,0,-.28255129,.18360928,.1238354,18.827162,200
+G1 muni+month+year,b_plac_ap,1,.78301585,.33652219,.019976549,18.827162,200
+G1 muni+month+year,b_plac_tr,1,.35417908,.2821385,.2093562,18.827162,200

@@ -1,0 +1,863 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user 12-core network, expiring  5 Jan 2027
+Serial number: 501909305473
+  Licensed to: IDB
+               Inter-American Development Bank
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do "124 DO_satpm25_fixcap_50km_grid.do" 
+
+. /* ////////////////////////////////////////////////////////////////////////
+> Satellite PM2.5 — FIXED-CAPACITY x river-flow instruments, 50 km buffer
+> 
+> The instruments in scripts 121/123 use perc_cap_kw_* / b2_perc_cap_kw_*, whos
+> e
+> municipality shares move over time because plants re-declare their default fu
+> el
+> (memo §2). A fixed-capacity instrument removes that channel by construction:
+> the capacity weight is time-invariant, so ALL instrument time variation comes
+> from the river-flow series. This script runs the grid on fixed capacity at
+> 50 km, against satellite PM2.5.
+> 
+> FOUR CAPACITY MEASURES, all at 50 km (the b2 band), all weights time-invarian
+> t
+> or near-so:
+> 
+>   fx   b2_fixcapgw_gas / _coal / _diesel — the fixed-capacity fuel buckets
+>        already in the data. WARNING: these DOUBLE COUNT. A plant's entire
+>        capacity is assigned to every fuel it ever generated with, so the thre
+> e
+>        components sum to a median 1.00x but a mean 1.276x of b2_fixcap_gw, wi
+> th
+>        the 90th percentile at 2.00x (verified). This is an "ever burned this
+>        fuel" indicator, not a split. Run because it is the existing measure,
+>        not because it is defensible.
+> 
+>   cl   clean fuel-split fixed capacity, rebuilt here by the method of script
+>        112: fillin rows dropped, one stable capacity per plant (median observ
+> ed
+>        monthly effective capacity), split across fuels in proportion to the
+>        months each fuel was the declared default. Components sum to exactly t
+> he
+>        total. Levels, in GW. STRICTLY time-invariant.
+> 
+>   sh   the cl shares (cl_fuel / cl_tot) — the direct analogue of
+>        b2_perc_cap_kw_*, so results are comparable to script 123.
+> 
+>   tot  b2_fixcap_gw, total capacity only, no fuel split. The most parsimoniou
+> s
+>        and least assumption-laden fixed-capacity design: no double counting a
+> nd
+>        no fuel re-declaration, because there are no fuel buckets at all.
+> 
+> SAMPLE. Restricted to municipalities with non-zero capacity within 50 km
+> (248 munis, ~27.4k muni-months). Script 123 established that zero-filling the
+> 338 municipalities with no nearby plant is counter-productive: it widens SEs
+> ~4x and drives BOTH treatment and placebo t-statistics to zero, so Hansen J
+> stops rejecting for want of power rather than because the instrument is valid
+> .
+> The natural sample is the informative one.
+> 
+> GRID
+>   fx, cl, sh : 5 flow combinations each  = 15
+>   tot        : 3 flow combinations       =  3
+>   x 6 FE structures x 2 functional forms x 8 outcomes = 1,728 regressions
+> 
+> c.tdayspoll and c.pollmotemp##c.pollmotemp remain dropped from $xvars.
+> Note: with `tot`, "contemp only" and "lag only" are just-identified, so Hanse
+> n J
+> is undefined and is recorded as missing — that is expected, not a failure.
+> 
+> Output: satpm25_fixcap50_grid.dta / .csv
+> 
+> Created: 2026-09-09
+> ///////////////////////////////////////////////////////////////////////// */
+. 
+. clear all
+
+. set more off
+
+. set maxvar 50000
+
+
+. 
+. global datadir "C:\Users\PABLOORD\OneDrive - Inter-American Development Bank 
+> Group\Documents\30_Papers\EDE - Air pollution and health\Data"
+
+. global outdir  "C:\Users\PABLOORD\OneDrive - Inter-American Development Bank 
+> Group\Documents\30_Papers\EDE - Air pollution and health\Code\02_analysis\01_
+> main_regressions"
+
+. 
+. 
+. ///// 1. Clean, strictly time-invariant plant capacity (method of script 112)
+>  /////
+> 
+. use "$datadir\16. Installed_capacity\kw_effect_capacity_2000_2018.dta", clear
+(Data with the effective capacity in kW, for each pp)
+
+. drop if _fillin==1
+(26,248 observations deleted)
+
+. 
+. gen byte m_gas    = (effect_cap_kw_gas>0    & !missing(effect_cap_kw_gas))
+
+. gen byte m_coal   = (effect_cap_kw_coal>0   & !missing(effect_cap_kw_coal))
+
+. gen byte m_diesel = (effect_cap_kw_diesel>0 & !missing(effect_cap_kw_diesel))
+
+. 
+. collapse (sum) n_gas=m_gas n_coal=m_coal n_diesel=m_diesel ///
+>          (median) cap_kw_stable=effect_cap_kw, by(pp)
+
+. 
+. gen n_tot = n_gas + n_coal + n_diesel
+
+. drop if n_tot==0
+(199 observations deleted)
+
+. drop if missing(cap_kw_stable) | cap_kw_stable<=0
+(0 observations deleted)
+
+. 
+.         // proportional split: no double counting, components sum to the tota
+> l
+. gen capf_gas    = cap_kw_stable * (n_gas   /n_tot)
+
+. gen capf_coal   = cap_kw_stable * (n_coal  /n_tot)
+
+. gen capf_diesel = cap_kw_stable * (n_diesel/n_tot)
+
+. 
+. tempfile ppclean
+
+. save `ppclean'
+file C:\Users\PABLOORD\AppData\Local\Temp\ST_9d1c_000002.tmp saved as .dta
+    format
+
+. 
+. 
+. ///// 2. Aggregate inside the 50 km buffer /////
+> 
+. use "$datadir\8. Muni_temp_gen\1.Buffer_from_stata\1.GIS\muni_pp.dta", clear
+
+. keep muni_id pp pp_dist
+
+. merge m:1 pp using `ppclean', gen(mfuel)
+(variable pp was str17, now str33 to accommodate using data's values)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                           188
+        from master                       162  (mfuel==1)
+        from using                         26  (mfuel==2)
+
+    Matched                             3,058  (mfuel==3)
+    -----------------------------------------
+
+. keep if mfuel==3
+(188 observations deleted)
+
+. drop mfuel
+
+. 
+. keep if pp_dist<=50
+(2,235 observations deleted)
+
+. di as result "plant-muni pairs within 50 km: " _N
+plant-muni pairs within 50 km: 823
+
+. 
+. gen cl_gas    = capf_gas
+
+. gen cl_coal   = capf_coal
+
+. gen cl_diesel = capf_diesel
+
+. gen cl_tot    = cap_kw_stable
+
+. 
+. collapse (sum) cl_gas cl_coal cl_diesel cl_tot, by(muni_id)
+
+. 
+.         // kW -> GW so coefficients are readable
+. foreach v in cl_gas cl_coal cl_diesel cl_tot {
+  2.         replace `v' = `v'/1000000
+  3. }
+(130 real changes made)
+(144 real changes made)
+(64 real changes made)
+(250 real changes made)
+
+. gen sh_gas    = cl_gas    / cl_tot if cl_tot>0
+
+. gen sh_coal   = cl_coal   / cl_tot if cl_tot>0
+
+. gen sh_diesel = cl_diesel / cl_tot if cl_tot>0
+
+. 
+. di as result "municipalities with clean capacity within 50 km: " _N
+municipalities with clean capacity within 50 km: 250
+
+. sum cl_tot cl_gas cl_coal cl_diesel sh_gas sh_coal sh_diesel
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+      cl_tot |        250     .390676    .4406906       .013      1.809
+      cl_gas |        250    .2260849     .459088          0    1.71394
+     cl_coal |        250    .1380628    .1416646          0       .321
+   cl_diesel |        250    .0265283     .045934          0   .1293088
+      sh_gas |        250    .4656635    .4594864          0          1
+-------------+---------------------------------------------------------
+     sh_coal |        250    .4915511     .493856          0          1
+   sh_diesel |        250    .0427855    .0831872          0   .2409132
+
+. 
+. tempfile clean50
+
+. save `clean50'
+file C:\Users\PABLOORD\AppData\Local\Temp\ST_9d1c_000003.tmp saved as .dta
+    format
+
+. 
+. 
+. ///// 3. Merge into the satellite analysis panel /////
+> 
+. use "$datadir\10. Rips\data_for_analysis_satpm25_9_18.dta", clear
+(Analysis panel + satellite PM2.5 (V6.GL.03), 586 munis x 120 months)
+
+. merge m:1 muni_id using `clean50', gen(mcl) keep(master match)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                        40,560
+        from master                    40,560  (mcl==1)
+        from using                          0  (mcl==2)
+
+    Matched                            29,760  (mcl==3)
+    -----------------------------------------
+
+. di as result "muni-months matched to clean 50 km capacity:"
+muni-months matched to clean 50 km capacity:
+
+. count if mcl==3
+  29,760
+
+. distinct muni_id2 if mcl==3
+
+          |        Observations
+          |      total   distinct
+----------+----------------------
+ muni_id2 |      29760        248
+
+. 
+. xtset muni_id2 monyr
+
+Panel variable: muni_id2 (strongly balanced)
+ Time variable: monyr, 01jan2009 to 01dec2018, but with gaps
+         Delta: 1 day
+
+. cap drop sms_tot
+
+. cap drop l1_sms_tot
+
+. gen sms_tot    = ms_tot/1000
+
+. gen l1_sms_tot = l1_ms_tot/1000
+
+. 
+. cap drop region
+
+. gen region = .
+(70,320 missing values generated)
+
+. replace region = 1 if dep==5
+(6,000 real changes made)
+
+. replace region = 2 if inlist(dep,8,13,20,23,44,47)
+(11,160 real changes made)
+
+. replace region = 3 if inlist(dep,11,15,17,25,73)
+(30,600 real changes made)
+
+. replace region = 4 if inlist(dep,50,54,68,85)
+(16,440 real changes made)
+
+. replace region = 5 if inlist(dep,19,76)
+(5,040 real changes made)
+
+. replace region = 6 if missing(region)
+(1,080 real changes made)
+
+. 
+.         // Analysis sample: non-zero fixed capacity within 50 km
+. gen byte insamp = (b2_fixcap_gw>0 & !missing(b2_fixcap_gw))
+
+. di as result "===== SAMPLE ====="
+===== SAMPLE =====
+
+. count if insamp
+  27,455
+
+. distinct muni_id2 if insamp
+
+          |        Observations
+          |      total   distinct
+----------+----------------------
+ muni_id2 |      27455        248
+
+. di "-- clean capacity available on that sample? --"
+-- clean capacity available on that sample? --
+
+. count if insamp & !missing(cl_tot)
+  27,455
+
+. distinct muni_id2 if insamp & !missing(cl_tot)
+
+          |        Observations
+          |      total   distinct
+----------+----------------------
+ muni_id2 |      27455        248
+
+. 
+.         // verify the clean split really is strictly time-invariant and sums 
+> to 1
+. gen clsum = cl_gas + cl_coal + cl_diesel
+(40,560 missing values generated)
+
+. gen clratio = clsum/cl_tot if cl_tot>0
+(40,560 missing values generated)
+
+. sum clratio
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+     clratio |     29,760           1    1.05e-08   .9999999          1
+
+. di "-- within-municipality SD of the clean weights (must be exactly 0) --"
+-- within-municipality SD of the clean weights (must be exactly 0) --
+
+. xtsum cl_gas cl_coal cl_diesel cl_tot if insamp
+
+Variable         |      Mean   Std. dev.       Min        Max |    Observations
+-----------------+--------------------------------------------+----------------
+cl_gas   overall |  .2448233   .4742806          0    1.71394 |     N =   27455
+         between |             .4607609          0    1.71394 |     n =     248
+         within  |             1.02e-15   .2448233   .2448233 | T-bar = 110.706
+                 |                                            |
+cl_coal  overall |  .1479935   .1424715          0       .321 |     N =   27455
+         between |              .141689          0       .321 |     n =     248
+         within  |             1.14e-16   .1479935   .1479935 | T-bar = 110.706
+                 |                                            |
+cl_die~l overall |  .0289874   .0471708          0   .1293088 |     N =   27455
+         between |             .0460572          0   .1293088 |     n =     248
+         within  |             9.93e-17   .0289874   .0289874 | T-bar = 110.706
+                 |                                            |
+cl_tot   overall |  .4218042   .4465403       .013      1.809 |     N =   27455
+         between |             .4418154       .013      1.809 |     n =     248
+         within  |             8.04e-16   .4218042   .4218042 | T-bar = 110.706
+
+. di "-- and of the existing fixcapgw buckets, for contrast --"
+-- and of the existing fixcapgw buckets, for contrast --
+
+. xtsum b2_fixcapgw_gas b2_fixcapgw_coal b2_fixcapgw_diesel if insamp
+
+Variable         |      Mean   Std. dev.       Min        Max |    Observations
+-----------------+--------------------------------------------+----------------
+b2_fix~s overall |  .2306791   .4146644          0      1.528 |     N =   27455
+         between |             .4010379          0   1.461967 |     n =     248
+         within  |             .0452429  -.1532876   .2967124 | T-bar = 110.706
+                 |                                            |
+b2_fi~al overall |  .1403067   .1425208          0       .332 |     N =   27455
+         between |             .1396081          0       .332 |     n =     248
+         within  |             .0226936   .0880567   .2530567 | T-bar = 110.706
+                 |                                            |
+b2_fi~el overall |  .1125649   .1861703          0        .61 |     N =   27455
+         between |             .1743125          0   .5152167 |     n =     248
+         within  |               .05326  -.2426518   .2073482 | T-bar = 110.706
+
+. 
+. keep if insamp
+(42,865 observations deleted)
+
+. 
+. 
+. ///// 4. Specification components /////
+> 
+. global xvars_sat c.muni_rain##c.muni_rain c.pp_rain##c.pp_rain ///
+> c.munimotemp##c.munimotemp c.ppmotemp##c.ppmotemp ///
+> perc_avail_kw scarp coal_aus coal_safrica inatgas vc_* ///
+> elec_dem_gwh demgwh urbpop rurpop totexp_pc
+
+. 
+. global feG1 i.muni_id2 i.month i.year
+
+. global feG2 i.muni_id2 i.month i.year i.month#i.dep c.tmy#i.dep
+
+. global feG3 i.muni_id2 i.month i.year i.year#i.dep
+
+. global feG4 i.muni_id2 i.month#i.dep i.year#i.dep
+
+. global feG5 i.muni_id2 i.month#i.region i.year#i.region
+
+. global feG6 i.muni_id2 i.month#i.dep i.year#i.region
+
+. 
+. global felabG1 "muni mo yr"
+
+. global felabG2 "muni mo yr mo#dep trend (PUBLISHED)"
+
+. global felabG3 "muni mo yr yr#dep"
+
+. global felabG4 "muni mo#dep yr#dep"
+
+. global felabG5 "muni mo#region yr#region"
+
+. global felabG6 "muni mo#dep yr#region"
+
+. 
+. global outs c10_numpat c10_numatten c5_numpat c5_numatten ///
+> c9_numpat c9_numatten c11a_numpat c11a_numatten
+
+. 
+. global ivlab1 "full (contemp+lag)"
+
+. global ivlab2 "contemp only"
+
+. global ivlab3 "no coal lag"
+
+. global ivlab4 "contemp + gas lag"
+
+. global ivlab5 "lag only"
+
+. 
+. global meas fx cl sh tot
+
+. global mlabfx  "fixcapgw buckets (DOUBLE COUNTS)"
+
+. global mlabcl  "clean split, GW levels"
+
+. global mlabsh  "clean split, shares"
+
+. global mlabtot "total capacity, no split"
+
+. 
+. 
+. ///// 5. Run /////
+> 
+. tempname pf
+
+. postfile `pf' spec_id str4 measure str34 meas_label iv_set str6 form str4 fe_
+> set ///
+>         str24 iv_label str36 fe_label str16 outcome str6 condition ///
+>         coef se pval kpf hansenj hansendf hansenp n_excl nobs nmuni ///
+>         using "$outdir/satpm25_fixcap50_grid.dta", replace
+(file C:\Users\PABLOORD\OneDrive - Inter-American Development Bank
+    Group\Documents\30_Papers\EDE - Air pollution and
+    health\Code\02_analysis\01_main_regressions/satpm25_fixcap50_grid.dta not
+    found)
+
+. 
+. local spec_id = 0
+
+. local t0 = c(current_time)
+
+. di as result "fixcap 50 km grid started at `t0'"
+fixcap 50 km grid started at 16:37:55
+
+. 
+. foreach M of global meas {
+  2. 
+.                 // build the instrument-set list for this measure
+.         if "`M'"=="fx" {
+  3.                 local V1 "b2_fixcapgw_gas"
+  4.                 local V2 "b2_fixcapgw_coal"
+  5.                 local V3 "b2_fixcapgw_diesel"
+  6.                 local nset = 5
+  7.         }
+  8.         if "`M'"=="cl" {
+  9.                 local V1 "cl_gas"
+ 10.                 local V2 "cl_coal"
+ 11.                 local V3 "cl_diesel"
+ 12.                 local nset = 5
+ 13.         }
+ 14.         if "`M'"=="sh" {
+ 15.                 local V1 "sh_gas"
+ 16.                 local V2 "sh_coal"
+ 17.                 local V3 "sh_diesel"
+ 18.                 local nset = 5
+ 19.         }
+ 20.         if "`M'"=="tot" {
+ 21.                 local V1 "b2_fixcap_gw"
+ 22.                 local nset = 3
+ 23.         }
+ 24. 
+.         if "`M'"!="tot" {
+ 25.                 local iv1 "c.(`V1' `V2' `V3')#c.sms_tot c.(`V1' `V2' `V3')
+> #c.l1_sms_tot"
+ 26.                 local iv2 "c.(`V1' `V2' `V3')#c.sms_tot"
+ 27.                 local iv3 "c.(`V1' `V2' `V3')#c.sms_tot c.`V1'#c.l1_sms_to
+> t c.`V3'#c.l1_sms_tot"
+ 28.                 local iv4 "c.(`V1' `V2' `V3')#c.sms_tot c.`V1'#c.l1_sms_to
+> t"
+ 29.                 local iv5 "c.(`V1' `V2' `V3')#c.l1_sms_tot"
+ 30.         }
+ 31.         else {
+ 32.                 local iv1 "c.`V1'#c.sms_tot c.`V1'#c.l1_sms_tot"
+ 33.                 local iv2 "c.`V1'#c.sms_tot"
+ 34.                 local iv3 "c.`V1'#c.l1_sms_tot"
+ 35.         }
+ 36. 
+. forvalues i = 1/`nset' {
+ 37. forvalues g = 1/6 {
+ 38. foreach form in ihs level {
+ 39. 
+.         local spec_id = `spec_id' + 1
+ 40. 
+.         local ivlabnow "${ivlab`i'}"
+ 41.         if ("`M'"=="tot" & `i'==3) {
+ 42.                 local ivlabnow "lag only"
+ 43.         }
+ 44. 
+.         foreach v of global outs {
+ 45. 
+.                 if "`form'" == "ihs" {
+ 46.                         local yv "ihs_tp_`v'"
+ 47.                         local xv "ihs_satpm25_area"
+ 48.                 }
+ 49.                 else {
+ 50.                         local yv "tp_`v'"
+ 51.                         local xv "satpm25_area"
+ 52.                 }
+ 53. 
+.                 local cond = substr("`v'", 1, strpos("`v'","_")-1)
+ 54. 
+.                 cap ivreghdfe `yv' $xvars_sat (`xv' = `iv`i''), ///
+>                         a(${feG`g'}) cluster(muni_id2)
+ 55. 
+.                 if (_rc==0 & !missing(_se[`xv']) & _se[`xv']>0) {
+ 56.                         local b   = _b[`xv']
+ 57.                         local se  = _se[`xv']
+ 58.                         local p   = 2*normal(-abs(`b'/`se'))
+ 59.                         local kpf = e(rkf)
+ 60.                         if missing(`kpf') local kpf = e(widstat)
+ 61.                         local jj  = e(j)
+ 62.                         local jdf = e(jdf)
+ 63.                         local jp  = e(jp)
+ 64.                         local nn  = e(N)
+ 65.                         local nm = .
+ 66.                         cap qui distinct muni_id2 if e(sample)
+ 67.                         if _rc==0 local nm = r(ndistinct)
+ 68.                         post `pf' (`spec_id') ("`M'") ("${mlab`M'}") (`i')
+>  ("`form'") ("G`g'") ///
+>                                 ("`ivlabnow'") ("${felabG`g'}") ("`v'") ("`co
+> nd'") ///
+>                                 (`b') (`se') (`p') (`kpf') (`jj') (`jdf') (`j
+> p') ///
+>                                 (`jdf'+1) (`nn') (`nm')
+ 69.                 }
+ 70.                 else {
+ 71.                         post `pf' (`spec_id') ("`M'") ("${mlab`M'}") (`i')
+>  ("`form'") ("G`g'") ///
+>                                 ("`ivlabnow'") ("${felabG`g'}") ("`v'") ("`co
+> nd'") ///
+>                                 (.) (.) (.) (.) (.) (.) (.) (.) (.) (.)
+ 72.                 }
+ 73.         }
+ 74.         di as text "`M': spec `spec_id'/216 done (iv`i' G`g' `form') " c(c
+> urrent_time)
+ 75. }
+ 76. }
+ 77. }
+ 78. }
+fx: spec 1/216 done (iv1 G1 ihs) 16:38:08
+fx: spec 2/216 done (iv1 G1 level) 16:38:19
+fx: spec 3/216 done (iv1 G2 ihs) 16:38:38
+fx: spec 4/216 done (iv1 G2 level) 16:38:58
+fx: spec 5/216 done (iv1 G3 ihs) 16:39:10
+fx: spec 6/216 done (iv1 G3 level) 16:39:23
+fx: spec 7/216 done (iv1 G4 ihs) 16:39:35
+fx: spec 8/216 done (iv1 G4 level) 16:39:46
+fx: spec 9/216 done (iv1 G5 ihs) 16:39:58
+fx: spec 10/216 done (iv1 G5 level) 16:40:09
+fx: spec 11/216 done (iv1 G6 ihs) 16:40:21
+fx: spec 12/216 done (iv1 G6 level) 16:40:33
+fx: spec 13/216 done (iv2 G1 ihs) 16:40:43
+fx: spec 14/216 done (iv2 G1 level) 16:40:53
+fx: spec 15/216 done (iv2 G2 ihs) 16:41:10
+fx: spec 16/216 done (iv2 G2 level) 16:41:27
+fx: spec 17/216 done (iv2 G3 ihs) 16:41:38
+fx: spec 18/216 done (iv2 G3 level) 16:41:49
+fx: spec 19/216 done (iv2 G4 ihs) 16:42:00
+fx: spec 20/216 done (iv2 G4 level) 16:42:11
+fx: spec 21/216 done (iv2 G5 ihs) 16:42:21
+fx: spec 22/216 done (iv2 G5 level) 16:42:31
+fx: spec 23/216 done (iv2 G6 ihs) 16:42:41
+fx: spec 24/216 done (iv2 G6 level) 16:42:52
+fx: spec 25/216 done (iv3 G1 ihs) 16:43:02
+fx: spec 26/216 done (iv3 G1 level) 16:43:13
+fx: spec 27/216 done (iv3 G2 ihs) 16:43:31
+fx: spec 28/216 done (iv3 G2 level) 16:43:49
+fx: spec 29/216 done (iv3 G3 ihs) 16:44:01
+fx: spec 30/216 done (iv3 G3 level) 16:44:14
+fx: spec 31/216 done (iv3 G4 ihs) 16:44:25
+fx: spec 32/216 done (iv3 G4 level) 16:44:39
+fx: spec 33/216 done (iv3 G5 ihs) 16:44:50
+fx: spec 34/216 done (iv3 G5 level) 16:45:01
+fx: spec 35/216 done (iv3 G6 ihs) 16:45:13
+fx: spec 36/216 done (iv3 G6 level) 16:45:24
+fx: spec 37/216 done (iv4 G1 ihs) 16:45:34
+fx: spec 38/216 done (iv4 G1 level) 16:45:44
+fx: spec 39/216 done (iv4 G2 ihs) 16:46:02
+fx: spec 40/216 done (iv4 G2 level) 16:46:20
+fx: spec 41/216 done (iv4 G3 ihs) 16:46:32
+fx: spec 42/216 done (iv4 G3 level) 16:46:44
+fx: spec 43/216 done (iv4 G4 ihs) 16:46:55
+fx: spec 44/216 done (iv4 G4 level) 16:47:06
+fx: spec 45/216 done (iv4 G5 ihs) 16:47:17
+fx: spec 46/216 done (iv4 G5 level) 16:47:28
+fx: spec 47/216 done (iv4 G6 ihs) 16:47:39
+fx: spec 48/216 done (iv4 G6 level) 16:47:50
+fx: spec 49/216 done (iv5 G1 ihs) 16:48:01
+fx: spec 50/216 done (iv5 G1 level) 16:48:11
+fx: spec 51/216 done (iv5 G2 ihs) 16:48:28
+fx: spec 52/216 done (iv5 G2 level) 16:48:45
+fx: spec 53/216 done (iv5 G3 ihs) 16:48:56
+fx: spec 54/216 done (iv5 G3 level) 16:49:07
+fx: spec 55/216 done (iv5 G4 ihs) 16:49:18
+fx: spec 56/216 done (iv5 G4 level) 16:49:30
+fx: spec 57/216 done (iv5 G5 ihs) 16:49:40
+fx: spec 58/216 done (iv5 G5 level) 16:49:51
+fx: spec 59/216 done (iv5 G6 ihs) 16:50:02
+fx: spec 60/216 done (iv5 G6 level) 16:50:14
+cl: spec 61/216 done (iv1 G1 ihs) 16:50:25
+cl: spec 62/216 done (iv1 G1 level) 16:50:36
+cl: spec 63/216 done (iv1 G2 ihs) 16:50:55
+cl: spec 64/216 done (iv1 G2 level) 16:51:15
+cl: spec 65/216 done (iv1 G3 ihs) 16:51:27
+cl: spec 66/216 done (iv1 G3 level) 16:51:40
+cl: spec 67/216 done (iv1 G4 ihs) 16:51:51
+cl: spec 68/216 done (iv1 G4 level) 16:52:03
+cl: spec 69/216 done (iv1 G5 ihs) 16:52:15
+cl: spec 70/216 done (iv1 G5 level) 16:52:26
+cl: spec 71/216 done (iv1 G6 ihs) 16:52:38
+cl: spec 72/216 done (iv1 G6 level) 16:52:49
+cl: spec 73/216 done (iv2 G1 ihs) 16:52:59
+cl: spec 74/216 done (iv2 G1 level) 16:53:09
+cl: spec 75/216 done (iv2 G2 ihs) 16:53:26
+cl: spec 76/216 done (iv2 G2 level) 16:53:44
+cl: spec 77/216 done (iv2 G3 ihs) 16:53:55
+cl: spec 78/216 done (iv2 G3 level) 16:54:07
+cl: spec 79/216 done (iv2 G4 ihs) 16:54:18
+cl: spec 80/216 done (iv2 G4 level) 16:54:29
+cl: spec 81/216 done (iv2 G5 ihs) 16:54:42
+cl: spec 82/216 done (iv2 G5 level) 16:54:52
+cl: spec 83/216 done (iv2 G6 ihs) 16:55:02
+cl: spec 84/216 done (iv2 G6 level) 16:55:13
+cl: spec 85/216 done (iv3 G1 ihs) 16:55:24
+cl: spec 86/216 done (iv3 G1 level) 16:55:35
+cl: spec 87/216 done (iv3 G2 ihs) 16:55:54
+cl: spec 88/216 done (iv3 G2 level) 16:56:12
+cl: spec 89/216 done (iv3 G3 ihs) 16:56:24
+cl: spec 90/216 done (iv3 G3 level) 16:56:36
+cl: spec 91/216 done (iv3 G4 ihs) 16:56:46
+cl: spec 92/216 done (iv3 G4 level) 16:56:57
+cl: spec 93/216 done (iv3 G5 ihs) 16:57:08
+cl: spec 94/216 done (iv3 G5 level) 16:57:19
+cl: spec 95/216 done (iv3 G6 ihs) 16:57:30
+cl: spec 96/216 done (iv3 G6 level) 16:57:41
+cl: spec 97/216 done (iv4 G1 ihs) 16:57:51
+cl: spec 98/216 done (iv4 G1 level) 16:58:01
+cl: spec 99/216 done (iv4 G2 ihs) 16:58:18
+cl: spec 100/216 done (iv4 G2 level) 16:58:35
+cl: spec 101/216 done (iv4 G3 ihs) 16:58:46
+cl: spec 102/216 done (iv4 G3 level) 16:58:57
+cl: spec 103/216 done (iv4 G4 ihs) 16:59:07
+cl: spec 104/216 done (iv4 G4 level) 16:59:18
+cl: spec 105/216 done (iv4 G5 ihs) 16:59:28
+cl: spec 106/216 done (iv4 G5 level) 16:59:38
+cl: spec 107/216 done (iv4 G6 ihs) 16:59:48
+cl: spec 108/216 done (iv4 G6 level) 16:59:59
+cl: spec 109/216 done (iv5 G1 ihs) 17:00:08
+cl: spec 110/216 done (iv5 G1 level) 17:00:18
+cl: spec 111/216 done (iv5 G2 ihs) 17:00:34
+cl: spec 112/216 done (iv5 G2 level) 17:00:50
+cl: spec 113/216 done (iv5 G3 ihs) 17:01:01
+cl: spec 114/216 done (iv5 G3 level) 17:01:12
+cl: spec 115/216 done (iv5 G4 ihs) 17:01:22
+cl: spec 116/216 done (iv5 G4 level) 17:01:33
+cl: spec 117/216 done (iv5 G5 ihs) 17:01:43
+cl: spec 118/216 done (iv5 G5 level) 17:01:54
+cl: spec 119/216 done (iv5 G6 ihs) 17:02:04
+cl: spec 120/216 done (iv5 G6 level) 17:02:14
+sh: spec 121/216 done (iv1 G1 ihs) 17:02:25
+sh: spec 122/216 done (iv1 G1 level) 17:02:36
+sh: spec 123/216 done (iv1 G2 ihs) 17:02:55
+sh: spec 124/216 done (iv1 G2 level) 17:03:13
+sh: spec 125/216 done (iv1 G3 ihs) 17:03:26
+sh: spec 126/216 done (iv1 G3 level) 17:03:38
+sh: spec 127/216 done (iv1 G4 ihs) 17:03:50
+sh: spec 128/216 done (iv1 G4 level) 17:04:02
+sh: spec 129/216 done (iv1 G5 ihs) 17:04:13
+sh: spec 130/216 done (iv1 G5 level) 17:04:25
+sh: spec 131/216 done (iv1 G6 ihs) 17:04:37
+sh: spec 132/216 done (iv1 G6 level) 17:04:48
+sh: spec 133/216 done (iv2 G1 ihs) 17:04:58
+sh: spec 134/216 done (iv2 G1 level) 17:05:09
+sh: spec 135/216 done (iv2 G2 ihs) 17:05:26
+sh: spec 136/216 done (iv2 G2 level) 17:05:42
+sh: spec 137/216 done (iv2 G3 ihs) 17:05:54
+sh: spec 138/216 done (iv2 G3 level) 17:06:05
+sh: spec 139/216 done (iv2 G4 ihs) 17:06:16
+sh: spec 140/216 done (iv2 G4 level) 17:06:28
+sh: spec 141/216 done (iv2 G5 ihs) 17:06:38
+sh: spec 142/216 done (iv2 G5 level) 17:06:49
+sh: spec 143/216 done (iv2 G6 ihs) 17:06:59
+sh: spec 144/216 done (iv2 G6 level) 17:07:10
+sh: spec 145/216 done (iv3 G1 ihs) 17:07:21
+sh: spec 146/216 done (iv3 G1 level) 17:07:32
+sh: spec 147/216 done (iv3 G2 ihs) 17:07:51
+sh: spec 148/216 done (iv3 G2 level) 17:08:09
+sh: spec 149/216 done (iv3 G3 ihs) 17:08:22
+sh: spec 150/216 done (iv3 G3 level) 17:08:34
+sh: spec 151/216 done (iv3 G4 ihs) 17:08:46
+sh: spec 152/216 done (iv3 G4 level) 17:08:57
+sh: spec 153/216 done (iv3 G5 ihs) 17:09:08
+sh: spec 154/216 done (iv3 G5 level) 17:09:19
+sh: spec 155/216 done (iv3 G6 ihs) 17:09:30
+sh: spec 156/216 done (iv3 G6 level) 17:09:41
+sh: spec 157/216 done (iv4 G1 ihs) 17:09:52
+sh: spec 158/216 done (iv4 G1 level) 17:10:02
+sh: spec 159/216 done (iv4 G2 ihs) 17:10:18
+sh: spec 160/216 done (iv4 G2 level) 17:10:36
+sh: spec 161/216 done (iv4 G3 ihs) 17:10:48
+sh: spec 162/216 done (iv4 G3 level) 17:11:01
+sh: spec 163/216 done (iv4 G4 ihs) 17:11:12
+sh: spec 164/216 done (iv4 G4 level) 17:11:22
+sh: spec 165/216 done (iv4 G5 ihs) 17:11:33
+sh: spec 166/216 done (iv4 G5 level) 17:11:44
+sh: spec 167/216 done (iv4 G6 ihs) 17:11:55
+sh: spec 168/216 done (iv4 G6 level) 17:12:05
+sh: spec 169/216 done (iv5 G1 ihs) 17:12:16
+sh: spec 170/216 done (iv5 G1 level) 17:12:26
+sh: spec 171/216 done (iv5 G2 ihs) 17:12:43
+sh: spec 172/216 done (iv5 G2 level) 17:13:00
+sh: spec 173/216 done (iv5 G3 ihs) 17:13:11
+sh: spec 174/216 done (iv5 G3 level) 17:13:28
+sh: spec 175/216 done (iv5 G4 ihs) 17:13:42
+sh: spec 176/216 done (iv5 G4 level) 17:13:55
+sh: spec 177/216 done (iv5 G5 ihs) 17:14:08
+sh: spec 178/216 done (iv5 G5 level) 17:14:21
+sh: spec 179/216 done (iv5 G6 ihs) 17:14:34
+sh: spec 180/216 done (iv5 G6 level) 17:14:49
+tot: spec 181/216 done (iv1 G1 ihs) 17:15:02
+tot: spec 182/216 done (iv1 G1 level) 17:15:14
+tot: spec 183/216 done (iv1 G2 ihs) 17:15:37
+tot: spec 184/216 done (iv1 G2 level) 17:15:59
+tot: spec 185/216 done (iv1 G3 ihs) 17:16:13
+tot: spec 186/216 done (iv1 G3 level) 17:16:27
+tot: spec 187/216 done (iv1 G4 ihs) 17:16:41
+tot: spec 188/216 done (iv1 G4 level) 17:16:54
+tot: spec 189/216 done (iv1 G5 ihs) 17:17:05
+tot: spec 190/216 done (iv1 G5 level) 17:17:18
+tot: spec 191/216 done (iv1 G6 ihs) 17:17:39
+tot: spec 192/216 done (iv1 G6 level) 17:17:53
+tot: spec 193/216 done (iv2 G1 ihs) 17:18:09
+tot: spec 194/216 done (iv2 G1 level) 17:18:21
+tot: spec 195/216 done (iv2 G2 ihs) 17:18:45
+tot: spec 196/216 done (iv2 G2 level) 17:19:06
+tot: spec 197/216 done (iv2 G3 ihs) 17:19:19
+tot: spec 198/216 done (iv2 G3 level) 17:19:32
+tot: spec 199/216 done (iv2 G4 ihs) 17:19:45
+tot: spec 200/216 done (iv2 G4 level) 17:19:57
+tot: spec 201/216 done (iv2 G5 ihs) 17:20:09
+tot: spec 202/216 done (iv2 G5 level) 17:20:21
+tot: spec 203/216 done (iv2 G6 ihs) 17:20:33
+tot: spec 204/216 done (iv2 G6 level) 17:20:44
+tot: spec 205/216 done (iv3 G1 ihs) 17:20:54
+tot: spec 206/216 done (iv3 G1 level) 17:21:04
+tot: spec 207/216 done (iv3 G2 ihs) 17:21:24
+tot: spec 208/216 done (iv3 G2 level) 17:21:45
+tot: spec 209/216 done (iv3 G3 ihs) 17:21:57
+tot: spec 210/216 done (iv3 G3 level) 17:22:10
+tot: spec 211/216 done (iv3 G4 ihs) 17:22:21
+tot: spec 212/216 done (iv3 G4 level) 17:22:34
+tot: spec 213/216 done (iv3 G5 ihs) 17:22:45
+tot: spec 214/216 done (iv3 G5 level) 17:22:56
+tot: spec 215/216 done (iv3 G6 ihs) 17:23:07
+tot: spec 216/216 done (iv3 G6 level) 17:23:18
+
+. 
+. postclose `pf'
+
+. 
+. 
+. ///// 6. Flags and export /////
+> 
+. use "$outdir/satpm25_fixcap50_grid.dta", clear
+
+. 
+. gen sig05     = (pval<0.05)    if !missing(pval)
+
+. gen sig10     = (pval<0.10)    if !missing(pval)
+
+. gen pos       = (coef>0)       if !missing(coef)
+
+. gen strong_iv = (kpf>=10)      if !missing(kpf)
+
+. gen overid_ok = (hansenp>0.05) if !missing(hansenp)
+(192 missing values generated)
+
+. gen justid    = missing(hansenp)
+
+. gen placebo   = (condition=="c11a")
+
+. 
+. label var strong_iv "KP rk Wald F >= 10"
+
+. label var overid_ok "Hansen J p > 0.05"
+
+. label var justid    "Just identified - Hansen J undefined"
+
+. label var placebo   "Appendicitis placebo outcome"
+
+. 
+. save "$outdir/satpm25_fixcap50_grid.dta", replace
+file C:\Users\PABLOORD\OneDrive - Inter-American Development Bank
+    Group\Documents\30_Papers\EDE - Air pollution and
+    health\Code\02_analysis\01_main_regressions/satpm25_fixcap50_grid.dta
+    saved
+
+. export delimited using "$outdir/satpm25_fixcap50_grid.csv", replace
+(file C:\Users\PABLOORD\OneDrive - Inter-American Development Bank
+    Group\Documents\30_Papers\EDE - Air pollution and
+    health\Code\02_analysis\01_main_regressions/satpm25_fixcap50_grid.csv not
+    found)
+file C:\Users\PABLOORD\OneDrive - Inter-American Development Bank Group\Documen
+> ts\30_Papers\EDE - Air pollution and health\Code\02_analysis\01_main_regressi
+> ons/satpm25_fixcap50_grid.csv saved
+
+. 
+. di as result "FIXCAP 50 km GRID COMPLETE: `=_N' rows. started `t0', finished 
+> " c(current_time)
+FIXCAP 50 km GRID COMPLETE: 1728 rows. started 16:37:55, finished 17:23:18
+
+. 
+end of do-file

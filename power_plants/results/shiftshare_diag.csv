@@ -1,0 +1,13 @@
+component,outcome,coef,se,pval,kpf
+c.perc_cap_kw_gas#c.sms_tot,ihs_tp_c10_numpat,3.7433894,1.7122306,.028796231,5.2211604
+c.perc_cap_kw_gas#c.sms_tot,ihs_tp_c5_numpat,2.9962263,1.5537342,.053804964,5.2211604
+c.perc_cap_kw_coal#c.sms_tot,ihs_tp_c10_numpat,-2.5086031,1.0021745,.012308988,15.794357
+c.perc_cap_kw_coal#c.sms_tot,ihs_tp_c5_numpat,-2.2947681,1.0443997,.028005281,15.794357
+c.perc_cap_kw_diesel#c.sms_tot,ihs_tp_c10_numpat,6.6471453,5.3662777,.21546099,1.6065757
+c.perc_cap_kw_diesel#c.sms_tot,ihs_tp_c5_numpat,7.0856719,5.9004102,.2297986,1.6065757
+c.perc_cap_kw_gas#c.l1_sms_tot,ihs_tp_c10_numpat,7.570981,7.2219596,.2944876,1.0964411
+c.perc_cap_kw_gas#c.l1_sms_tot,ihs_tp_c5_numpat,5.149662,5.1617389,.3184441,1.0964411
+c.perc_cap_kw_coal#c.l1_sms_tot,ihs_tp_c10_numpat,925.7312,65447.898,.98871464,.00020008924
+c.perc_cap_kw_coal#c.l1_sms_tot,ihs_tp_c5_numpat,679.8125,48093.074,.98872203,.00020008924
+c.perc_cap_kw_diesel#c.l1_sms_tot,ihs_tp_c10_numpat,3.2605541,1.6023891,.041870192,5.1970506
+c.perc_cap_kw_diesel#c.l1_sms_tot,ihs_tp_c5_numpat,3.4167545,1.8092552,.058960639,5.1970506

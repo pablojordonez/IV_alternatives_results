@@ -1,0 +1,484 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user 12-core network, expiring  5 Jan 2027
+Serial number: 501909305473
+  Licensed to: IDB
+               Inter-American Development Bank
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do 03_recentered_sw.do 
+
+. * 03_recentered_sw.do -- recentered first stage with and without the 32 secto
+> r-weather controls (user request
+. *   2026-11-20). Question: does rain/temperature in 8 sectors of the 150-1,00
+> 0 km ring (t, t-1) absorb mu's
+. *   predictive power for PM (Checkpoint 2), or the raw instrument's?
+. * Setup copied from 03_recentered_grid.do (same sample cs, FE, near-band N1 c
+> ontrols, two-way clustering).
+. * Families: i1_150 (primary) and bands. Control sets C0..C5, each without ("C
+> <k>") and with ("C<k>S") sector weather.
+. * Regressions: FS0 (raw Z + Tot), FSrc ((Z - mu) + Tot), FSctl (Z + mu + Tot)
+> , MU (mu + Tot).
+. * Output: output/tables/recentered_sw.csv (same layout as recentered_grid.csv
+> )
+. args mode
+
+. clear all
+
+. set more off
+
+. global data "C:/Users/PABLOORD/UpwindFireIV_data/data/final"
+
+. global out  "C:/Users/PABLOORD/OneDrive - Inter-American Development Bank Gro
+> up/Documents/30_Papers/EDE - Air pollution and health/Upwind_fire_IV/output/t
+> ables"
+
+. local versions "A"
+
+. local suffix = cond("`mode'" == "pilot", "_pilot", "")
+
+. 
+. use "$data/diag_controls.dta", clear
+
+. tempfile dc
+
+. save `dc'
+file C:\Users\PABLOORD\AppData\Local\Temp\ST_afbc_000001.tmp saved as .dta
+    format
+
+. use "$data/recentered`suffix'.dta", clear
+
+. tempfile rc
+
+. save `rc'
+file C:\Users\PABLOORD\AppData\Local\Temp\ST_afbc_000002.tmp saved as .dta
+    format
+
+. use "$data/panel_windows.dta", clear
+
+. merge 1:1 muni_id month using `dc', keep(master match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                           121,176  
+    -----------------------------------------
+
+. merge 1:1 muni_id month using `rc', keep(match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                           121,176  
+    -----------------------------------------
+
+. merge 1:1 muni_id month using "$data/sector_weather.dta", keep(master match) 
+> nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                           121,176  
+    -----------------------------------------
+
+. gen ym = monthly(month, "YM")
+
+. format ym %tm
+
+. gen cm = month(dofm(ym))
+
+. encode muni_id, gen(muni_n)
+
+. encode cod_dpto, gen(dep_n)
+
+. 
+. * MW -> GW for every FRP variable from recentered.dta
+. foreach v of varlist B1_* B2_* B3_* d150_* d250_* d350_* d450_* d550_* d650_*
+>  d750_* d850_* i1_* i2_* ie_* m?_* det_* {
+  2.     quietly replace `v' = `v' / 1000
+  3. }
+
+. 
+. global wx "tbin_lt15 tbin_15_18 tbin_18_21 tbin_24_27 tbin_27_30 tbin_ge30 pr
+> ecip_mm rh_mean wspd_lev wsec_N wsec_NE wsec_E wsec_SE wsec_S wsec_SW wsec_W 
+> wsec_NW"
+
+. global wx5 "tbin_lt15 tbin_15_18 tbin_18_21 tbin_24_27 tbin_27_30 tbin_ge30 p
+> recip_mm rh_mean wspd_lev"
+
+. sort muni_n ym
+
+. by muni_n: gen byte lead_ok = ym[_n+1] == ym + 1
+
+. local wxlead ""
+
+. foreach v of global wx {
+  2.     by muni_n: gen L_`v' = `v'[_n+1] if lead_ok
+  3.     local wxlead "`wxlead' L_`v'"
+  4. }
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+
+. global vent "blh_mean blh_day wspd10"
+
+. global ring "ring1_precip ring1_t2m ring1_rh ring1_wspd10 ring1_blh"
+
+. global C0 "$wx"
+
+. global C1 "$wx `wxlead'"
+
+. global C2 "$wx $vent"
+
+. global C3 "$wx $ring"
+
+. global C4 "$wx `wxlead' $vent $ring"
+
+. global C5 "$wx5"
+
+. 
+. * recentered variables, cross, and leads, per version
+. local bins "b00_30 b30_45 b45_60 b120_135 b135_150 b150_180"
+
+. local grps "B2 B3 i1_150 i1_50 i2_150 ie_150"
+
+. foreach V of local versions {
+  2.     foreach g of local grps {
+  3.         gen double r`V'_`g'_up = `g'_up - m`V'_`g'_up
+  4.         foreach b of local bins {
+  5.             gen double r`V'_`g'_`b' = `g'_`b' - m`V'_`g'_`b'
+  6.         }
+  7.         gen double det_r`V'_`g'_up = det_`g'_up - det_m`V'_`g'_up
+  8.         by muni_n: gen double La_r`V'_`g'_up = r`V'_`g'_up[_n+1] if lead_o
+> k
+  9.         by muni_n: gen double Ld_r`V'_`g'_up = det_r`V'_`g'_up[_n+1] if le
+> ad_ok
+ 10.     }
+ 11.     foreach d in 150 250 350 450 550 650 750 850 {
+ 12.         gen double r`V'_d`d'_up = d`d'_up - m`V'_d`d'_up
+ 13.     }
+ 14. }
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+
+. foreach g of local grps {
+  2.     gen double `g'_cross = `g'_tot - `g'_up - `g'_down
+  3.     by muni_n: gen double La_`g'_tot = `g'_tot[_n+1] if lead_ok
+  4.     by muni_n: gen double Ld_`g'_tot = det_`g'_tot[_n+1] if lead_ok
+  5. }
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+
+. 
+. egen nmiss = rowmiss(pm25_washu_buf5 $C4 B?_up B?_tot La_B3_tot)
+
+. gen byte cs = lead_ok & nmiss == 0
+
+. tab cs
+
+         cs |      Freq.     Percent        Cum.
+------------+-----------------------------------
+          0 |      1,229        1.01        1.01
+          1 |    119,947       98.99      100.00
+------------+-----------------------------------
+      Total |    121,176      100.00
+
+. 
+. * ---- one regression, posted
+. capture program drop rr
+
+. program define rr
+  1.     syntax , v(string) f(string) c(string) n(string) fam(string) reg(strin
+> g) fe(string) rhs(string) test(string) keep(string) [ctrl(string) feff(string
+> )]
+  2.     quietly reghdfe pm25_washu_buf5 `rhs' `ctrl' if cs, absorb(`fe') vce(c
+> luster muni_n ym)
+  3.     local N = e(N)
+  4.     local Nm = e(N_clust1)
+  5.     quietly test `test'
+  6.     local F = r(F)
+  7.     local p = r(p)
+  8.     local Fe = .
+  9.     if "`feff'" != "" {
+ 10.         * Montiel Olea-Pflueger effective F: b'Qb / tr(VQ), Q from instrum
+> ents residualised on the rest
+.         tempvar es
+ 11.         gen byte `es' = e(sample)
+ 12.         matrix bb = e(b)
+ 13.         matrix VV = e(V)
+ 14.         local k : word count `test'
+ 15.         matrix bz = J(1, `k', .)
+ 16.         matrix Vz = J(`k', `k', .)
+ 17.         local R ""
+ 18.         local others : list rhs - test
+ 19.         forvalues i = 1/`k' {
+ 20.             local zi : word `i' of `test'
+ 21.             matrix bz[1, `i'] = _b[`zi']
+ 22.             forvalues j = 1/`k' {
+ 23.                 local zj : word `j' of `test'
+ 24.                 matrix Vz[`i', `j'] = VV["`zi'", "`zj'"]
+ 25.             }
+ 26.         }
+ 27.         * keep the posted coefficients: save the estimates, residualise, r
+> estore
+.         tempname est
+ 28.         estimates store `est'
+ 29.         forvalues i = 1/`k' {
+ 30.             local zi : word `i' of `test'
+ 31.             tempvar r`i'
+ 32.             quietly reghdfe `zi' `others' `ctrl' if `es', absorb(`fe') res
+> id(`r`i'')
+ 33.             local R "`R' `r`i''"
+ 34.         }
+ 35.         quietly matrix accum Q = `R' if `es', noconstant
+ 36.         matrix num = bz * Q * bz'
+ 37.         matrix VQ = Vz * Q
+ 38.         local Fe = num[1,1] / trace(VQ)
+ 39.         estimates restore `est'
+ 40.         estimates drop `est'
+ 41.     }
+ 42.     foreach t of local keep {
+ 43.         post pf ("`v'") ("`f'") ("`c'") ("`n'") ("`fam'") ("`reg'") ("`t'"
+> ) (_b[`t']) (_se[`t']) (`F') (`p') (`Fe') (`N') (`Nm')
+ 44.     }
+ 45. end
+
+. local fe1 "muni_n ym"
+
+. local fe2 "muni_n dep_n#ym"
+
+. local fe3 "muni_n#cm ym"
+
+. local fe4 "muni_n#cm dep_n#ym"
+
+. unab SW : sw_p_* sw_t_*
+
+. di "sector-weather controls: `: word count `SW''"
+sector-weather controls: 32
+
+. postfile pf str2 version str3 fe str3 ctrl str3 nb str8 fam str5 reg str24 te
+> rm double(b se F p F_eff N N_muni) ///
+>     using "$out/recentered_sw.dta", replace
+
+. foreach V of local versions {
+  2.     foreach f in 1 2 3 4 {
+  3.         foreach c in 0 1 2 3 4 5 {
+  4.             foreach s in "" "S" {
+  5.                 local B1c "B1_tot m`V'_B1_up m`V'_B1_down"
+  6.                 local C "${C`c'} `B1c'"
+  7.                 if "`s'" == "S" local C "`C' `SW'"
+  8.                 local o "v(`V') f(F`f') c(C`c'`s') n(N1) fe(`fe`f'')"
+  9.                 foreach fam in bands i1_150 {
+ 10.                     local G = cond("`fam'" == "bands", "B2 B3", "`fam'")
+ 11.                     local Z ""
+ 12.                     local RZ ""
+ 13.                     local MZ ""
+ 14.                     local T ""
+ 15.                     foreach g of local G {
+ 16.                         local Z "`Z' `g'_up"
+ 17.                         local RZ "`RZ' r`V'_`g'_up"
+ 18.                         local MZ "`MZ' m`V'_`g'_up"
+ 19.                         local T "`T' `g'_tot"
+ 20.                     }
+ 21.                     local fe_opt = cond("`fam'" == "bands", "feff(1)", "")
+ 22.                     rr, `o' fam(`fam') reg(FS0)   rhs(`Z' `T')  test(`Z') 
+>  keep(`Z')  ctrl(`C') `fe_opt'
+ 23.                     rr, `o' fam(`fam') reg(FSrc)  rhs(`RZ' `T') test(`RZ')
+>  keep(`RZ') ctrl(`C') `fe_opt'
+ 24.                     rr, `o' fam(`fam') reg(FSctl) rhs(`Z' `MZ' `T') test(`
+> Z') keep(`Z' `MZ') ctrl(`C')
+ 25.                     rr, `o' fam(`fam') reg(MU)    rhs(`MZ' `T') test(`MZ')
+>  keep(`MZ') ctrl(`C')
+ 26.                 }
+ 27.             }
+ 28.             di "`V' F`f' C`c' done  $S_TIME"
+ 29.         }
+ 30.     }
+ 31. }
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+A F1 C0 done  11:40:31
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+A F1 C1 done  11:43:51
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+A F1 C2 done  11:46:01
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+A F1 C3 done  11:48:01
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+A F1 C4 done  11:52:08
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+A F1 C5 done  11:53:49
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+A F2 C0 done  11:55:47
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+A F2 C1 done  11:58:46
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+A F2 C2 done  12:01:27
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+A F2 C3 done  12:05:04
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+A F2 C4 done  12:11:29
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+A F2 C5 done  12:13:58
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+A F3 C0 done  12:17:17
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+A F3 C1 done  12:21:24
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+A F3 C2 done  12:22:45
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+A F3 C3 done  12:24:01
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+A F3 C4 done  12:26:19
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+A F3 C5 done  12:27:18
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+A F4 C0 done  12:28:30
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+A F4 C1 done  12:30:18
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+A F4 C2 done  12:31:40
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+A F4 C3 done  12:33:05
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+A F4 C4 done  12:35:38
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+(results __000001 are active now)
+A F4 C5 done  12:36:42
+
+. postclose pf
+
+. use "$out/recentered_sw.dta", clear
+
+. export delimited using "$out/recentered_sw.csv", replace
+(file C:/Users/PABLOORD/OneDrive - Inter-American Development Bank
+    Group/Documents/30_Papers/EDE - Air pollution and
+    health/Upwind_fire_IV/output/tables/recentered_sw.csv not found)
+file C:/Users/PABLOORD/OneDrive - Inter-American Development Bank Group/Documen
+> ts/30_Papers/EDE - Air pollution and health/Upwind_fire_IV/output/tables/rece
+> ntered_sw.csv saved
+
+. erase "$out/recentered_sw.dta"
+
+. 
+end of do-file

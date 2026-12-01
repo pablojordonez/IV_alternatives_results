@@ -1,0 +1,493 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user 12-core network, expiring  5 Jan 2027
+Serial number: 501909305473
+  Licensed to: IDB
+               Inter-American Development Bank
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do "121 DO_satpm25_spec_grid.do" 
+
+. /* ////////////////////////////////////////////////////////////////////////
+> Specification grid — satellite PM2.5 (SatPM2.5 V6.GL.03) and health
+> 
+> Re-runs the IV design on satellite PM2.5 instead of monitor PM10, which frees
+> the sample from the 30 km pollution-monitor requirement. Uses
+>         Data\10. Rips\data_for_analysis_satpm25_9_18.dta
+> built by 01_data_cleaning\06_satellite_pm25\02_merge_satpm25_into_analysis.do
+> .
+> 
+> CONTROL SET: c.tdayspoll and c.pollmotemp##c.pollmotemp are DROPPED from the
+> published $xvars. Both are monitor-derived and neither is defensible once the
+> exposure measure is satellite-based: tdayspoll averages 89 monitor-days insid
+> e
+> the published sample and 4.8 outside (so it proxies monitor intensity, which
+> correlates with urbanity), and pollmotemp is temperature at a monitor that
+> averages 45 km away for the newly included municipalities.
+> 
+> GRID
+>   A. full satellite sample (586 munis)
+>      5 instrument sets x 6 FE sets x 2 functional forms x 8 outcomes = 480
+>   B. published sample (es_pm10==1, 245 munis), for separating the effect of
+>      changing the MEASURE from the effect of widening the SAMPLE
+>      1 instrument set x 6 FE sets x 2 functional forms x 8 outcomes = 96
+> 
+>   Functional forms: "ihs"   -> ihs_tp_<outcome> on ihs_satpm25_area
+>                     "level" -> tp_<outcome>     on satpm25_area
+>   Coefficients are NOT comparable across forms; only sign and significance ar
+> e.
+> 
+>   Outcomes: c10 respiratory, c5 mental, c9 cardiovascular,
+>             c11a appendicitis (PLACEBO), each as numpat and numatten.
+> 
+> RECORDED per regression: coefficient, SE, p, Kleibergen-Paap rk Wald F,
+> Hansen J + df + p, number of excluded instruments, N, number of municipalitie
+> s.
+> Nothing is filtered on sign or significance. Read the output as a distributio
+> n.
+> 
+> Output: satpm25_spec_grid.dta / .csv
+> 
+> Created: 2026-09-09
+> ///////////////////////////////////////////////////////////////////////// */
+. 
+. clear all
+
+. set more off
+
+. set maxvar 50000
+
+
+. 
+. global datadir "C:\Users\PABLOORD\OneDrive - Inter-American Development Bank 
+> Group\Documents\30_Papers\EDE - Air pollution and health\Data"
+
+. global outdir  "C:\Users\PABLOORD\OneDrive - Inter-American Development Bank 
+> Group\Documents\30_Papers\EDE - Air pollution and health\Code\02_analysis\01_
+> main_regressions"
+
+. 
+. use "$datadir\10. Rips\data_for_analysis_satpm25_9_18.dta", clear
+(Analysis panel + satellite PM2.5 (V6.GL.03), 586 munis x 120 months)
+
+. xtset muni_id2 monyr
+
+Panel variable: muni_id2 (strongly balanced)
+ Time variable: monyr, 01jan2009 to 01dec2018, but with gaps
+         Delta: 1 day
+
+. 
+. 
+. ///// 1. Variables the specifications need /////
+> 
+. cap drop sms_tot
+
+. cap drop l1_sms_tot
+
+. gen sms_tot    = ms_tot/1000
+
+. gen l1_sms_tot = l1_ms_tot/1000
+
+. label var sms_tot    "Total monthly river flow ('000 mts3/month)"
+
+. label var l1_sms_tot "Total monthly (t-1) river flow ('000 mts3/month)"
+
+. 
+. * Region grouping as in scripts 113/119, PLUS a residual category. The origin
+> al
+. * mapping covers only the departments present in the published 245-muni sampl
+> e;
+. * in the wider sample it would leave 9 municipalities (Choco, Sucre) missing 
+> and
+. * i.month#i.region would silently drop them. region 6 keeps them in. No
+. * municipality in the published sample is affected, so G5/G6 stay comparable
+. * to the earlier audit.
+. cap drop region
+
+. gen region = .
+(70,320 missing values generated)
+
+. replace region = 1 if dep==5
+(6,000 real changes made)
+
+. replace region = 2 if inlist(dep,8,13,20,23,44,47)
+(11,160 real changes made)
+
+. replace region = 3 if inlist(dep,11,15,17,25,73)
+(30,600 real changes made)
+
+. replace region = 4 if inlist(dep,50,54,68,85)
+(16,440 real changes made)
+
+. replace region = 5 if inlist(dep,19,76)
+(5,040 real changes made)
+
+. replace region = 6 if missing(region)
+(1,080 real changes made)
+
+. tab region, missing
+
+     region |      Freq.     Percent        Cum.
+------------+-----------------------------------
+          1 |      6,000        8.53        8.53
+          2 |     11,160       15.87       24.40
+          3 |     30,600       43.52       67.92
+          4 |     16,440       23.38       91.30
+          5 |      5,040        7.17       98.46
+          6 |      1,080        1.54      100.00
+------------+-----------------------------------
+      Total |     70,320      100.00
+
+. 
+. 
+. ///// 2. Specification components /////
+> 
+.         // --- Instrument sets (as in script 101) ---
+. global iv1 c.(perc_cap_kw_*)#c.sms_tot c.(perc_cap_kw_*)#c.l1_sms_tot
+
+. global iv2 c.(perc_cap_kw_*)#c.sms_tot
+
+. global iv3 c.(perc_cap_kw_*)#c.sms_tot c.perc_cap_kw_gas#c.l1_sms_tot c.perc_
+> cap_kw_diesel#c.l1_sms_tot
+
+. global iv4 c.(perc_cap_kw_*)#c.sms_tot c.perc_cap_kw_gas#c.l1_sms_tot
+
+. global iv5 c.(perc_cap_kw_*)#c.l1_sms_tot
+
+. 
+. global ivlab1 "full (contemp+lag)"
+
+. global ivlab2 "contemp only"
+
+. global ivlab3 "no coal lag"
+
+. global ivlab4 "contemp + gas lag"
+
+. global ivlab5 "lag only"
+
+. 
+.         // --- Control set: published xvars MINUS the two monitor-derived ter
+> ms ---
+. global xvars_sat c.muni_rain##c.muni_rain c.pp_rain##c.pp_rain ///
+> c.munimotemp##c.munimotemp c.ppmotemp##c.ppmotemp ///
+> perc_avail_kw scarp coal_aus coal_safrica inatgas vc_* ///
+> elec_dem_gwh demgwh urbpop rurpop totexp_pc
+
+. 
+.         // --- Fixed effect sets (as in scripts 113/119; G2 is the published 
+> one) ---
+. global feG1 i.muni_id2 i.month i.year
+
+. global feG2 i.muni_id2 i.month i.year i.month#i.dep c.tmy#i.dep
+
+. global feG3 i.muni_id2 i.month i.year i.year#i.dep
+
+. global feG4 i.muni_id2 i.month#i.dep i.year#i.dep
+
+. global feG5 i.muni_id2 i.month#i.region i.year#i.region
+
+. global feG6 i.muni_id2 i.month#i.dep i.year#i.region
+
+. 
+. global felabG1 "muni mo yr"
+
+. global felabG2 "muni mo yr mo#dep trend (PUBLISHED)"
+
+. global felabG3 "muni mo yr yr#dep"
+
+. global felabG4 "muni mo#dep yr#dep"
+
+. global felabG5 "muni mo#region yr#region"
+
+. global felabG6 "muni mo#dep yr#region"
+
+. 
+.         // --- Outcomes ---
+. global outs c10_numpat c10_numatten c5_numpat c5_numatten ///
+> c9_numpat c9_numatten c11a_numpat c11a_numatten
+
+. 
+. 
+. ///// 3. Run the grid /////
+> 
+. tempname pf
+
+. postfile `pf' spec_id str8 sample_lab iv_set str6 form str4 fe_set ///
+>         str24 iv_label str36 fe_label str16 outcome str6 condition ///
+>         coef se pval kpf hansenj hansendf hansenp n_excl nobs nmuni ///
+>         using "$outdir/satpm25_spec_grid.dta", replace
+(file C:\Users\PABLOORD\OneDrive - Inter-American Development Bank
+    Group\Documents\30_Papers\EDE - Air pollution and
+    health\Code\02_analysis\01_main_regressions/satpm25_spec_grid.dta not
+    found)
+
+. 
+. local spec_id = 0
+
+. local t0 = c(current_time)
+
+. di as result "grid started at `t0'"
+grid started at 12:36:52
+
+. 
+.         // ---------- Part A: full satellite sample ----------
+. forvalues i = 1/5 {
+  2. forvalues g = 1/6 {
+  3. foreach form in ihs level {
+  4. 
+.         local spec_id = `spec_id' + 1
+  5. 
+.         foreach v of global outs {
+  6. 
+.                 if "`form'" == "ihs" {
+  7.                         local yv "ihs_tp_`v'"
+  8.                         local xv "ihs_satpm25_area"
+  9.                 }
+ 10.                 else {
+ 11.                         local yv "tp_`v'"
+ 12.                         local xv "satpm25_area"
+ 13.                 }
+ 14. 
+.                 local cond = substr("`v'", 1, strpos("`v'","_")-1)
+ 15. 
+.                 cap ivreghdfe `yv' $xvars_sat (`xv' = ${iv`i'}), ///
+>                         a(${feG`g'}) cluster(muni_id2)
+ 16. 
+.                 if (_rc==0 & !missing(_se[`xv']) & _se[`xv']>0) {
+ 17.                         local b   = _b[`xv']
+ 18.                         local se  = _se[`xv']
+ 19.                         local p   = 2*normal(-abs(`b'/`se'))
+ 20.                         local kpf = e(rkf)
+ 21.                         if missing(`kpf') local kpf = e(widstat)
+ 22.                         local jj  = e(j)
+ 23.                         local jdf = e(jdf)
+ 24.                         local jp  = e(jp)
+ 25.                         local nn  = e(N)
+ 26.                         local nm = .
+ 27.                         cap qui distinct muni_id2 if e(sample)
+ 28.                         if _rc==0 local nm = r(ndistinct)
+ 29.                         post `pf' (`spec_id') ("full") (`i') ("`form'") ("
+> G`g'") ///
+>                                 ("${ivlab`i'}") ("${felabG`g'}") ("`v'") ("`c
+> ond'") ///
+>                                 (`b') (`se') (`p') (`kpf') (`jj') (`jdf') (`j
+> p') ///
+>                                 (`jdf'+1) (`nn') (`nm')
+ 30.                 }
+ 31.                 else {
+ 32.                         post `pf' (`spec_id') ("full") (`i') ("`form'") ("
+> G`g'") ///
+>                                 ("${ivlab`i'}") ("${felabG`g'}") ("`v'") ("`c
+> ond'") ///
+>                                 (.) (.) (.) (.) (.) (.) (.) (.) (.) (.)
+ 33.                 }
+ 34.         }
+ 35.         di as text "A: spec `spec_id'/60 done (iv`i' G`g' `form') " c(curr
+> ent_time)
+ 36. }
+ 37. }
+ 38. }
+A: spec 1/60 done (iv1 G1 ihs) 12:37:17
+A: spec 2/60 done (iv1 G1 level) 12:37:41
+A: spec 3/60 done (iv1 G2 ihs) 12:38:22
+A: spec 4/60 done (iv1 G2 level) 12:39:01
+A: spec 5/60 done (iv1 G3 ihs) 12:39:30
+A: spec 6/60 done (iv1 G3 level) 12:39:57
+A: spec 7/60 done (iv1 G4 ihs) 12:40:21
+A: spec 8/60 done (iv1 G4 level) 12:40:46
+A: spec 9/60 done (iv1 G5 ihs) 12:41:10
+A: spec 10/60 done (iv1 G5 level) 12:41:35
+A: spec 11/60 done (iv1 G6 ihs) 12:41:59
+A: spec 12/60 done (iv1 G6 level) 12:42:24
+A: spec 13/60 done (iv2 G1 ihs) 12:42:47
+A: spec 14/60 done (iv2 G1 level) 12:43:08
+A: spec 15/60 done (iv2 G2 ihs) 12:43:43
+A: spec 16/60 done (iv2 G2 level) 12:44:18
+A: spec 17/60 done (iv2 G3 ihs) 12:44:41
+A: spec 18/60 done (iv2 G3 level) 12:45:04
+A: spec 19/60 done (iv2 G4 ihs) 12:45:26
+A: spec 20/60 done (iv2 G4 level) 12:45:47
+A: spec 21/60 done (iv2 G5 ihs) 12:46:08
+A: spec 22/60 done (iv2 G5 level) 12:46:29
+A: spec 23/60 done (iv2 G6 ihs) 12:46:51
+A: spec 24/60 done (iv2 G6 level) 12:47:11
+A: spec 25/60 done (iv3 G1 ihs) 12:47:32
+A: spec 26/60 done (iv3 G1 level) 12:47:54
+A: spec 27/60 done (iv3 G2 ihs) 12:48:31
+A: spec 28/60 done (iv3 G2 level) 12:49:09
+A: spec 29/60 done (iv3 G3 ihs) 12:49:35
+A: spec 30/60 done (iv3 G3 level) 12:50:00
+A: spec 31/60 done (iv3 G4 ihs) 12:50:22
+A: spec 32/60 done (iv3 G4 level) 12:50:45
+A: spec 33/60 done (iv3 G5 ihs) 12:51:07
+A: spec 34/60 done (iv3 G5 level) 12:51:30
+A: spec 35/60 done (iv3 G6 ihs) 12:51:54
+A: spec 36/60 done (iv3 G6 level) 12:52:19
+A: spec 37/60 done (iv4 G1 ihs) 12:52:40
+A: spec 38/60 done (iv4 G1 level) 12:53:03
+A: spec 39/60 done (iv4 G2 ihs) 12:53:38
+A: spec 40/60 done (iv4 G2 level) 12:54:15
+A: spec 41/60 done (iv4 G3 ihs) 12:54:39
+A: spec 42/60 done (iv4 G3 level) 12:55:03
+A: spec 43/60 done (iv4 G4 ihs) 12:55:26
+A: spec 44/60 done (iv4 G4 level) 12:55:51
+A: spec 45/60 done (iv4 G5 ihs) 12:56:14
+A: spec 46/60 done (iv4 G5 level) 12:56:37
+A: spec 47/60 done (iv4 G6 ihs) 12:57:00
+A: spec 48/60 done (iv4 G6 level) 12:57:22
+A: spec 49/60 done (iv5 G1 ihs) 12:57:42
+A: spec 50/60 done (iv5 G1 level) 12:58:04
+A: spec 51/60 done (iv5 G2 ihs) 12:58:39
+A: spec 52/60 done (iv5 G2 level) 12:59:21
+A: spec 53/60 done (iv5 G3 ihs) 12:59:40
+A: spec 54/60 done (iv5 G3 level) 13:00:06
+A: spec 55/60 done (iv5 G4 ihs) 13:00:31
+A: spec 56/60 done (iv5 G4 level) 13:01:00
+A: spec 57/60 done (iv5 G5 ihs) 13:01:30
+A: spec 58/60 done (iv5 G5 level) 13:01:58
+A: spec 59/60 done (iv5 G6 ihs) 13:02:26
+A: spec 60/60 done (iv5 G6 level) 13:02:53
+
+. 
+.         // ---------- Part B: published sample, published IV set ----------
+. forvalues g = 1/6 {
+  2. foreach form in ihs level {
+  3. 
+.         local spec_id = `spec_id' + 1
+  4. 
+.         foreach v of global outs {
+  5. 
+.                 if "`form'" == "ihs" {
+  6.                         local yv "ihs_tp_`v'"
+  7.                         local xv "ihs_satpm25_area"
+  8.                 }
+  9.                 else {
+ 10.                         local yv "tp_`v'"
+ 11.                         local xv "satpm25_area"
+ 12.                 }
+ 13. 
+.                 local cond = substr("`v'", 1, strpos("`v'","_")-1)
+ 14. 
+.                 cap ivreghdfe `yv' $xvars_sat (`xv' = $iv1) if es_pm10==1, //
+> /
+>                         a(${feG`g'}) cluster(muni_id2)
+ 15. 
+.                 if (_rc==0 & !missing(_se[`xv']) & _se[`xv']>0) {
+ 16.                         local b   = _b[`xv']
+ 17.                         local se  = _se[`xv']
+ 18.                         local p   = 2*normal(-abs(`b'/`se'))
+ 19.                         local kpf = e(rkf)
+ 20.                         if missing(`kpf') local kpf = e(widstat)
+ 21.                         local jj  = e(j)
+ 22.                         local jdf = e(jdf)
+ 23.                         local jp  = e(jp)
+ 24.                         local nn  = e(N)
+ 25.                         local nm = .
+ 26.                         cap qui distinct muni_id2 if e(sample)
+ 27.                         if _rc==0 local nm = r(ndistinct)
+ 28.                         post `pf' (`spec_id') ("es_pm10") (1) ("`form'") (
+> "G`g'") ///
+>                                 ("${ivlab1}") ("${felabG`g'}") ("`v'") ("`con
+> d'") ///
+>                                 (`b') (`se') (`p') (`kpf') (`jj') (`jdf') (`j
+> p') ///
+>                                 (`jdf'+1) (`nn') (`nm')
+ 29.                 }
+ 30.                 else {
+ 31.                         post `pf' (`spec_id') ("es_pm10") (1) ("`form'") (
+> "G`g'") ///
+>                                 ("${ivlab1}") ("${felabG`g'}") ("`v'") ("`con
+> d'") ///
+>                                 (.) (.) (.) (.) (.) (.) (.) (.) (.) (.)
+ 32.                 }
+ 33.         }
+ 34.         di as text "B: spec `spec_id'/72 done (G`g' `form') " c(current_ti
+> me)
+ 35. }
+ 36. }
+B: spec 61/72 done (G1 ihs) 13:03:08
+B: spec 62/72 done (G1 level) 13:03:24
+B: spec 63/72 done (G2 ihs) 13:03:56
+B: spec 64/72 done (G2 level) 13:04:33
+B: spec 65/72 done (G3 ihs) 13:04:52
+B: spec 66/72 done (G3 level) 13:05:09
+B: spec 67/72 done (G4 ihs) 13:05:24
+B: spec 68/72 done (G4 level) 13:05:42
+B: spec 69/72 done (G5 ihs) 13:06:05
+B: spec 70/72 done (G5 level) 13:06:23
+B: spec 71/72 done (G6 ihs) 13:06:39
+B: spec 72/72 done (G6 level) 13:06:57
+
+. 
+. postclose `pf'
+
+. 
+. 
+. ///// 4. Flags and export /////
+> 
+. use "$outdir/satpm25_spec_grid.dta", clear
+
+. 
+. gen sig05     = (pval<0.05)   if !missing(pval)
+
+. gen sig10     = (pval<0.10)   if !missing(pval)
+
+. gen pos       = (coef>0)      if !missing(coef)
+
+. gen strong_iv = (kpf>=10)     if !missing(kpf)
+
+. gen overid_ok = (hansenp>0.05) if !missing(hansenp)
+
+. gen placebo   = (condition=="c11a")
+
+. 
+. label var sig05     "p<0.05"
+
+. label var sig10     "p<0.10"
+
+. label var pos       "Positive coefficient"
+
+. label var strong_iv "KP rk Wald F >= 10"
+
+. label var overid_ok "Hansen J p > 0.05 (instruments pass overid)"
+
+. label var placebo   "Appendicitis placebo outcome"
+
+. 
+. save "$outdir/satpm25_spec_grid.dta", replace
+file C:\Users\PABLOORD\OneDrive - Inter-American Development Bank
+    Group\Documents\30_Papers\EDE - Air pollution and
+    health\Code\02_analysis\01_main_regressions/satpm25_spec_grid.dta saved
+
+. export delimited using "$outdir/satpm25_spec_grid.csv", replace
+(file C:\Users\PABLOORD\OneDrive - Inter-American Development Bank
+    Group\Documents\30_Papers\EDE - Air pollution and
+    health\Code\02_analysis\01_main_regressions/satpm25_spec_grid.csv not
+    found)
+file C:\Users\PABLOORD\OneDrive - Inter-American Development Bank Group\Documen
+> ts\30_Papers\EDE - Air pollution and health\Code\02_analysis\01_main_regressi
+> ons/satpm25_spec_grid.csv saved
+
+. 
+. di as result "GRID COMPLETE: `=_N' rows. started `t0', finished " c(current_t
+> ime)
+GRID COMPLETE: 576 rows. started 12:36:52, finished 13:06:58
+
+. 
+end of do-file

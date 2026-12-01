@@ -1,0 +1,31 @@
+iv_label,xv_label,outcome,mean_coef,share_sig05,mean_kpf
+contemp + gas lag,+ lagged weather,ihs_tp_c10_numpat,0.78136784,0.5,35.269283
+contemp + gas lag,baseline,ihs_tp_c10_numpat,0.78267658,0.5,30.731167
+contemp + gas lag,parsimonious,ihs_tp_c10_numpat,0.76739627,0.83333331,25.547165
+contemp only,+ lagged weather,ihs_tp_c10_numpat,0.85586321,0.5,12.649632
+contemp only,baseline,ihs_tp_c10_numpat,0.73822576,0.5,11.108663
+contemp only,parsimonious,ihs_tp_c10_numpat,0.62807339,0.16666667,11.090414
+full (contemp+lag),=+ lagged weather,ihs_tp_c10_numpat,0.86035544,1,30.063362
+full (contemp+lag),baseline,ihs_tp_c10_numpat,0.88690788,1,28.889835
+full (contemp+lag),parsimonious,ihs_tp_c10_numpat,0.95747948,1,22.207079
+lag only,=+ lagged weather,ihs_tp_c10_numpat,2.0554128,0.5,3.1727269
+lag only,baseline,ihs_tp_c10_numpat,2.517318,0.33333334,3.4501932
+lag only,parsimonious,ihs_tp_c10_numpat,2.4935584,0.33333334,3.1762497
+no coal lag,=+ lagged weather,ihs_tp_c10_numpat,0.73452848,0.5,30.480181
+no coal lag,baseline,ihs_tp_c10_numpat,0.78304368,0.5,28.547468
+no coal lag,parsimonious,ihs_tp_c10_numpat,0.78480971,1,23.611195
+contemp + gas lag,=+ lagged weather,ihs_tp_c5_numpat,0.34064505,0.5,35.269283
+contemp + gas lag,baseline,ihs_tp_c5_numpat,0.18064111,0,30.731167
+contemp + gas lag,parsimonious,ihs_tp_c5_numpat,0.27353275,0,25.547165
+contemp only,=+ lagged weather,ihs_tp_c5_numpat,0.20145981,0.33333334,12.649632
+contemp only,baseline,ihs_tp_c5_numpat,-0.1122379,0,11.108663
+contemp only,parsimonious,ihs_tp_c5_numpat,-0.062571175,0,11.090414
+full (contemp+lag),=+ lagged weather,ihs_tp_c5_numpat,0.5923425,0.5,30.063362
+full (contemp+lag),baseline,ihs_tp_c5_numpat,0.48035008,0.33333334,28.889835
+full (contemp+lag),parsimonious,ihs_tp_c5_numpat,0.55780864,0.33333334,22.207079
+lag only,=+ lagged weather,ihs_tp_c5_numpat,2.6215496,0.16666667,3.1727269
+lag only,baseline,ihs_tp_c5_numpat,3.0720775,0.16666667,3.4501932
+lag only,parsimonious,ihs_tp_c5_numpat,2.7289574,0.16666667,3.1762497
+no coal lag,=+ lagged weather,ihs_tp_c5_numpat,0.39288169,0.5,30.480181
+no coal lag,baseline,ihs_tp_c5_numpat,0.31825483,0.33333334,28.547468
+no coal lag,parsimonious,ihs_tp_c5_numpat,0.37910181,0,23.611195

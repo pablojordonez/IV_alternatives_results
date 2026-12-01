@@ -1,0 +1,6 @@
+feset,param,placebo,boot_b,boot_se,boot_p,kpf,reps_done
+G4 month#dep+year#dep,b_resp,0,.62743402,.4352842,.14946172,36.249134,200
+G4 month#dep+year#dep,b_ment,0,-.0037388883,.40542656,.99264193,36.249134,200
+G4 month#dep+year#dep,b_card,0,.32816106,.41195807,.42569008,36.249134,200
+G4 month#dep+year#dep,b_plac_ap,1,.87711179,.38046309,.021145333,36.249134,200
+G4 month#dep+year#dep,b_plac_tr,1,.61482495,.57230151,.28268707,36.249134,200

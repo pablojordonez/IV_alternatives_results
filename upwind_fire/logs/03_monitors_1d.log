@@ -1,0 +1,197 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user 12-core network, expiring  5 Jan 2027
+Serial number: 501909305473
+  Licensed to: IDB
+               Inter-American Development Bank
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do 03_monitors_1d.do 
+
+. * 03_monitors_1d.do -- ground-monitor test of the outer-ring 1/d instrument (
+> user request 2026-11-20)
+. *
+. * Question: does the 1/d first stage (raw and recentered) look the same with 
+> ground PM2.5 (SISAIRE monitors,
+. * not satellite-derived) as with WashU PM2.5 on the same station-months? If t
+> he version-B negative (chance wind
+. * toward the municipality lowers PM) is a satellite-retrieval artifact, it sh
+> ould not appear in the monitors.
+. * Unit: station x month (final/monitors_pm25.dta); each station takes the ins
+> trument and weather of the
+. * municipality with the nearest cabecera (as 03_placebo_monitors.do). 2010-20
+> 18.
+. * Outcomes on the SAME rows: pm25_mon (monitor monthly mean), pm25_washu_buf5
+>  (WashU, 5 km buffer).
+. * Instrument (GW per 1,000 km): i1_150_up = upwind FRP x 1/d, fires 150-1,000
+>  km; total i1_150_tot.
+. * Specs:  R   raw: up + tot
+. *         RA  recentered, version A: (up - mu_A) + tot
+. *         RB  recentered, version B: (up - mu_B) + tot
+. *         HB  up + mu_B + tot (horse race)
+. * FE: M1 station + ym; M2 station + year + calendar month; M3 = M1 on station
+> -months with >= 10 days of data.
+. * Controls: municipality $wx (C0). Cluster: municipality (about 35-40 cluster
+> s; too few year-months per cluster
+. *   for two-way clustering). Every cell reported.
+. * Output: output/tables/monitors_1d.csv
+. clear all
+
+. set more off
+
+. global data "C:/Users/PABLOORD/UpwindFireIV_data/data/final"
+
+. global out  "C:/Users/PABLOORD/OneDrive - Inter-American Development Bank Gro
+> up/Documents/30_Papers/EDE - Air pollution and health/Upwind_fire_IV/output/t
+> ables"
+
+. 
+. use muni_id month i1_150_up i1_150_tot mA_i1_150_up mB_i1_150_up using "$data
+> /recentered.dta", clear
+
+. tempfile rc
+
+. save `rc'
+file C:\Users\PABLOORD\AppData\Local\Temp\ST_21f4_000001.tmp saved as .dta
+    format
+
+. use "$data/monitors_pm25.dta", clear
+
+. merge m:1 muni_id month using "$data/panel_windows.dta", keep(match) nogenera
+> te
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                             1,504  
+    -----------------------------------------
+
+. merge m:1 muni_id month using `rc', keep(match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                             1,504  
+    -----------------------------------------
+
+. gen ym = monthly(month, "YM")
+
+. format ym %tm
+
+. gen cm = month(dofm(ym))
+
+. gen yr = year(dofm(ym))
+
+. encode muni_id, gen(muni_n)
+
+. foreach v of varlist i1_150_up i1_150_tot mA_i1_150_up mB_i1_150_up {
+  2.     quietly replace `v' = `v' / 1000
+  3. }
+
+. gen double rA = i1_150_up - mA_i1_150_up
+
+. gen double rB = i1_150_up - mB_i1_150_up
+
+. global wx "tbin_lt15 tbin_15_18 tbin_18_21 tbin_24_27 tbin_27_30 tbin_ge30 pr
+> ecip_mm rh_mean wspd_lev wsec_N wsec_NE wsec_E wsec_SE wsec_S wsec_SW wsec_W 
+> wsec_NW"
+
+. egen nmiss = rowmiss(pm25_mon pm25_washu_buf5 i1_150_up i1_150_tot $wx)
+
+. keep if nmiss == 0
+(0 observations deleted)
+
+. count
+  1,504
+
+. distinct pollid muni_id ym
+
+         |        Observations
+         |      total   distinct
+---------+----------------------
+  pollid |       1504         88
+ muni_id |       1504         49
+      ym |       1504        108
+
+. correlate pm25_mon pm25_washu_buf5
+(obs=1,504)
+
+             | pm25_mon pm25_w~5
+-------------+------------------
+    pm25_mon |   1.0000
+pm25_washu~5 |   0.3868   1.0000
+
+
+. 
+. tempname pf
+
+. postfile `pf' str3 spec str3 fe str16 y str16 term double(b se N ncl) using "
+> $out/monitors_1d.dta", replace
+(file C:/Users/PABLOORD/OneDrive - Inter-American Development Bank
+    Group/Documents/30_Papers/EDE - Air pollution and
+    health/Upwind_fire_IV/output/tables/monitors_1d.dta not found)
+
+. local fe1 "pollid ym"
+
+. local fe2 "pollid yr cm"
+
+. local fe3 "pollid ym"
+
+. local R  "i1_150_up i1_150_tot"
+
+. local RA "rA i1_150_tot"
+
+. local RB "rB i1_150_tot"
+
+. local HB "i1_150_up mB_i1_150_up i1_150_tot"
+
+. forvalues f = 1/3 {
+  2.     local cond = cond(`f' == 3, "dayspoll >= 10", "1")
+  3.     foreach y in pm25_mon pm25_washu_buf5 {
+  4.         foreach s in R RA RB HB {
+  5.             quietly reghdfe `y' ``s'' $wx if `cond', absorb(`fe`f'') vce(c
+> luster muni_n)
+  6.             foreach t of local `s' {
+  7.                 post `pf' ("`s'") ("M`f'") ("`y'") ("`t'") (_b[`t']) (_se[
+> `t']) (e(N)) (e(N_clust))
+  8.             }
+  9.         }
+ 10.     }
+ 11.     di "M`f' done"
+ 12. }
+M1 done
+M2 done
+M3 done
+
+. postclose `pf'
+
+. use "$out/monitors_1d.dta", clear
+
+. export delimited using "$out/monitors_1d.csv", replace
+(file C:/Users/PABLOORD/OneDrive - Inter-American Development Bank
+    Group/Documents/30_Papers/EDE - Air pollution and
+    health/Upwind_fire_IV/output/tables/monitors_1d.csv not found)
+file C:/Users/PABLOORD/OneDrive - Inter-American Development Bank Group/Documen
+> ts/30_Papers/EDE - Air pollution and health/Upwind_fire_IV/output/tables/moni
+> tors_1d.csv saved
+
+. erase "$out/monitors_1d.dta"
+
+. 
+end of do-file

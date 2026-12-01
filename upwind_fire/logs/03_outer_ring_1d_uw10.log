@@ -1,0 +1,418 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user 12-core network, expiring  5 Jan 2027
+Serial number: 501909305473
+  Licensed to: IDB
+               Inter-American Development Bank
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do 03_outer_ring_1d.do uw10 
+
+. * 03_outer_ring_1d.do -- single 1/d instrument over the outer ring only, NOT 
+> recentered (user request 2026-11-20).
+. *
+. * Instrument: upwind FRP (wind within 45 deg of the fire -> cabecera bearing)
+>  from fires 150-1,000 km from the
+. *   municipality's cabecera (DIVIPOLA point), each fire weighted by 1/d (d in
+>  1,000 km); variable i1_150_up.
+. *   Matching total (all wind directions, same 1/d weights): i1_150_tot.
+. * Fires within 150 km are excluded altogether: no near-band (50-150 km) contr
+> ols of any kind.
+. * Same sample (cs), outcome (WashU PM2.5, 5 km buffer), FE (F1-F4), controls 
+> (C0-C5) and two-way clustering
+. *   (municipality, year-month) as 03_recentered_grid.do. FRP in GW per 1,000 
+> km.
+. * Regressions:
+. *   FS    up + tot                       (first stage)
+. *   FSn   up alone                       (no total control)
+. *   BIN   raw angle bins + tot           (reference 60-120 + calm; direction 
+> placebo)
+. *   LDd   FS + next month's up and tot from fires DETECTED next month (lead p
+> lacebo)
+. *   JT    up, down, cross (no tot)
+. * Option: do 03_outer_ring_1d.do sw   adds the 32 sector-weather controls (02
+> _build_sector_weather.py: rain and
+. *   temperature in 8 sectors of the 150-1,000 km ring, months t and t-1) to e
+> very control set; suffix _sw.
+. *         do 03_outer_ring_1d.do sw12 the same with 30 sectors of 12 deg (120
+>  controls; sector_weather_w12.dta); suffix _sw12.
+. *         do 03_outer_ring_1d.do fw   adds weather AT THE FIRES (02_build_fir
+> e_weather.py: FRP/d-weighted mean of
+. *           temperature, humidity, wind on the detection day and CHIRPS rain 
+> at the fire pixel; t and t-1; 8 controls)
+. *         do 03_outer_ring_1d.do lf   adds local burning (02_build_local_fire
+> s.py: FRP 50-150 km, < 50 km, inside the
+. *           municipality; t and t-1; 6 controls)
+. *         do 03_outer_ring_1d.do lffw  both: local burning (6) + weather at t
+> he fires (8)
+. *         do 03_outer_ring_1d.do lfsw12  local burning (6) + 30-sector weathe
+> r (120)
+. *         do 03_outer_ring_1d.do uw10 | uw25 | uwhi   base controls, sample r
+> estricted by exposure to below-ground
+. *           path winds (05_path_underground.py, share_w_under = share of the 
+> municipality's i1_150 FRP/d weight from
+. *           pairs with any path point below the mean surface): <= 0.10, <= 0.
+> 25, > 0.25 (user request 2026-11-23;
+. *           cutoffs fixed before running)
+. * Output: output/tables/outer_ring_1d{_opt}.csv, outer_ring_1d{_opt}_bintests
+> .csv
+. args opt
+
+. clear all
+
+. set more off
+
+. global data "C:/Users/PABLOORD/UpwindFireIV_data/data/final"
+
+. global out  "C:/Users/PABLOORD/OneDrive - Inter-American Development Bank Gro
+> up/Documents/30_Papers/EDE - Air pollution and health/Upwind_fire_IV/output/t
+> ables"
+
+. 
+. use "$data/diag_controls.dta", clear
+
+. tempfile dc
+
+. save `dc'
+file C:\Users\PABLOORD\AppData\Local\Temp\ST_bdb0_000001.tmp saved as .dta
+    format
+
+. use muni_id month i1_150_* det_i1_150_up det_i1_150_tot B1_up B2_up B3_up B1_
+> tot B2_tot B3_tot using "$data/recentered.dta", clear
+
+. tempfile rc
+
+. save `rc'
+file C:\Users\PABLOORD\AppData\Local\Temp\ST_bdb0_000002.tmp saved as .dta
+    format
+
+. use "$data/panel_windows.dta", clear
+
+. merge 1:1 muni_id month using `dc', keep(master match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                           121,176  
+    -----------------------------------------
+
+. merge 1:1 muni_id month using `rc', keep(match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                           121,176  
+    -----------------------------------------
+
+. if inlist("`opt'", "sw", "sw12", "lfsw12") {
+.     local swf = cond(inlist("`opt'", "sw12", "lfsw12"), "sector_weather_w12",
+>  "sector_weather")
+.     merge 1:1 muni_id month using "$data/`swf'.dta", keep(master match) nogen
+> erate
+. }
+
+. if inlist("`opt'", "fw", "lffw") {
+.     merge 1:1 muni_id month using "$data/fire_weather.dta", keep(master match
+> ) nogenerate
+. }
+
+. if inlist("`opt'", "lf", "lffw", "lfsw12") {
+.     merge 1:1 muni_id month using "$data/local_fires.dta", keep(master match)
+>  nogenerate
+. }
+
+. local sfx = cond("`opt'" == "", "", "_`opt'")
+
+. gen ym = monthly(month, "YM")
+
+. format ym %tm
+
+. gen cm = month(dofm(ym))
+
+. encode muni_id, gen(muni_n)
+
+. encode cod_dpto, gen(dep_n)
+
+. foreach v of varlist i1_150_* det_i1_150_* {
+  2.     quietly replace `v' = `v' / 1000
+  3. }
+
+. 
+. global wx "tbin_lt15 tbin_15_18 tbin_18_21 tbin_24_27 tbin_27_30 tbin_ge30 pr
+> ecip_mm rh_mean wspd_lev wsec_N wsec_NE wsec_E wsec_SE wsec_S wsec_SW wsec_W 
+> wsec_NW"
+
+. global wx5 "tbin_lt15 tbin_15_18 tbin_18_21 tbin_24_27 tbin_27_30 tbin_ge30 p
+> recip_mm rh_mean wspd_lev"
+
+. sort muni_n ym
+
+. by muni_n: gen byte lead_ok = ym[_n+1] == ym + 1
+
+. local wxlead ""
+
+. foreach v of global wx {
+  2.     by muni_n: gen L_`v' = `v'[_n+1] if lead_ok
+  3.     local wxlead "`wxlead' L_`v'"
+  4. }
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+
+. global vent "blh_mean blh_day wspd10"
+
+. global ring "ring1_precip ring1_t2m ring1_rh ring1_wspd10 ring1_blh"
+
+. global C0 "$wx"
+
+. global C1 "$wx `wxlead'"
+
+. global C2 "$wx $vent"
+
+. global C3 "$wx $ring"
+
+. global C4 "$wx `wxlead' $vent $ring"
+
+. global C5 "$wx5"
+
+. if inlist("`opt'", "sw", "sw12", "lfsw12") {
+.     unab SW : sw_p_* sw_t_*
+.     forvalues k = 0/5 {
+  2.         global C`k' "${C`k'} `SW'"
+  3.     }
+.     di "sector-weather controls: `: word count `SW''"
+. }
+
+. if inlist("`opt'", "fw", "lffw") {
+.     * fw_none is 0 in every municipality-month (always a fire 150-1,000 km aw
+> ay), so it is left out
+.     local FW "fw_t2m fw_rh fw_wspd fw_precip fw_t2m_l1 fw_rh_l1 fw_wspd_l1 fw
+> _precip_l1"
+.     forvalues k = 0/5 {
+  2.         global C`k' "${C`k'} `FW'"
+  3.     }
+.     di "fire-weather controls: `: word count `FW''"
+. }
+
+. if inlist("`opt'", "lf", "lffw", "lfsw12") {
+.     * local burning: FRP (GW) of fires 50-150 km, < 50 km and inside the muni
+> cipality, months t and t-1
+.     foreach v in lf_frp_50_150 lf_frp_lt50 lf_frp_in {
+  2.         quietly replace `v' = `v' / 1000
+  3.         by muni_n: gen double `v'_l1 = `v'[_n-1] if ym[_n-1] == ym - 1
+  4.     }
+.     local LF "lf_frp_50_150 lf_frp_lt50 lf_frp_in lf_frp_50_150_l1 lf_frp_lt5
+> 0_l1 lf_frp_in_l1"
+.     forvalues k = 0/5 {
+  2.         global C`k' "${C`k'} `LF'"
+  3.     }
+.     di "local-burning controls: `: word count `LF''"
+. }
+
+. 
+. gen double i1_150_cross = i1_150_tot - i1_150_up - i1_150_down
+
+. by muni_n: gen double Ld_up  = det_i1_150_up[_n+1] if lead_ok
+(1,122 missing values generated)
+
+. by muni_n: gen double Ld_tot = det_i1_150_tot[_n+1] if lead_ok
+(1,122 missing values generated)
+
+. 
+. * same estimation sample as the recentered grid
+. egen nmiss = rowmiss(pm25_washu_buf5 $C4 B?_up B?_tot)
+
+. by muni_n: gen double La_B3_tot = B3_tot[_n+1] if lead_ok
+(1,122 missing values generated)
+
+. egen nmiss2 = rowmiss(La_B3_tot)
+
+. gen byte cs = lead_ok & nmiss == 0 & nmiss2 == 0
+
+. if inlist("`opt'", "uw10", "uw25", "uwhi") {
+.     preserve
+.     import delimited using "$out/path_underground_by_muni.csv", stringcols(1)
+>  clear
+(encoding automatically selected: ISO-8859-2)
+(7 vars, 1,122 obs)
+.     keep muni_id share_w_under
+.     tempfile uw
+.     save `uw'
+file C:\Users\PABLOORD\AppData\Local\Temp\ST_bdb0_000004.tmp saved as .dta
+    format
+.     restore
+.     merge m:1 muni_id using `uw', keep(master match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                           121,176  
+    -----------------------------------------
+.     if "`opt'" == "uw10" replace cs = 0 if !(share_w_under <= 0.10)
+(80,892 real changes made)
+.     if "`opt'" == "uw25" replace cs = 0 if !(share_w_under <= 0.25)
+.     if "`opt'" == "uwhi" replace cs = 0 if !(share_w_under > 0.25 & share_w_u
+> nder < .)
+.     distinct muni_id if cs
+
+         |        Observations
+         |      total   distinct
+---------+----------------------
+ muni_id |      39055        365
+. }
+
+. tab cs
+
+         cs |      Freq.     Percent        Cum.
+------------+-----------------------------------
+          0 |     82,121       67.77       67.77
+          1 |     39,055       32.23      100.00
+------------+-----------------------------------
+      Total |    121,176      100.00
+
+. 
+. local fe1 "muni_n ym"
+
+. local fe2 "muni_n dep_n#ym"
+
+. local fe3 "muni_n#cm ym"
+
+. local fe4 "muni_n#cm dep_n#ym"
+
+. local bins "i1_150_b00_30 i1_150_b30_45 i1_150_b45_60 i1_150_b120_135 i1_150_
+> b135_150 i1_150_b150_180"
+
+. 
+. capture program drop rr
+
+. program define rr
+  1.     syntax , f(string) c(string) reg(string) fe(string) rhs(string) test(s
+> tring) [ctrl(string)]
+  2.     quietly reghdfe pm25_washu_buf5 `rhs' `ctrl' if cs, absorb(`fe') vce(c
+> luster muni_n ym)
+  3.     local N = e(N)
+  4.     local Nm = e(N_clust1)
+  5.     quietly test `test'
+  6.     local F = r(F)
+  7.     local p = r(p)
+  8.     foreach t of local rhs {
+  9.         post pf ("`f'") ("`c'") ("`reg'") ("`t'") (_b[`t']) (_se[`t']) (`F
+> ') (`p') (`N') (`Nm')
+ 10.     }
+ 11. end
+
+. 
+. postfile pf str3 fe str3 ctrl str5 reg str24 term double(b se F p N N_muni) u
+> sing "$out/outer_ring_1d`sfx'.dta", replace
+(file C:/Users/PABLOORD/OneDrive - Inter-American Development Bank
+    Group/Documents/30_Papers/EDE - Air pollution and
+    health/Upwind_fire_IV/output/tables/outer_ring_1d_uw10.dta not found)
+
+. tempname pt
+
+. postfile `pt' str3 fe str3 ctrl double(F_eq p_eq) using "$out/outer_ring_1d`s
+> fx'_bintests.dta", replace
+(file C:/Users/PABLOORD/OneDrive - Inter-American Development Bank
+    Group/Documents/30_Papers/EDE - Air pollution and
+    health/Upwind_fire_IV/output/tables/outer_ring_1d_uw10_bintests.dta not
+    found)
+
+. foreach f in 1 2 3 4 {
+  2.     foreach c in 0 1 2 3 4 5 {
+  3.         local C "${C`c'}"
+  4.         rr, f(F`f') c(C`c') reg(FS)  rhs(i1_150_up i1_150_tot) test(i1_150
+> _up) ctrl(`C') fe(`fe`f'')
+  5.         rr, f(F`f') c(C`c') reg(FSn) rhs(i1_150_up) test(i1_150_up) ctrl(`
+> C') fe(`fe`f'')
+  6.         rr, f(F`f') c(C`c') reg(BIN) rhs(`bins' i1_150_tot) test(`bins') c
+> trl(`C') fe(`fe`f'')
+  7.         quietly test (i1_150_b120_135 = i1_150_b135_150) (i1_150_b135_150 
+> = i1_150_b150_180)
+  8.         post `pt' ("F`f'") ("C`c'") (r(F)) (r(p))
+  9.         rr, f(F`f') c(C`c') reg(LDd) rhs(i1_150_up i1_150_tot Ld_up Ld_tot
+> ) test(Ld_up) ctrl(`C') fe(`fe`f'')
+ 10.         rr, f(F`f') c(C`c') reg(JT)  rhs(i1_150_up i1_150_down i1_150_cros
+> s) test(i1_150_up) ctrl(`C') fe(`fe`f'')
+ 11.         di "F`f' C`c' done  $S_TIME"
+ 12.     }
+ 13. }
+F1 C0 done  11:24:38
+F1 C1 done  11:24:41
+F1 C2 done  11:24:44
+F1 C3 done  11:24:47
+F1 C4 done  11:24:54
+F1 C5 done  11:24:56
+F2 C0 done  11:24:58
+F2 C1 done  11:25:01
+F2 C2 done  11:25:03
+F2 C3 done  11:25:05
+F2 C4 done  11:25:12
+F2 C5 done  11:25:13
+F3 C0 done  11:25:15
+F3 C1 done  11:25:19
+F3 C2 done  11:25:21
+F3 C3 done  11:25:24
+F3 C4 done  11:25:30
+F3 C5 done  11:25:32
+F4 C0 done  11:25:34
+F4 C1 done  11:25:37
+F4 C2 done  11:25:40
+F4 C3 done  11:25:42
+F4 C4 done  11:25:49
+F4 C5 done  11:25:51
+
+. postclose pf
+
+. postclose `pt'
+
+. foreach t in outer_ring_1d`sfx' outer_ring_1d`sfx'_bintests {
+  2.     use "$out/`t'.dta", clear
+  3.     export delimited using "$out/`t'.csv", replace
+  4.     erase "$out/`t'.dta"
+  5. }
+(file C:/Users/PABLOORD/OneDrive - Inter-American Development Bank
+    Group/Documents/30_Papers/EDE - Air pollution and
+    health/Upwind_fire_IV/output/tables/outer_ring_1d_uw10.csv not found)
+file C:/Users/PABLOORD/OneDrive - Inter-American Development Bank Group/Documen
+> ts/30_Papers/EDE - Air pollution and health/Upwind_fire_IV/output/tables/oute
+> r_ring_1d_uw10.csv saved
+(file C:/Users/PABLOORD/OneDrive - Inter-American Development Bank
+    Group/Documents/30_Papers/EDE - Air pollution and
+    health/Upwind_fire_IV/output/tables/outer_ring_1d_uw10_bintests.csv not
+    found)
+file C:/Users/PABLOORD/OneDrive - Inter-American Development Bank Group/Documen
+> ts/30_Papers/EDE - Air pollution and health/Upwind_fire_IV/output/tables/oute
+> r_ring_1d_uw10_bintests.csv saved
+
+. 
+end of do-file

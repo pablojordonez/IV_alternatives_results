@@ -1,0 +1,373 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user 12-core network, expiring  5 Jan 2027
+Serial number: 501909305473
+  Licensed to: IDB
+               Inter-American Development Bank
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do 03_exploratory_50km_placebo.do 
+
+. * 03_exploratory_50km_placebo.do -- EXPLORATORY (not in the plan; user reques
+> t 2026-11-20)
+. *
+. * Question: with heavy weather controls, is a 50-1,000 km 1/d upwind-fire ins
+> trument (local burning INSIDE the
+. *   instrument) exogenous? Tested with placebo health outcomes that PM2.5 sho
+> uld not move within a month.
+. * Sample: municipalities in the parent paper's RIPS panel (Data/10. Rips/data
+> _for_analysis_9_18.dta, 586 munis)
+. *   x this project's panel, same cs rule as 03_outer_ring_1d.do (2010-02 on; 
+> leads available).
+. * Outcomes (RIPS patients, numpat): treatment c10 respiratory, c9 circulatory
+> , c5 mental;
+. *   placebo c11a appendicitis (paper's own placebo), c19 injury/poisoning, c1
+> 2 skin.
+. * Instruments (GW per 1,000 km, upwind + total):
+. *   Z50     i1_50_up  + i1_50_tot   fires 50-1,000 km
+. *   Z150    i1_150_up + i1_150_tot  fires 150-1,000 km (the plan's instrument
+> , raw)
+. *   Z150lf  Z150 + 6 local-burning controls (FRP 50-150 km, < 50 km, inside; 
+> t and t-1)
+. * Controls WXF (all specs): C4 ($wx, next-month $wx, ventilation, ring weathe
+> r) + 30-sector ring weather (120)
+. *   + weather at the fires (8).
+. * Estimators, FE F1-F4, two-way clustering (municipality, year-month):
+. *   RF    reghdfe  ihs_tp_<y> on up + tot + controls          (reduced form, 
+> IHS rate as the paper)
+. *   PP    ppmlhdfe <y> count on up + tot + controls, exposure(totpop)   (redu
+> ced form, Poisson)
+. *   IV    ivreghdfe ihs_tp_<y> (pm25 = up) tot + controls     (2SLS; KP F rep
+> orted)
+. *   FS    first stage of pm25 on up + tot + controls (this sample)
+. * Pass rule fixed before running: placebo reduced forms (RF, PP) not signific
+> ant at 5%.
+. * Output: output/tables/exploratory_50km_placebo.csv
+. clear all
+
+. set more off
+
+. global data "C:/Users/PABLOORD/UpwindFireIV_data/data/final"
+
+. global out  "C:/Users/PABLOORD/OneDrive - Inter-American Development Bank Gro
+> up/Documents/30_Papers/EDE - Air pollution and health/Upwind_fire_IV/output/t
+> ables"
+
+. global rips "C:/Users/PABLOORD/OneDrive - Inter-American Development Bank Gro
+> up/Documents/30_Papers/EDE - Air pollution and health/Data/10. Rips/data_for_
+> analysis_9_18.dta"
+
+. 
+. * health outcomes
+. use muni_id year month totpop c10_numpat c9_numpat c5_numpat c11a_numpat c19_
+> numpat c12_numpat ///
+>     ihs_tp_c10_numpat ihs_tp_c9_numpat ihs_tp_c5_numpat ihs_tp_c11a_numpat ih
+> s_tp_c19_numpat ihs_tp_c12_numpat ///
+>     using "$rips", clear
+(Total number of patientes for c10 diseases, per muni/month)
+
+. gen str7 mstr = string(year, "%4.0f") + "-" + string(month, "%02.0f")
+
+. drop month year
+
+. rename mstr month
+
+. duplicates report muni_id month
+
+Duplicates in terms of muni_id month
+
+--------------------------------------
+   Copies | Observations       Surplus
+----------+---------------------------
+        1 |        70320             0
+--------------------------------------
+
+. tempfile h
+
+. save `h'
+file C:\Users\PABLOORD\AppData\Local\Temp\ST_9434_000001.tmp saved as .dta
+    format
+
+. 
+. use "$data/diag_controls.dta", clear
+
+. tempfile dc
+
+. save `dc'
+file C:\Users\PABLOORD\AppData\Local\Temp\ST_9434_000002.tmp saved as .dta
+    format
+
+. use muni_id month i1_150_up i1_150_tot i1_50_up i1_50_tot using "$data/recent
+> ered.dta", clear
+
+. tempfile rc
+
+. save `rc'
+file C:\Users\PABLOORD\AppData\Local\Temp\ST_9434_000003.tmp saved as .dta
+    format
+
+. use "$data/panel_windows.dta", clear
+
+. merge 1:1 muni_id month using `dc', keep(master match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                           121,176  
+    -----------------------------------------
+
+. merge 1:1 muni_id month using `rc', keep(match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                           121,176  
+    -----------------------------------------
+
+. merge 1:1 muni_id month using "$data/sector_weather_w12.dta", keep(master mat
+> ch) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                           121,176  
+    -----------------------------------------
+
+. merge 1:1 muni_id month using "$data/fire_weather.dta", keep(master match) no
+> generate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                           121,176  
+    -----------------------------------------
+
+. merge 1:1 muni_id month using "$data/local_fires.dta", keep(master match) nog
+> enerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                           121,176  
+    -----------------------------------------
+
+. merge 1:1 muni_id month using `h', keep(match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            63,288  
+    -----------------------------------------
+
+. gen ym = monthly(month, "YM")
+
+. format ym %tm
+
+. gen cm = month(dofm(ym))
+
+. encode muni_id, gen(muni_n)
+
+. encode cod_dpto, gen(dep_n)
+
+. foreach v of varlist i1_150_* i1_50_* {
+  2.     quietly replace `v' = `v' / 1000
+  3. }
+
+. global wx "tbin_lt15 tbin_15_18 tbin_18_21 tbin_24_27 tbin_27_30 tbin_ge30 pr
+> ecip_mm rh_mean wspd_lev wsec_N wsec_NE wsec_E wsec_SE wsec_S wsec_SW wsec_W 
+> wsec_NW"
+
+. sort muni_n ym
+
+. by muni_n: gen byte lead_ok = ym[_n+1] == ym + 1
+
+. local wxlead ""
+
+. foreach v of global wx {
+  2.     by muni_n: gen L_`v' = `v'[_n+1] if lead_ok
+  3.     local wxlead "`wxlead' L_`v'"
+  4. }
+(586 missing values generated)
+(586 missing values generated)
+(586 missing values generated)
+(586 missing values generated)
+(586 missing values generated)
+(586 missing values generated)
+(586 missing values generated)
+(586 missing values generated)
+(586 missing values generated)
+(586 missing values generated)
+(586 missing values generated)
+(586 missing values generated)
+(586 missing values generated)
+(586 missing values generated)
+(586 missing values generated)
+(586 missing values generated)
+(586 missing values generated)
+
+. unab SW : sw_p_* sw_t_*
+
+. local FW "fw_t2m fw_rh fw_wspd fw_precip fw_t2m_l1 fw_rh_l1 fw_wspd_l1 fw_pre
+> cip_l1"
+
+. global WXF "$wx `wxlead' blh_mean blh_day wspd10 ring1_precip ring1_t2m ring1
+> _rh ring1_wspd10 ring1_blh `SW' `FW'"
+
+. foreach v in lf_frp_50_150 lf_frp_lt50 lf_frp_in {
+  2.     quietly replace `v' = `v' / 1000
+  3.     by muni_n: gen double `v'_l1 = `v'[_n-1] if ym[_n-1] == ym - 1
+  4. }
+(586 missing values generated)
+(586 missing values generated)
+(586 missing values generated)
+
+. global LF "lf_frp_50_150 lf_frp_lt50 lf_frp_in lf_frp_50_150_l1 lf_frp_lt50_l
+> 1 lf_frp_in_l1"
+
+. di "controls: `: word count $WXF'"
+controls: 170
+
+. 
+. egen nmiss = rowmiss(pm25_washu_buf5 $WXF $LF i1_50_up i1_50_tot i1_150_up i1
+> _150_tot)
+
+. gen byte cs = lead_ok & nmiss == 0 & ym >= tm(2010m2)
+
+. tab cs
+
+         cs |      Freq.     Percent        Cum.
+------------+-----------------------------------
+          0 |      1,172        1.85        1.85
+          1 |     62,116       98.15      100.00
+------------+-----------------------------------
+      Total |     63,288      100.00
+
+. distinct muni_id if cs
+
+         |        Observations
+         |      total   distinct
+---------+----------------------
+ muni_id |      62116        586
+
+. 
+. local fe1 "muni_n ym"
+
+. local fe2 "muni_n dep_n#ym"
+
+. local fe3 "muni_n#cm ym"
+
+. local fe4 "muni_n#cm dep_n#ym"
+
+. local Z50    "i1_50_up i1_50_tot"
+
+. local Z150   "i1_150_up i1_150_tot"
+
+. local Z150lf "i1_150_up i1_150_tot"
+
+. local X50    ""
+
+. local X150   ""
+
+. local X150lf "$LF"
+
+. local outs "c10 c9 c5 c11a c19 c12"
+
+. 
+. postfile pf str3 fe str6 spec str3 est str5 y byte placebo double(b se p N F)
+>  using "$out/exploratory_50km_placebo.dta", replace
+(file C:/Users/PABLOORD/OneDrive - Inter-American Development Bank
+    Group/Documents/30_Papers/EDE - Air pollution and
+    health/Upwind_fire_IV/output/tables/exploratory_50km_placebo.dta not
+    found)
+
+. foreach f in 1 2 3 4 {
+  2.     foreach s in Z50 Z150 Z150lf {
+  3.         local up : word 1 of ``s''
+  4.         local tot : word 2 of ``s''
+  5.         local X = cond("`s'" == "Z50", "", cond("`s'" == "Z150", "", "$LF"
+> ))
+  6.         quietly reghdfe pm25_washu_buf5 `up' `tot' `X' $WXF if cs, absorb(
+> `fe`f'') vce(cluster muni_n ym)
+  7.         quietly test `up'
+  8.         post pf ("F`f'") ("`s'") ("FS") ("pm25") (0) (_b[`up']) (_se[`up']
+> ) (r(p)) (e(N)) (r(F))
+  9.         foreach y of local outs {
+ 10.             local pl = inlist("`y'", "c11a", "c19", "c12")
+ 11.             quietly reghdfe ihs_tp_`y'_numpat `up' `tot' `X' $WXF if cs, a
+> bsorb(`fe`f'') vce(cluster muni_n ym)
+ 12.             post pf ("F`f'") ("`s'") ("RF") ("`y'") (`pl') (_b[`up']) (_se
+> [`up']) (2*ttail(e(df_r), abs(_b[`up']/_se[`up']))) (e(N)) (.)
+ 13.             capture quietly ppmlhdfe `y'_numpat `up' `tot' `X' $WXF if cs,
+>  absorb(`fe`f'') exposure(totpop) vce(cluster muni_n ym)
+ 14.             if _rc == 0 {
+ 15.                 post pf ("F`f'") ("`s'") ("PP") ("`y'") (`pl') (_b[`up']) 
+> (_se[`up']) (2*normal(-abs(_b[`up']/_se[`up']))) (e(N)) (.)
+ 16.             }
+ 17.             else {
+ 18.                 post pf ("F`f'") ("`s'") ("PP") ("`y'") (`pl') (.) (.) (.)
+>  (.) (.)
+ 19.                 di as error "ppmlhdfe failed F`f' `s' `y' rc=" _rc
+ 20.             }
+ 21.             capture quietly ivreghdfe ihs_tp_`y'_numpat `tot' `X' $WXF (pm
+> 25_washu_buf5 = `up') if cs, absorb(`fe`f'') cluster(muni_n ym)
+ 22.             if _rc == 0 {
+ 23.                 post pf ("F`f'") ("`s'") ("IV") ("`y'") (`pl') (_b[pm25_wa
+> shu_buf5]) (_se[pm25_washu_buf5]) ///
+>                     (2*normal(-abs(_b[pm25_washu_buf5]/_se[pm25_washu_buf5]))
+> ) (e(N)) (e(widstat))
+ 24.             }
+ 25.             else {
+ 26.                 post pf ("F`f'") ("`s'") ("IV") ("`y'") (`pl') (.) (.) (.)
+>  (.) (.)
+ 27.                 di as error "ivreghdfe failed F`f' `s' `y' rc=" _rc
+ 28.             }
+ 29.         }
+ 30.         di "F`f' `s' done  $S_TIME"
+ 31.     }
+ 32. }
+F1 Z50 done  23:22:47
+F1 Z150 done  23:32:56
+F1 Z150lf done  23:43:29
+F2 Z50 done  23:54:24
+F2 Z150 done  00:05:34
+F2 Z150lf done  00:16:52
+F3 Z50 done  00:27:35
+F3 Z150 done  00:38:24
+F3 Z150lf done  00:49:25
+F4 Z50 done  01:01:34
+F4 Z150 done  01:13:41
+F4 Z150lf done  01:26:20
+
+. postclose pf
+
+. use "$out/exploratory_50km_placebo.dta", clear
+
+. export delimited using "$out/exploratory_50km_placebo.csv", replace
+(file C:/Users/PABLOORD/OneDrive - Inter-American Development Bank
+    Group/Documents/30_Papers/EDE - Air pollution and
+    health/Upwind_fire_IV/output/tables/exploratory_50km_placebo.csv not
+    found)
+file C:/Users/PABLOORD/OneDrive - Inter-American Development Bank Group/Documen
+> ts/30_Papers/EDE - Air pollution and health/Upwind_fire_IV/output/tables/expl
+> oratory_50km_placebo.csv saved
+
+. erase "$out/exploratory_50km_placebo.dta"
+
+. 
+end of do-file

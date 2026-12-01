@@ -1,0 +1,145 @@
+spec_id,weight_set,iv_set,fe_set,xv_set,weight_label,iv_label,fe_label,xv_label,outcome,coef,se,pval,kpf,nobs,sig05,pos
+1,1,1,1,1,orig perc_cap_kw,full (contemp+lag),fe1 published,baseline,ihs_tp_c10_numpat,1.0197058,.32365686,.0016294848,37.821548,16903,1,1
+1,1,1,1,1,orig perc_cap_kw,full (contemp+lag),fe1 published,baseline,ihs_tp_c10_numatten,1.1820127,.37918097,.0018252895,37.821548,16903,1,1
+1,1,1,1,1,orig perc_cap_kw,full (contemp+lag),fe1 published,baseline,ihs_tp_c5_numpat,.90987253,.36664274,.013078213,37.821548,16903,1,1
+1,1,1,1,1,orig perc_cap_kw,full (contemp+lag),fe1 published,baseline,ihs_tp_c5_numatten,1.2592703,.44088861,.0042873193,37.821548,16903,1,1
+1,1,1,1,1,orig perc_cap_kw,full (contemp+lag),fe1 published,baseline,ihs_tp_c9_numpat,.20948026,.28402337,.46079049,37.821548,16903,0,1
+1,1,1,1,1,orig perc_cap_kw,full (contemp+lag),fe1 published,baseline,ihs_tp_c9_numatten,.59546512,.29726216,.045159582,37.821548,16903,1,1
+2,1,1,1,2,orig perc_cap_kw,full (contemp+lag),fe1 published,+ lagged weather,ihs_tp_c10_numpat,1.0101459,.30972761,.0011086306,33.76487,16807,1,1
+2,1,1,1,2,orig perc_cap_kw,full (contemp+lag),fe1 published,+ lagged weather,ihs_tp_c10_numatten,1.1665102,.36533743,.0014081922,33.76487,16807,1,1
+2,1,1,1,2,orig perc_cap_kw,full (contemp+lag),fe1 published,+ lagged weather,ihs_tp_c5_numpat,.98962533,.35412675,.0051971828,33.76487,16807,1,1
+2,1,1,1,2,orig perc_cap_kw,full (contemp+lag),fe1 published,+ lagged weather,ihs_tp_c5_numatten,1.3826851,.43687865,.0015512673,33.76487,16807,1,1
+2,1,1,1,2,orig perc_cap_kw,full (contemp+lag),fe1 published,+ lagged weather,ihs_tp_c9_numpat,.27739251,.26936546,.30310398,33.76487,16807,0,1
+2,1,1,1,2,orig perc_cap_kw,full (contemp+lag),fe1 published,+ lagged weather,ihs_tp_c9_numatten,.64610797,.28392515,.022868294,33.76487,16807,1,1
+3,1,1,4,1,orig perc_cap_kw,full (contemp+lag),fe4 region#year,baseline,ihs_tp_c10_numpat,.59673095,.35178933,.089834064,36.031616,16903,0,1
+3,1,1,4,1,orig perc_cap_kw,full (contemp+lag),fe4 region#year,baseline,ihs_tp_c10_numatten,.89342719,.35342816,.011475056,36.031616,16903,1,1
+3,1,1,4,1,orig perc_cap_kw,full (contemp+lag),fe4 region#year,baseline,ihs_tp_c5_numpat,.49544689,.33113411,.13459836,36.031616,16903,0,1
+3,1,1,4,1,orig perc_cap_kw,full (contemp+lag),fe4 region#year,baseline,ihs_tp_c5_numatten,1.0609734,.44272503,.016554238,36.031616,16903,1,1
+3,1,1,4,1,orig perc_cap_kw,full (contemp+lag),fe4 region#year,baseline,ihs_tp_c9_numpat,-.16500664,.26745385,.5372653,36.031616,16903,0,0
+3,1,1,4,1,orig perc_cap_kw,full (contemp+lag),fe4 region#year,baseline,ihs_tp_c9_numatten,.60700411,.27442598,.026973266,36.031616,16903,1,1
+4,1,1,4,2,orig perc_cap_kw,full (contemp+lag),fe4 region#year,+ lagged weather,ihs_tp_c10_numpat,.61865336,.37207603,.096371129,29.367744,16807,0,1
+4,1,1,4,2,orig perc_cap_kw,full (contemp+lag),fe4 region#year,+ lagged weather,ihs_tp_c10_numatten,.95316845,.36930984,.0098530287,29.367744,16807,1,1
+4,1,1,4,2,orig perc_cap_kw,full (contemp+lag),fe4 region#year,+ lagged weather,ihs_tp_c5_numpat,.59374404,.32876623,.070922032,29.367744,16807,0,1
+4,1,1,4,2,orig perc_cap_kw,full (contemp+lag),fe4 region#year,+ lagged weather,ihs_tp_c5_numatten,1.1621507,.44599208,.0091669215,29.367744,16807,1,1
+4,1,1,4,2,orig perc_cap_kw,full (contemp+lag),fe4 region#year,+ lagged weather,ihs_tp_c9_numpat,-.13226783,.27939555,.63592279,29.367744,16807,0,0
+4,1,1,4,2,orig perc_cap_kw,full (contemp+lag),fe4 region#year,+ lagged weather,ihs_tp_c9_numatten,.61301166,.288791,.033780444,29.367744,16807,1,1
+5,1,2,1,1,orig perc_cap_kw,no coal lag,fe1 published,baseline,ihs_tp_c10_numpat,.93097371,.34819558,.0075017465,39.643768,16903,1,1
+5,1,2,1,1,orig perc_cap_kw,no coal lag,fe1 published,baseline,ihs_tp_c10_numatten,1.0573589,.40707675,.009392052,39.643768,16903,1,1
+5,1,2,1,1,orig perc_cap_kw,no coal lag,fe1 published,baseline,ihs_tp_c5_numpat,.83987468,.38496211,.029131137,39.643768,16903,1,1
+5,1,2,1,1,orig perc_cap_kw,no coal lag,fe1 published,baseline,ihs_tp_c5_numatten,1.1392313,.45768613,.012806316,39.643768,16903,1,1
+5,1,2,1,1,orig perc_cap_kw,no coal lag,fe1 published,baseline,ihs_tp_c9_numpat,.14646018,.30898088,.63549244,39.643768,16903,0,1
+5,1,2,1,1,orig perc_cap_kw,no coal lag,fe1 published,baseline,ihs_tp_c9_numatten,.43293637,.31697631,.17199172,39.643768,16903,0,1
+6,1,2,1,2,orig perc_cap_kw,no coal lag,fe1 published,+ lagged weather,ihs_tp_c10_numpat,.8895148,.32752687,.0066105267,36.049152,16807,1,1
+6,1,2,1,2,orig perc_cap_kw,no coal lag,fe1 published,+ lagged weather,ihs_tp_c10_numatten,.99055791,.38431868,.0099535491,36.049152,16807,1,1
+6,1,2,1,2,orig perc_cap_kw,no coal lag,fe1 published,+ lagged weather,ihs_tp_c5_numpat,.86903292,.3657186,.017490374,36.049152,16807,1,1
+6,1,2,1,2,orig perc_cap_kw,no coal lag,fe1 published,+ lagged weather,ihs_tp_c5_numatten,1.191077,.44270164,.0071350704,36.049152,16807,1,1
+6,1,2,1,2,orig perc_cap_kw,no coal lag,fe1 published,+ lagged weather,ihs_tp_c9_numpat,.15703194,.28841218,.58611768,36.049152,16807,0,1
+6,1,2,1,2,orig perc_cap_kw,no coal lag,fe1 published,+ lagged weather,ihs_tp_c9_numatten,.425751,.29640234,.15088981,36.049152,16807,0,1
+7,1,2,4,1,orig perc_cap_kw,no coal lag,fe4 region#year,baseline,ihs_tp_c10_numpat,.52379251,.52492213,.31835306,32.226128,16903,0,1
+7,1,2,4,1,orig perc_cap_kw,no coal lag,fe4 region#year,baseline,ihs_tp_c10_numatten,.77429467,.51411426,.13204789,32.226128,16903,0,1
+7,1,2,4,1,orig perc_cap_kw,no coal lag,fe4 region#year,baseline,ihs_tp_c5_numpat,.37244713,.42285681,.37843266,32.226128,16903,0,1
+7,1,2,4,1,orig perc_cap_kw,no coal lag,fe4 region#year,baseline,ihs_tp_c5_numatten,.7936824,.57379776,.1666007,32.226128,16903,0,1
+7,1,2,4,1,orig perc_cap_kw,no coal lag,fe4 region#year,baseline,ihs_tp_c9_numpat,-.45318836,.38191497,.23537713,32.226128,16903,0,0
+7,1,2,4,1,orig perc_cap_kw,no coal lag,fe4 region#year,baseline,ihs_tp_c9_numatten,.10943142,.3766394,.77139789,32.226128,16903,0,1
+8,1,2,4,2,orig perc_cap_kw,no coal lag,fe4 region#year,+ lagged weather,ihs_tp_c10_numpat,.38608584,.51146597,.45033222,27.659081,16807,0,1
+8,1,2,4,2,orig perc_cap_kw,no coal lag,fe4 region#year,+ lagged weather,ihs_tp_c10_numatten,.61837816,.49636519,.21283311,27.659081,16807,0,1
+8,1,2,4,2,orig perc_cap_kw,no coal lag,fe4 region#year,+ lagged weather,ihs_tp_c5_numpat,.30095914,.40732753,.45999032,27.659081,16807,0,1
+8,1,2,4,2,orig perc_cap_kw,no coal lag,fe4 region#year,+ lagged weather,ihs_tp_c5_numatten,.6634112,.54937243,.22720879,27.659081,16807,0,1
+8,1,2,4,2,orig perc_cap_kw,no coal lag,fe4 region#year,+ lagged weather,ihs_tp_c9_numpat,-.56474805,.37166122,.1286307,27.659081,16807,0,0
+8,1,2,4,2,orig perc_cap_kw,no coal lag,fe4 region#year,+ lagged weather,ihs_tp_c9_numatten,-.055199768,.37127468,.881809,27.659081,16807,0,0
+9,2,1,1,1,fixed shares,full (contemp+lag),fe1 published,baseline,ihs_tp_c10_numpat,.23573133,.21399128,.27063859,40.796196,16903,0,1
+9,2,1,1,1,fixed shares,full (contemp+lag),fe1 published,baseline,ihs_tp_c10_numatten,.31964123,.25668386,.21303175,40.796196,16903,0,1
+9,2,1,1,1,fixed shares,full (contemp+lag),fe1 published,baseline,ihs_tp_c5_numpat,.053622317,.27040669,.84280843,40.796196,16903,0,1
+9,2,1,1,1,fixed shares,full (contemp+lag),fe1 published,baseline,ihs_tp_c5_numatten,.3528913,.33269978,.28883085,40.796196,16903,0,1
+9,2,1,1,1,fixed shares,full (contemp+lag),fe1 published,baseline,ihs_tp_c9_numpat,-.34752795,.19976428,.081913441,40.796196,16903,0,0
+9,2,1,1,1,fixed shares,full (contemp+lag),fe1 published,baseline,ihs_tp_c9_numatten,.18536191,.21576184,.39028305,40.796196,16903,0,1
+10,2,1,1,2,fixed shares,full (contemp+lag),fe1 published,+ lagged weather,ihs_tp_c10_numpat,.22202557,.20646924,.28222051,34.57642,16807,0,1
+10,2,1,1,2,fixed shares,full (contemp+lag),fe1 published,+ lagged weather,ihs_tp_c10_numatten,.27183586,.24589755,.26894978,34.57642,16807,0,1
+10,2,1,1,2,fixed shares,full (contemp+lag),fe1 published,+ lagged weather,ihs_tp_c5_numpat,.047568191,.25709245,.85321045,34.57642,16807,0,1
+10,2,1,1,2,fixed shares,full (contemp+lag),fe1 published,+ lagged weather,ihs_tp_c5_numatten,.36884984,.31227097,.23752919,34.57642,16807,0,1
+10,2,1,1,2,fixed shares,full (contemp+lag),fe1 published,+ lagged weather,ihs_tp_c9_numpat,-.33252671,.19335708,.085477054,34.57642,16807,0,0
+10,2,1,1,2,fixed shares,full (contemp+lag),fe1 published,+ lagged weather,ihs_tp_c9_numatten,.14475076,.20668347,.4837088,34.57642,16807,0,1
+11,2,1,4,1,fixed shares,full (contemp+lag),fe4 region#year,baseline,ihs_tp_c10_numpat,.073301964,.23225746,.75230122,40.310574,16903,0,1
+11,2,1,4,1,fixed shares,full (contemp+lag),fe4 region#year,baseline,ihs_tp_c10_numatten,.091790654,.28114694,.7440564,40.310574,16903,0,1
+11,2,1,4,1,fixed shares,full (contemp+lag),fe4 region#year,baseline,ihs_tp_c5_numpat,-.057287928,.31085107,.85378295,40.310574,16903,0,0
+11,2,1,4,1,fixed shares,full (contemp+lag),fe4 region#year,baseline,ihs_tp_c5_numatten,.18887037,.38130611,.62037086,40.310574,16903,0,1
+11,2,1,4,1,fixed shares,full (contemp+lag),fe4 region#year,baseline,ihs_tp_c9_numpat,-.35558254,.23811401,.13535112,40.310574,16903,0,0
+11,2,1,4,1,fixed shares,full (contemp+lag),fe4 region#year,baseline,ihs_tp_c9_numatten,.11904807,.25987029,.64687645,40.310574,16903,0,1
+12,2,1,4,2,fixed shares,full (contemp+lag),fe4 region#year,+ lagged weather,ihs_tp_c10_numpat,.11986479,.2139249,.5752663,33.703644,16807,0,1
+12,2,1,4,2,fixed shares,full (contemp+lag),fe4 region#year,+ lagged weather,ihs_tp_c10_numatten,.15826347,.26433727,.54936093,33.703644,16807,0,1
+12,2,1,4,2,fixed shares,full (contemp+lag),fe4 region#year,+ lagged weather,ihs_tp_c5_numpat,-.017164838,.29226521,.9531669,33.703644,16807,0,0
+12,2,1,4,2,fixed shares,full (contemp+lag),fe4 region#year,+ lagged weather,ihs_tp_c5_numatten,.2996574,.35231942,.39503178,33.703644,16807,0,1
+12,2,1,4,2,fixed shares,full (contemp+lag),fe4 region#year,+ lagged weather,ihs_tp_c9_numpat,-.33417058,.22632189,.13980223,33.703644,16807,0,0
+12,2,1,4,2,fixed shares,full (contemp+lag),fe4 region#year,+ lagged weather,ihs_tp_c9_numatten,.12771152,.2477721,.60624599,33.703644,16807,0,1
+13,2,2,1,1,fixed shares,no coal lag,fe1 published,baseline,ihs_tp_c10_numpat,.14812921,.22917639,.51804972,47.22427,16903,0,1
+13,2,2,1,1,fixed shares,no coal lag,fe1 published,baseline,ihs_tp_c10_numatten,.20059529,.27309844,.46263406,47.22427,16903,0,1
+13,2,2,1,1,fixed shares,no coal lag,fe1 published,baseline,ihs_tp_c5_numpat,-.0057787029,.27623421,.98330981,47.22427,16903,0,0
+13,2,2,1,1,fixed shares,no coal lag,fe1 published,baseline,ihs_tp_c5_numatten,.2573778,.34172833,.45135081,47.22427,16903,0,1
+13,2,2,1,1,fixed shares,no coal lag,fe1 published,baseline,ihs_tp_c9_numpat,-.41265193,.21357417,.053344112,47.22427,16903,0,0
+13,2,2,1,1,fixed shares,no coal lag,fe1 published,baseline,ihs_tp_c9_numatten,.033198435,.22628993,.88336289,47.22427,16903,0,1
+14,2,2,1,2,fixed shares,no coal lag,fe1 published,+ lagged weather,ihs_tp_c10_numpat,.13673916,.21900246,.53238285,40.501537,16807,0,1
+14,2,2,1,2,fixed shares,no coal lag,fe1 published,+ lagged weather,ihs_tp_c10_numatten,.14653052,.25893894,.57146972,40.501537,16807,0,1
+14,2,2,1,2,fixed shares,no coal lag,fe1 published,+ lagged weather,ihs_tp_c5_numpat,-.035735223,.263881,.89227843,40.501537,16807,0,0
+14,2,2,1,2,fixed shares,no coal lag,fe1 published,+ lagged weather,ihs_tp_c5_numatten,.24000143,.31951189,.45256227,40.501537,16807,0,1
+14,2,2,1,2,fixed shares,no coal lag,fe1 published,+ lagged weather,ihs_tp_c9_numpat,-.42725736,.20622668,.038285486,40.501537,16807,1,0
+14,2,2,1,2,fixed shares,no coal lag,fe1 published,+ lagged weather,ihs_tp_c9_numatten,-.021662034,.21686071,.92043233,40.501537,16807,0,0
+15,2,2,4,1,fixed shares,no coal lag,fe4 region#year,baseline,ihs_tp_c10_numpat,-.057928335,.23849387,.80808878,47.052483,16903,0,0
+15,2,2,4,1,fixed shares,no coal lag,fe4 region#year,baseline,ihs_tp_c10_numatten,-.078455284,.29055995,.78714943,47.052483,16903,0,0
+15,2,2,4,1,fixed shares,no coal lag,fe4 region#year,baseline,ihs_tp_c5_numpat,-.17585163,.31208885,.5731172,47.052483,16903,0,0
+15,2,2,4,1,fixed shares,no coal lag,fe4 region#year,baseline,ihs_tp_c5_numatten,.011673121,.38571867,.97585708,47.052483,16903,0,1
+15,2,2,4,1,fixed shares,no coal lag,fe4 region#year,baseline,ihs_tp_c9_numpat,-.52437234,.24917527,.03534079,47.052483,16903,1,0
+15,2,2,4,1,fixed shares,no coal lag,fe4 region#year,baseline,ihs_tp_c9_numatten,-.17975247,.25984305,.48907977,47.052483,16903,0,0
+16,2,2,4,2,fixed shares,no coal lag,fe4 region#year,+ lagged weather,ihs_tp_c10_numpat,-.073729679,.2268513,.74517107,40.190018,16807,0,0
+16,2,2,4,2,fixed shares,no coal lag,fe4 region#year,+ lagged weather,ihs_tp_c10_numatten,-.10301369,.27632526,.70929825,40.190018,16807,0,0
+16,2,2,4,2,fixed shares,no coal lag,fe4 region#year,+ lagged weather,ihs_tp_c5_numpat,-.22131178,.29687288,.45598367,40.190018,16807,0,0
+16,2,2,4,2,fixed shares,no coal lag,fe4 region#year,+ lagged weather,ihs_tp_c5_numatten,.011193032,.35675663,.97497094,40.190018,16807,0,1
+16,2,2,4,2,fixed shares,no coal lag,fe4 region#year,+ lagged weather,ihs_tp_c9_numpat,-.58075202,.24411808,.017360618,40.190018,16807,1,0
+16,2,2,4,2,fixed shares,no coal lag,fe4 region#year,+ lagged weather,ihs_tp_c9_numatten,-.2550689,.25513396,.31743395,40.190018,16807,0,0
+17,3,1,1,1,fixed levels,full (contemp+lag),fe1 published,baseline,ihs_tp_c10_numpat,-.44293392,.25671923,.084462024,52.953377,16903,0,0
+17,3,1,1,1,fixed levels,full (contemp+lag),fe1 published,baseline,ihs_tp_c10_numatten,-.22989109,.27972499,.41116408,52.953377,16903,0,0
+17,3,1,1,1,fixed levels,full (contemp+lag),fe1 published,baseline,ihs_tp_c5_numpat,-.54549873,.29699615,.066251278,52.953377,16903,0,0
+17,3,1,1,1,fixed levels,full (contemp+lag),fe1 published,baseline,ihs_tp_c5_numatten,-.43390667,.3422702,.20489389,52.953377,16903,0,0
+17,3,1,1,1,fixed levels,full (contemp+lag),fe1 published,baseline,ihs_tp_c9_numpat,-1.1382343,.29766163,.0001313465,52.953377,16903,1,0
+17,3,1,1,1,fixed levels,full (contemp+lag),fe1 published,baseline,ihs_tp_c9_numatten,-.59177125,.29470369,.044641051,52.953377,16903,1,0
+18,3,1,1,2,fixed levels,full (contemp+lag),fe1 published,+ lagged weather,ihs_tp_c10_numpat,-.44384155,.26020333,.088054843,50.873547,16807,0,0
+18,3,1,1,2,fixed levels,full (contemp+lag),fe1 published,+ lagged weather,ihs_tp_c10_numatten,-.26227137,.2803795,.34957415,50.873547,16807,0,0
+18,3,1,1,2,fixed levels,full (contemp+lag),fe1 published,+ lagged weather,ihs_tp_c5_numpat,-.53206128,.29864496,.074816987,50.873547,16807,0,0
+18,3,1,1,2,fixed levels,full (contemp+lag),fe1 published,+ lagged weather,ihs_tp_c5_numatten,-.42860237,.33931363,.20653701,50.873547,16807,0,0
+18,3,1,1,2,fixed levels,full (contemp+lag),fe1 published,+ lagged weather,ihs_tp_c9_numpat,-1.1091172,.30618203,.00029186986,50.873547,16807,1,0
+18,3,1,1,2,fixed levels,full (contemp+lag),fe1 published,+ lagged weather,ihs_tp_c9_numatten,-.62372452,.30110756,.038318217,50.873547,16807,1,0
+19,3,1,4,1,fixed levels,full (contemp+lag),fe4 region#year,baseline,ihs_tp_c10_numpat,-.11781679,.25183377,.63990217,48.423325,16903,0,0
+19,3,1,4,1,fixed levels,full (contemp+lag),fe4 region#year,baseline,ihs_tp_c10_numatten,.30330986,.27250978,.26569822,48.423325,16903,0,1
+19,3,1,4,1,fixed levels,full (contemp+lag),fe4 region#year,baseline,ihs_tp_c5_numpat,-.20351756,.32085761,.52588999,48.423325,16903,0,0
+19,3,1,4,1,fixed levels,full (contemp+lag),fe4 region#year,baseline,ihs_tp_c5_numatten,.25793213,.37553421,.49218324,48.423325,16903,0,1
+19,3,1,4,1,fixed levels,full (contemp+lag),fe4 region#year,baseline,ihs_tp_c9_numpat,-.87214714,.27005339,.0012399129,48.423325,16903,1,0
+19,3,1,4,1,fixed levels,full (contemp+lag),fe4 region#year,baseline,ihs_tp_c9_numatten,-.12607953,.28343177,.65644115,48.423325,16903,0,0
+20,3,1,4,2,fixed levels,full (contemp+lag),fe4 region#year,+ lagged weather,ihs_tp_c10_numpat,-.15719914,.26421255,.551862,44.053436,16807,0,0
+20,3,1,4,2,fixed levels,full (contemp+lag),fe4 region#year,+ lagged weather,ihs_tp_c10_numatten,.29580212,.28407902,.29775167,44.053436,16807,0,1
+20,3,1,4,2,fixed levels,full (contemp+lag),fe4 region#year,+ lagged weather,ihs_tp_c5_numpat,-.21520774,.32171273,.50353134,44.053436,16807,0,0
+20,3,1,4,2,fixed levels,full (contemp+lag),fe4 region#year,+ lagged weather,ihs_tp_c5_numatten,.23448046,.37053093,.52684933,44.053436,16807,0,1
+20,3,1,4,2,fixed levels,full (contemp+lag),fe4 region#year,+ lagged weather,ihs_tp_c9_numpat,-.92933273,.29001081,.0013530848,44.053436,16807,1,0
+20,3,1,4,2,fixed levels,full (contemp+lag),fe4 region#year,+ lagged weather,ihs_tp_c9_numatten,-.2080901,.2951383,.48077315,44.053436,16807,0,0
+21,3,2,1,1,fixed levels,no coal lag,fe1 published,baseline,ihs_tp_c10_numpat,-.71127659,.32021913,.02633618,35.788639,16903,1,0
+21,3,2,1,1,fixed levels,no coal lag,fe1 published,baseline,ihs_tp_c10_numatten,-.56836635,.33846608,.093104936,35.788639,16903,0,0
+21,3,2,1,1,fixed levels,no coal lag,fe1 published,baseline,ihs_tp_c5_numpat,-.82301623,.34892911,.018339472,35.788639,16903,1,0
+21,3,2,1,1,fixed levels,no coal lag,fe1 published,baseline,ihs_tp_c5_numatten,-.84633934,.3957895,.032487765,35.788639,16903,1,0
+21,3,2,1,1,fixed levels,no coal lag,fe1 published,baseline,ihs_tp_c9_numpat,-1.4282128,.38032255,.00017315669,35.788639,16903,1,0
+21,3,2,1,1,fixed levels,no coal lag,fe1 published,baseline,ihs_tp_c9_numatten,-1.0339265,.3792147,.0064011202,35.788639,16903,1,0
+22,3,2,1,2,fixed levels,no coal lag,fe1 published,+ lagged weather,ihs_tp_c10_numpat,-.72103024,.31643656,.022691252,33.179386,16807,1,0
+22,3,2,1,2,fixed levels,no coal lag,fe1 published,+ lagged weather,ihs_tp_c10_numatten,-.63372898,.3331669,.057153285,33.179386,16807,0,0
+22,3,2,1,2,fixed levels,no coal lag,fe1 published,+ lagged weather,ihs_tp_c5_numpat,-.84686136,.34901884,.015249204,33.179386,16807,1,0
+22,3,2,1,2,fixed levels,no coal lag,fe1 published,+ lagged weather,ihs_tp_c5_numatten,-.89634526,.39162481,.022091804,33.179386,16807,1,0
+22,3,2,1,2,fixed levels,no coal lag,fe1 published,+ lagged weather,ihs_tp_c9_numpat,-1.4490019,.38278034,.00015342094,33.179386,16807,1,0
+22,3,2,1,2,fixed levels,no coal lag,fe1 published,+ lagged weather,ihs_tp_c9_numatten,-1.1195533,.37980303,.0032012609,33.179386,16807,1,0
+23,3,2,4,1,fixed levels,no coal lag,fe4 region#year,baseline,ihs_tp_c10_numpat,-.4983013,.39143667,.20301583,29.503946,16903,0,0
+23,3,2,4,1,fixed levels,no coal lag,fe4 region#year,baseline,ihs_tp_c10_numatten,-.12561084,.40375215,.75571793,29.503946,16903,0,0
+23,3,2,4,1,fixed levels,no coal lag,fe4 region#year,baseline,ihs_tp_c5_numpat,-.68756711,.43166509,.11119937,29.503946,16903,0,0
+23,3,2,4,1,fixed levels,no coal lag,fe4 region#year,baseline,ihs_tp_c5_numatten,-.35426587,.49422783,.47349334,29.503946,16903,0,0
+23,3,2,4,1,fixed levels,no coal lag,fe4 region#year,baseline,ihs_tp_c9_numpat,-1.5242364,.42819825,.0003713475,29.503946,16903,1,0
+23,3,2,4,1,fixed levels,no coal lag,fe4 region#year,baseline,ihs_tp_c9_numatten,-.98954505,.43737143,.023667635,29.503946,16903,1,0
+24,3,2,4,2,fixed levels,no coal lag,fe4 region#year,+ lagged weather,ihs_tp_c10_numpat,-.6683656,.39164257,.087901942,26.265774,16807,0,0
+24,3,2,4,2,fixed levels,no coal lag,fe4 region#year,+ lagged weather,ihs_tp_c10_numatten,-.33024567,.40422863,.41394129,26.265774,16807,0,0
+24,3,2,4,2,fixed levels,no coal lag,fe4 region#year,+ lagged weather,ihs_tp_c5_numpat,-.84974569,.43394303,.050206967,26.265774,16807,0,0
+24,3,2,4,2,fixed levels,no coal lag,fe4 region#year,+ lagged weather,ihs_tp_c5_numatten,-.60098439,.49006951,.22007649,26.265774,16807,0,0
+24,3,2,4,2,fixed levels,no coal lag,fe4 region#year,+ lagged weather,ihs_tp_c9_numpat,-1.720423,.44591904,.00011424805,26.265774,16807,1,0
+24,3,2,4,2,fixed levels,no coal lag,fe4 region#year,+ lagged weather,ihs_tp_c9_numatten,-1.2501794,.44760767,.0052217655,26.265774,16807,1,0

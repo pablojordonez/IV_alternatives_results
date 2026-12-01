@@ -1,0 +1,21 @@
+iv_label,outcome,coef,se,pval,kpf,nobs,nexcl,sig05
+baseline (national flow),ihs_tp_c10_numpat,1.0197058,.32365686,.0016294848,37.821548,16903,23,1
+baseline (national flow),ihs_tp_c10_numatten,1.1820127,.37918097,.0018252895,37.821548,16903,23,1
+baseline (national flow),ihs_tp_c5_numpat,.90987253,.36664274,.013078213,37.821548,16903,23,1
+baseline (national flow),ihs_tp_c5_numatten,1.2592703,.44088861,.0042873193,37.821548,16903,23,1
+R1 hydro exp x reg flow,ihs_tp_c10_numpat,-.15589106,.35010856,.65612829,41.221722,16903,23,0
+R1 hydro exp x reg flow,ihs_tp_c10_numatten,-.28245437,.38982368,.46871614,41.221722,16903,23,0
+R1 hydro exp x reg flow,ihs_tp_c5_numpat,-.63812894,.40251118,.11288241,41.221722,16903,23,0
+R1 hydro exp x reg flow,ihs_tp_c5_numatten,-.73724371,.49262881,.13451035,41.221722,16903,23,0
+R2 fuel shares x reg flow,ihs_tp_c10_numpat,.39370623,.35224181,.26368839,13.74207,16903,23,0
+R2 fuel shares x reg flow,ihs_tp_c10_numatten,.31525394,.40744954,.43909335,13.74207,16903,23,0
+R2 fuel shares x reg flow,ihs_tp_c5_numpat,-.027346779,.40156224,.94570524,13.74207,16903,23,0
+R2 fuel shares x reg flow,ihs_tp_c5_numatten,-.15036695,.47872788,.75344741,13.74207,16903,23,0
+R3 region dum x reg flow,ihs_tp_c10_numpat,.25768399,.23807879,.27909812,44.028461,16903,23,0
+R3 region dum x reg flow,ihs_tp_c10_numatten,.24759947,.24462858,.31146896,44.028461,16903,23,0
+R3 region dum x reg flow,ihs_tp_c5_numpat,.16340803,.21711318,.45166638,44.028461,16903,23,0
+R3 region dum x reg flow,ihs_tp_c5_numatten,-.072931707,.27154839,.7882551,44.028461,16903,23,0
+R4 hydro + fuel x reg flow,ihs_tp_c10_numpat,.28660432,.25179967,.25502715,23.751141,16903,23,0
+R4 hydro + fuel x reg flow,ihs_tp_c10_numatten,.012658409,.27525154,.96331942,23.751141,16903,23,0
+R4 hydro + fuel x reg flow,ihs_tp_c5_numpat,.37589163,.31466159,.2322472,23.751141,16903,23,0
+R4 hydro + fuel x reg flow,ihs_tp_c5_numatten,.017728651,.3595497,.96067393,23.751141,16903,23,0

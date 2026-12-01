@@ -1,0 +1,541 @@
+spec_id,iv_set,xv_set,fe_set,min_days,iv_label,xv_label,fe_label,outcome,coef,se,pval,kpf,nobs,sig05,sig10,pos,strong_iv
+1,1,1,1,9,full (contemp+lag),baseline,muni mo yr mo#dep trend,ihs_tp_c10_numpat,1.0197058,.32365686,.0016294848,37.821548,16903,1,1,1,1
+1,1,1,1,9,full (contemp+lag),baseline,muni mo yr mo#dep trend,ihs_tp_c10_numatten,1.1820127,.37918097,.0018252895,37.821548,16903,1,1,1,1
+1,1,1,1,9,full (contemp+lag),baseline,muni mo yr mo#dep trend,ihs_tp_c5_numpat,.90987253,.36664274,.013078213,37.821548,16903,1,1,1,1
+1,1,1,1,9,full (contemp+lag),baseline,muni mo yr mo#dep trend,ihs_tp_c5_numatten,1.2592703,.44088861,.0042873193,37.821548,16903,1,1,1,1
+1,1,1,1,9,full (contemp+lag),baseline,muni mo yr mo#dep trend,ihs_tp_c9_numpat,.20948026,.28402337,.46079049,37.821548,16903,0,0,1,1
+1,1,1,1,9,full (contemp+lag),baseline,muni mo yr mo#dep trend,ihs_tp_c9_numatten,.59546512,.29726216,.045159582,37.821548,16903,1,1,1,1
+2,1,1,1,14,full (contemp+lag),baseline,muni mo yr mo#dep trend,ihs_tp_c10_numpat,1.0626948,.35856816,.0030394713,28.354347,14117,1,1,1,1
+2,1,1,1,14,full (contemp+lag),baseline,muni mo yr mo#dep trend,ihs_tp_c10_numatten,1.2308431,.41131699,.0027675352,28.354347,14117,1,1,1,1
+2,1,1,1,14,full (contemp+lag),baseline,muni mo yr mo#dep trend,ihs_tp_c5_numpat,.94015747,.44377872,.034130413,28.354347,14117,1,1,1,1
+2,1,1,1,14,full (contemp+lag),baseline,muni mo yr mo#dep trend,ihs_tp_c5_numatten,1.1993103,.51087767,.018897396,28.354347,14117,1,1,1,1
+2,1,1,1,14,full (contemp+lag),baseline,muni mo yr mo#dep trend,ihs_tp_c9_numpat,.18895854,.36132109,.6009981,28.354347,14117,0,0,1,1
+2,1,1,1,14,full (contemp+lag),baseline,muni mo yr mo#dep trend,ihs_tp_c9_numatten,.62128395,.38476291,.10637159,28.354347,14117,0,0,1,1
+3,1,1,1,19,full (contemp+lag),baseline,muni mo yr mo#dep trend,ihs_tp_c10_numpat,.96852988,.34010282,.0044028633,34.567673,13213,1,1,1,1
+3,1,1,1,19,full (contemp+lag),baseline,muni mo yr mo#dep trend,ihs_tp_c10_numatten,1.0770603,.38331908,.0049568103,34.567673,13213,1,1,1,1
+3,1,1,1,19,full (contemp+lag),baseline,muni mo yr mo#dep trend,ihs_tp_c5_numpat,.728392,.38359892,.05758585,34.567673,13213,0,1,1,1
+3,1,1,1,19,full (contemp+lag),baseline,muni mo yr mo#dep trend,ihs_tp_c5_numatten,.87750554,.43065026,.041587025,34.567673,13213,1,1,1,1
+3,1,1,1,19,full (contemp+lag),baseline,muni mo yr mo#dep trend,ihs_tp_c9_numpat,.048861835,.31941032,.87841791,34.567673,13213,0,0,1,1
+3,1,1,1,19,full (contemp+lag),baseline,muni mo yr mo#dep trend,ihs_tp_c9_numatten,.41636416,.31918159,.19207193,34.567673,13213,0,0,1,1
+4,1,1,2,9,full (contemp+lag),baseline,muni mo yr yr#dep,ihs_tp_c10_numpat,.83238626,.25313735,.0010080186,32.127262,16901,1,1,1,1
+4,1,1,2,9,full (contemp+lag),baseline,muni mo yr yr#dep,ihs_tp_c10_numatten,1.1551861,.28059641,.000038400991,32.127262,16901,1,1,1,1
+4,1,1,2,9,full (contemp+lag),baseline,muni mo yr yr#dep,ihs_tp_c5_numpat,.32698882,.29723266,.27128389,32.127262,16901,0,0,1,1
+4,1,1,2,9,full (contemp+lag),baseline,muni mo yr yr#dep,ihs_tp_c5_numatten,.74976873,.37013179,.042797536,32.127262,16901,1,1,1,1
+4,1,1,2,9,full (contemp+lag),baseline,muni mo yr yr#dep,ihs_tp_c9_numpat,.13039795,.24598372,.59603703,32.127262,16901,0,0,1,1
+4,1,1,2,9,full (contemp+lag),baseline,muni mo yr yr#dep,ihs_tp_c9_numatten,.75544119,.27962011,.0068992279,32.127262,16901,1,1,1,1
+5,1,1,2,14,full (contemp+lag),baseline,muni mo yr yr#dep,ihs_tp_c10_numpat,.75714386,.26536584,.0043280306,20.575809,14117,1,1,1,1
+5,1,1,2,14,full (contemp+lag),baseline,muni mo yr yr#dep,ihs_tp_c10_numatten,1.0161572,.30635965,.00091029762,20.575809,14117,1,1,1,1
+5,1,1,2,14,full (contemp+lag),baseline,muni mo yr yr#dep,ihs_tp_c5_numpat,.090381898,.34216398,.79166597,20.575809,14117,0,0,1,1
+5,1,1,2,14,full (contemp+lag),baseline,muni mo yr yr#dep,ihs_tp_c5_numatten,.4762966,.40382099,.23820925,20.575809,14117,0,0,1,1
+5,1,1,2,14,full (contemp+lag),baseline,muni mo yr yr#dep,ihs_tp_c9_numpat,.045244288,.26135671,.86256248,20.575809,14117,0,0,1,1
+5,1,1,2,14,full (contemp+lag),baseline,muni mo yr yr#dep,ihs_tp_c9_numatten,.63682383,.29217944,.029289775,20.575809,14117,1,1,1,1
+6,1,1,2,19,full (contemp+lag),baseline,muni mo yr yr#dep,ihs_tp_c10_numpat,.68098664,.29012892,.018915787,19.892366,13218,1,1,1,1
+6,1,1,2,19,full (contemp+lag),baseline,muni mo yr yr#dep,ihs_tp_c10_numatten,.77828538,.35515457,.028422929,19.892366,13218,1,1,1,1
+6,1,1,2,19,full (contemp+lag),baseline,muni mo yr yr#dep,ihs_tp_c5_numpat,-.11369234,.32152772,.72363836,19.892366,13218,0,0,0,1
+6,1,1,2,19,full (contemp+lag),baseline,muni mo yr yr#dep,ihs_tp_c5_numatten,-.097771339,.38930956,.8017056,19.892366,13218,0,0,0,1
+6,1,1,2,19,full (contemp+lag),baseline,muni mo yr yr#dep,ihs_tp_c9_numpat,-.012209472,.27395621,.96445227,19.892366,13218,0,0,0,1
+6,1,1,2,19,full (contemp+lag),baseline,muni mo yr yr#dep,ihs_tp_c9_numatten,.38475415,.29760924,.19607453,19.892366,13218,0,0,1,1
+7,1,2,1,9,full (contemp+lag),+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c10_numpat,1.0101459,.30972761,.0011086306,33.76487,16807,1,1,1,1
+7,1,2,1,9,full (contemp+lag),+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c10_numatten,1.1665102,.36533743,.0014081922,33.76487,16807,1,1,1,1
+7,1,2,1,9,full (contemp+lag),+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c5_numpat,.98962533,.35412675,.0051971828,33.76487,16807,1,1,1,1
+7,1,2,1,9,full (contemp+lag),+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c5_numatten,1.3826851,.43687865,.0015512673,33.76487,16807,1,1,1,1
+7,1,2,1,9,full (contemp+lag),+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c9_numpat,.27739251,.26936546,.30310398,33.76487,16807,0,0,1,1
+7,1,2,1,9,full (contemp+lag),+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c9_numatten,.64610797,.28392515,.022868294,33.76487,16807,1,1,1,1
+8,1,2,1,14,full (contemp+lag),+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c10_numpat,1.1087506,.36112067,.0021384025,25.171041,14061,1,1,1,1
+8,1,2,1,14,full (contemp+lag),+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c10_numatten,1.2538637,.41461074,.0024929584,25.171041,14061,1,1,1,1
+8,1,2,1,14,full (contemp+lag),+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c5_numpat,1.0874494,.44914117,.015470423,25.171041,14061,1,1,1,1
+8,1,2,1,14,full (contemp+lag),+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c5_numatten,1.3735263,.52348644,.0086953593,25.171041,14061,1,1,1,1
+8,1,2,1,14,full (contemp+lag),+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c9_numpat,.28279752,.3534559,.42365703,25.171041,14061,0,0,1,1
+8,1,2,1,14,full (contemp+lag),+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c9_numatten,.67254812,.37860024,.075665876,25.171041,14061,0,1,1,1
+9,1,2,1,19,full (contemp+lag),+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c10_numpat,.98085529,.33549923,.0034604289,31.914198,13161,1,1,1,1
+9,1,2,1,19,full (contemp+lag),+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c10_numatten,1.0716028,.38003573,.0048062243,31.914198,13161,1,1,1,1
+9,1,2,1,19,full (contemp+lag),+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c5_numpat,.81376785,.38371325,.03394109,31.914198,13161,1,1,1,1
+9,1,2,1,19,full (contemp+lag),+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c5_numatten,.98539209,.43624994,.023897151,31.914198,13161,1,1,1,1
+9,1,2,1,19,full (contemp+lag),+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c9_numpat,.094643399,.31369519,.76287699,31.914198,13161,0,0,1,1
+9,1,2,1,19,full (contemp+lag),+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c9_numatten,.43170527,.31833488,.17505603,31.914198,13161,0,0,1,1
+10,1,2,2,9,full (contemp+lag),+ lagged weather,muni mo yr yr#dep,ihs_tp_c10_numpat,.76505506,.23850754,.0013381192,36.595486,16805,1,1,1,1
+10,1,2,2,9,full (contemp+lag),+ lagged weather,muni mo yr yr#dep,ihs_tp_c10_numatten,1.0812281,.26322451,.000039974497,36.595486,16805,1,1,1,1
+10,1,2,2,9,full (contemp+lag),+ lagged weather,muni mo yr yr#dep,ihs_tp_c5_numpat,.47476158,.26895136,.077524766,36.595486,16805,0,1,1,1
+10,1,2,2,9,full (contemp+lag),+ lagged weather,muni mo yr yr#dep,ihs_tp_c5_numatten,.89861596,.33832234,.0079051573,36.595486,16805,1,1,1,1
+10,1,2,2,9,full (contemp+lag),+ lagged weather,muni mo yr yr#dep,ihs_tp_c9_numpat,.24685717,.22631189,.27536836,36.595486,16805,0,0,1,1
+10,1,2,2,9,full (contemp+lag),+ lagged weather,muni mo yr yr#dep,ihs_tp_c9_numatten,.82235456,.2646862,.0018905801,36.595486,16805,1,1,1,1
+11,1,2,2,14,full (contemp+lag),+ lagged weather,muni mo yr yr#dep,ihs_tp_c10_numpat,.69681108,.26057383,.0074921055,26.59506,14062,1,1,1,1
+11,1,2,2,14,full (contemp+lag),+ lagged weather,muni mo yr yr#dep,ihs_tp_c10_numatten,.93759543,.29573581,.0015223874,26.59506,14062,1,1,1,1
+11,1,2,2,14,full (contemp+lag),+ lagged weather,muni mo yr yr#dep,ihs_tp_c5_numpat,.23246633,.30643153,.44807747,26.59506,14062,0,0,1,1
+11,1,2,2,14,full (contemp+lag),+ lagged weather,muni mo yr yr#dep,ihs_tp_c5_numatten,.55500221,.36678615,.13024175,26.59506,14062,0,0,1,1
+11,1,2,2,14,full (contemp+lag),+ lagged weather,muni mo yr yr#dep,ihs_tp_c9_numpat,.17650151,.25269511,.48487946,26.59506,14062,0,0,1,1
+11,1,2,2,14,full (contemp+lag),+ lagged weather,muni mo yr yr#dep,ihs_tp_c9_numatten,.68774158,.28293762,.01506893,26.59506,14062,1,1,1,1
+12,1,2,2,19,full (contemp+lag),+ lagged weather,muni mo yr yr#dep,ihs_tp_c10_numpat,.60051471,.26504728,.023470443,26.339521,13166,1,1,1,1
+12,1,2,2,19,full (contemp+lag),+ lagged weather,muni mo yr yr#dep,ihs_tp_c10_numatten,.67288923,.31931421,.035092033,26.339521,13166,1,1,1,1
+12,1,2,2,19,full (contemp+lag),+ lagged weather,muni mo yr yr#dep,ihs_tp_c5_numpat,-.044015393,.29669094,.88206315,26.339521,13166,0,0,0,1
+12,1,2,2,19,full (contemp+lag),+ lagged weather,muni mo yr yr#dep,ihs_tp_c5_numatten,-.05274443,.35607949,.88224375,26.339521,13166,0,0,0,1
+12,1,2,2,19,full (contemp+lag),+ lagged weather,muni mo yr yr#dep,ihs_tp_c9_numpat,.05613599,.25314373,.82450432,26.339521,13166,0,0,1,1
+12,1,2,2,19,full (contemp+lag),+ lagged weather,muni mo yr yr#dep,ihs_tp_c9_numatten,.43826342,.2711263,.105996,26.339521,13166,0,0,1,1
+13,1,3,1,9,full (contemp+lag),parsimonious,muni mo yr mo#dep trend,ihs_tp_c10_numpat,1.0086401,.33290908,.0024473486,27.597559,16912,1,1,1,1
+13,1,3,1,9,full (contemp+lag),parsimonious,muni mo yr mo#dep trend,ihs_tp_c10_numatten,1.0752249,.38400707,.0051100519,27.597559,16912,1,1,1,1
+13,1,3,1,9,full (contemp+lag),parsimonious,muni mo yr mo#dep trend,ihs_tp_c5_numpat,.82257289,.36897299,.025790105,27.597559,16912,1,1,1,1
+13,1,3,1,9,full (contemp+lag),parsimonious,muni mo yr mo#dep trend,ihs_tp_c5_numatten,1.0546584,.42853585,.013852181,27.597559,16912,1,1,1,1
+13,1,3,1,9,full (contemp+lag),parsimonious,muni mo yr mo#dep trend,ihs_tp_c9_numpat,.26262027,.2953555,.37391353,27.597559,16912,0,0,1,1
+13,1,3,1,9,full (contemp+lag),parsimonious,muni mo yr mo#dep trend,ihs_tp_c9_numatten,.43741086,.30247134,.14814262,27.597559,16912,0,0,1,1
+14,1,3,1,14,full (contemp+lag),parsimonious,muni mo yr mo#dep trend,ihs_tp_c10_numpat,1.0160024,.35832483,.0045765047,21.710953,14124,1,1,1,1
+14,1,3,1,14,full (contemp+lag),parsimonious,muni mo yr mo#dep trend,ihs_tp_c10_numatten,1.0793524,.39598191,.006415328,21.710953,14124,1,1,1,1
+14,1,3,1,14,full (contemp+lag),parsimonious,muni mo yr mo#dep trend,ihs_tp_c5_numpat,.84930128,.42748752,.046952587,21.710953,14124,1,1,1,1
+14,1,3,1,14,full (contemp+lag),parsimonious,muni mo yr mo#dep trend,ihs_tp_c5_numatten,.99281877,.47899628,.038199592,21.710953,14124,1,1,1,1
+14,1,3,1,14,full (contemp+lag),parsimonious,muni mo yr mo#dep trend,ihs_tp_c9_numpat,.1627492,.35844898,.64980203,21.710953,14124,0,0,1,1
+14,1,3,1,14,full (contemp+lag),parsimonious,muni mo yr mo#dep trend,ihs_tp_c9_numatten,.4233968,.37589109,.26000404,21.710953,14124,0,0,1,1
+15,1,3,1,19,full (contemp+lag),parsimonious,muni mo yr mo#dep trend,ihs_tp_c10_numpat,.8781448,.33319202,.008400063,24.127148,13219,1,1,1,1
+15,1,3,1,19,full (contemp+lag),parsimonious,muni mo yr mo#dep trend,ihs_tp_c10_numatten,.94704211,.37011746,.010504591,24.127148,13219,1,1,1,1
+15,1,3,1,19,full (contemp+lag),parsimonious,muni mo yr mo#dep trend,ihs_tp_c5_numpat,.64512223,.37930268,.08897844,24.127148,13219,0,1,1,1
+15,1,3,1,19,full (contemp+lag),parsimonious,muni mo yr mo#dep trend,ihs_tp_c5_numatten,.70911652,.41645497,.088615835,24.127148,13219,0,1,1,1
+15,1,3,1,19,full (contemp+lag),parsimonious,muni mo yr mo#dep trend,ihs_tp_c9_numpat,.0020462729,.31968343,.99489284,24.127148,13219,0,0,1,1
+15,1,3,1,19,full (contemp+lag),parsimonious,muni mo yr mo#dep trend,ihs_tp_c9_numatten,.24713401,.31969327,.43950179,24.127148,13219,0,0,1,1
+16,1,3,2,9,full (contemp+lag),parsimonious,muni mo yr yr#dep,ihs_tp_c10_numpat,1.0742139,.27339521,.000085242704,23.687258,16910,1,1,1,1
+16,1,3,2,9,full (contemp+lag),parsimonious,muni mo yr yr#dep,ihs_tp_c10_numatten,1.1972027,.29427141,.000047344693,23.687258,16910,1,1,1,1
+16,1,3,2,9,full (contemp+lag),parsimonious,muni mo yr yr#dep,ihs_tp_c5_numpat,.56373435,.3068428,.066179067,23.687258,16910,0,1,1,1
+16,1,3,2,9,full (contemp+lag),parsimonious,muni mo yr yr#dep,ihs_tp_c5_numatten,.85245901,.37920368,.024574658,23.687258,16910,1,1,1,1
+16,1,3,2,9,full (contemp+lag),parsimonious,muni mo yr yr#dep,ihs_tp_c9_numpat,.40517232,.25813386,.11650334,23.687258,16910,0,0,1,1
+16,1,3,2,9,full (contemp+lag),parsimonious,muni mo yr yr#dep,ihs_tp_c9_numatten,.70312721,.28916803,.015034276,23.687258,16910,1,1,1,1
+17,1,3,2,14,full (contemp+lag),parsimonious,muni mo yr yr#dep,ihs_tp_c10_numpat,.92038411,.26942617,.0006352716,17.856384,14124,1,1,1,1
+17,1,3,2,14,full (contemp+lag),parsimonious,muni mo yr yr#dep,ihs_tp_c10_numatten,.98805779,.29739606,.00089258351,17.856384,14124,1,1,1,1
+17,1,3,2,14,full (contemp+lag),parsimonious,muni mo yr yr#dep,ihs_tp_c5_numpat,.2961424,.32258686,.35860646,17.856384,14124,0,0,1,1
+17,1,3,2,14,full (contemp+lag),parsimonious,muni mo yr yr#dep,ihs_tp_c5_numatten,.45353007,.37965721,.23225202,17.856384,14124,0,0,1,1
+17,1,3,2,14,full (contemp+lag),parsimonious,muni mo yr yr#dep,ihs_tp_c9_numpat,.28348008,.25857404,.27293846,17.856384,14124,0,0,1,1
+17,1,3,2,14,full (contemp+lag),parsimonious,muni mo yr yr#dep,ihs_tp_c9_numatten,.50086594,.27286875,.066423304,17.856384,14124,0,1,1,1
+18,1,3,2,19,full (contemp+lag),parsimonious,muni mo yr yr#dep,ihs_tp_c10_numpat,.84749144,.29856458,.0045318576,18.263176,13224,1,1,1,1
+18,1,3,2,19,full (contemp+lag),parsimonious,muni mo yr yr#dep,ihs_tp_c10_numatten,.91536885,.35827556,.010620927,18.263176,13224,1,1,1,1
+18,1,3,2,19,full (contemp+lag),parsimonious,muni mo yr yr#dep,ihs_tp_c5_numpat,.16997883,.30732045,.58019519,18.263176,13224,0,0,1,1
+18,1,3,2,19,full (contemp+lag),parsimonious,muni mo yr yr#dep,ihs_tp_c5_numatten,.072523631,.36153576,.8410123,18.263176,13224,0,0,1,1
+18,1,3,2,19,full (contemp+lag),parsimonious,muni mo yr yr#dep,ihs_tp_c9_numpat,.29022312,.27515873,.29154056,18.263176,13224,0,0,1,1
+18,1,3,2,19,full (contemp+lag),parsimonious,muni mo yr yr#dep,ihs_tp_c9_numatten,.45619121,.28729531,.11231291,18.263176,13224,0,0,1,1
+19,2,1,1,9,contemp only,baseline,muni mo yr mo#dep trend,ihs_tp_c10_numpat,1.2433174,.50274384,.013396035,15.679288,16903,1,1,1,1
+19,2,1,1,9,contemp only,baseline,muni mo yr mo#dep trend,ihs_tp_c10_numatten,1.5184524,.56967819,.0076883854,15.679288,16903,1,1,1,1
+19,2,1,1,9,contemp only,baseline,muni mo yr mo#dep trend,ihs_tp_c5_numpat,.7337299,.53891879,.17336044,15.679288,16903,0,0,1,1
+19,2,1,1,9,contemp only,baseline,muni mo yr mo#dep trend,ihs_tp_c5_numatten,1.2157042,.63610977,.055984706,15.679288,16903,0,1,1,1
+19,2,1,1,9,contemp only,baseline,muni mo yr mo#dep trend,ihs_tp_c9_numpat,-.089406796,.45841187,.84536481,15.679288,16903,0,0,0,1
+19,2,1,1,9,contemp only,baseline,muni mo yr mo#dep trend,ihs_tp_c9_numatten,.23947549,.46075177,.60323822,15.679288,16903,0,0,1,1
+20,2,1,1,14,contemp only,baseline,muni mo yr mo#dep trend,ihs_tp_c10_numpat,.98704892,.43138576,.022132348,13.128643,14117,1,1,1,1
+20,2,1,1,14,contemp only,baseline,muni mo yr mo#dep trend,ihs_tp_c10_numatten,1.1768883,.49241641,.016847149,13.128643,14117,1,1,1,1
+20,2,1,1,14,contemp only,baseline,muni mo yr mo#dep trend,ihs_tp_c5_numpat,.85870188,.5278464,.10377905,13.128643,14117,0,0,1,1
+20,2,1,1,14,contemp only,baseline,muni mo yr mo#dep trend,ihs_tp_c5_numatten,1.0884546,.59558445,.067618556,13.128643,14117,0,1,1,1
+20,2,1,1,14,contemp only,baseline,muni mo yr mo#dep trend,ihs_tp_c9_numpat,-.049689863,.4464452,.91137755,13.128643,14117,0,0,0,1
+20,2,1,1,14,contemp only,baseline,muni mo yr mo#dep trend,ihs_tp_c9_numatten,.31227058,.46372625,.50069654,13.128643,14117,0,0,1,1
+21,2,1,1,19,contemp only,baseline,muni mo yr mo#dep trend,ihs_tp_c10_numpat,.92728543,.38429397,.015823616,16.599945,13213,1,1,1,1
+21,2,1,1,19,contemp only,baseline,muni mo yr mo#dep trend,ihs_tp_c10_numatten,1.0959542,.42959332,.010737011,16.599945,13213,1,1,1,1
+21,2,1,1,19,contemp only,baseline,muni mo yr mo#dep trend,ihs_tp_c5_numpat,.70246428,.44912499,.11780041,16.599945,13213,0,0,1,1
+21,2,1,1,19,contemp only,baseline,muni mo yr mo#dep trend,ihs_tp_c5_numatten,.91015637,.49745488,.067305878,16.599945,13213,0,1,1,1
+21,2,1,1,19,contemp only,baseline,muni mo yr mo#dep trend,ihs_tp_c9_numpat,-.12166645,.38653177,.75294054,16.599945,13213,0,0,0,1
+21,2,1,1,19,contemp only,baseline,muni mo yr mo#dep trend,ihs_tp_c9_numatten,.27629495,.38185585,.46933702,16.599945,13213,0,0,1,1
+22,2,1,2,9,contemp only,baseline,muni mo yr yr#dep,ihs_tp_c10_numpat,.70146221,.51034349,.16928951,8.6284008,16901,0,0,1,0
+22,2,1,2,9,contemp only,baseline,muni mo yr yr#dep,ihs_tp_c10_numatten,1.3554877,.54010409,.012084104,8.6284008,16901,1,1,1,0
+22,2,1,2,9,contemp only,baseline,muni mo yr yr#dep,ihs_tp_c5_numpat,-.79234588,.6684767,.23589858,8.6284008,16901,0,0,0,0
+22,2,1,2,9,contemp only,baseline,muni mo yr yr#dep,ihs_tp_c5_numatten,.19378988,.71099538,.7851904,8.6284008,16901,0,0,1,0
+22,2,1,2,9,contemp only,baseline,muni mo yr yr#dep,ihs_tp_c9_numpat,-.75013536,.62570941,.23058404,8.6284008,16901,0,0,0,0
+22,2,1,2,9,contemp only,baseline,muni mo yr yr#dep,ihs_tp_c9_numatten,-.070666447,.60553783,.90709758,8.6284008,16901,0,0,0,0
+23,2,1,2,14,contemp only,baseline,muni mo yr yr#dep,ihs_tp_c10_numpat,.35545766,.4779413,.45704189,7.0025139,14117,0,0,1,0
+23,2,1,2,14,contemp only,baseline,muni mo yr yr#dep,ihs_tp_c10_numatten,.83361495,.52840078,.11465324,7.0025139,14117,0,0,1,0
+23,2,1,2,14,contemp only,baseline,muni mo yr yr#dep,ihs_tp_c5_numpat,-.80731618,.6515168,.2152961,7.0025139,14117,0,0,0,0
+23,2,1,2,14,contemp only,baseline,muni mo yr yr#dep,ihs_tp_c5_numatten,-.078473575,.67374188,.90727669,7.0025139,14117,0,0,0,0
+23,2,1,2,14,contemp only,baseline,muni mo yr yr#dep,ihs_tp_c9_numpat,-.85720032,.55726677,.12399421,7.0025139,14117,0,0,0,0
+23,2,1,2,14,contemp only,baseline,muni mo yr yr#dep,ihs_tp_c9_numatten,-.32542235,.54939878,.55363333,7.0025139,14117,0,0,0,0
+24,2,1,2,19,contemp only,baseline,muni mo yr yr#dep,ihs_tp_c10_numpat,.21478304,.56941241,.70602411,5.6131854,13218,0,0,1,0
+24,2,1,2,19,contemp only,baseline,muni mo yr yr#dep,ihs_tp_c10_numatten,.53864008,.61360753,.38003865,5.6131854,13218,0,0,1,0
+24,2,1,2,19,contemp only,baseline,muni mo yr yr#dep,ihs_tp_c5_numpat,-1.3686614,.82157451,.095733233,5.6131854,13218,0,1,0,0
+24,2,1,2,19,contemp only,baseline,muni mo yr yr#dep,ihs_tp_c5_numatten,-.79338658,.83306152,.34090707,5.6131854,13218,0,0,0,0
+24,2,1,2,19,contemp only,baseline,muni mo yr yr#dep,ihs_tp_c9_numpat,-1.2940295,.66147399,.050431978,5.6131854,13218,0,1,0,0
+24,2,1,2,19,contemp only,baseline,muni mo yr yr#dep,ihs_tp_c9_numatten,-.72849089,.64774311,.26073304,5.6131854,13218,0,0,0,0
+25,2,2,1,9,contemp only,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c10_numpat,1.3019096,.47754079,.0064052786,17.08304,16807,1,1,1,1
+25,2,2,1,9,contemp only,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c10_numatten,1.4912508,.5377695,.0055537047,17.08304,16807,1,1,1,1
+25,2,2,1,9,contemp only,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c5_numpat,.90464246,.51433879,.078603759,17.08304,16807,0,1,1,1
+25,2,2,1,9,contemp only,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c5_numatten,1.4016871,.61750519,.023212457,17.08304,16807,1,1,1,1
+25,2,2,1,9,contemp only,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c9_numpat,.070349477,.42848787,.86958879,17.08304,16807,0,0,1,1
+25,2,2,1,9,contemp only,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c9_numatten,.33023304,.4373582,.45021111,17.08304,16807,0,0,1,1
+26,2,2,1,14,contemp only,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c10_numpat,1.0970753,.42214319,.009354406,14.541711,14061,1,1,1,1
+26,2,2,1,14,contemp only,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c10_numatten,1.2562261,.48365402,.0093942061,14.541711,14061,1,1,1,1
+26,2,2,1,14,contemp only,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c5_numpat,1.0697809,.52052313,.039859377,14.541711,14061,1,1,1,1
+26,2,2,1,14,contemp only,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c5_numatten,1.3521947,.59629172,.02334914,14.541711,14061,1,1,1,1
+26,2,2,1,14,contemp only,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c9_numpat,.12320302,.42509457,.77195013,14.541711,14061,0,0,1,1
+26,2,2,1,14,contemp only,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c9_numatten,.46452269,.44553828,.29712895,14.541711,14061,0,0,1,1
+27,2,2,1,19,contemp only,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c10_numpat,1.0300306,.37886465,.0065533104,18.91135,13161,1,1,1,1
+27,2,2,1,19,contemp only,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c10_numatten,1.1726406,.42768201,.0061093937,18.91135,13161,1,1,1,1
+27,2,2,1,19,contemp only,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c5_numpat,.90206409,.44744533,.043796636,18.91135,13161,1,1,1,1
+27,2,2,1,19,contemp only,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c5_numatten,1.1530948,.50470126,.022329979,18.91135,13161,1,1,1,1
+27,2,2,1,19,contemp only,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c9_numpat,.045555498,.37155393,.90241748,18.91135,13161,0,0,1,1
+27,2,2,1,19,contemp only,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c9_numatten,.41385573,.37683639,.27210093,18.91135,13161,0,0,1,1
+28,2,2,2,9,contemp only,+ lagged weather,muni mo yr yr#dep,ihs_tp_c10_numpat,.76588684,.47335503,.10566331,10.235297,16805,0,0,1,1
+28,2,2,2,9,contemp only,+ lagged weather,muni mo yr yr#dep,ihs_tp_c10_numatten,1.3237588,.49714822,.0077515403,10.235297,16805,1,1,1,1
+28,2,2,2,9,contemp only,+ lagged weather,muni mo yr yr#dep,ihs_tp_c5_numpat,-.44453087,.57745308,.44141084,10.235297,16805,0,0,0,1
+28,2,2,2,9,contemp only,+ lagged weather,muni mo yr yr#dep,ihs_tp_c5_numatten,.47738957,.64103055,.45643979,10.235297,16805,0,0,1,1
+28,2,2,2,9,contemp only,+ lagged weather,muni mo yr yr#dep,ihs_tp_c9_numpat,-.48110595,.559829,.39013076,10.235297,16805,0,0,0,1
+28,2,2,2,9,contemp only,+ lagged weather,muni mo yr yr#dep,ihs_tp_c9_numatten,.054258224,.56155038,.92302644,10.235297,16805,0,0,1,1
+29,2,2,2,14,contemp only,+ lagged weather,muni mo yr yr#dep,ihs_tp_c10_numpat,.51023126,.45013297,.25699916,8.3784943,14062,0,0,1,0
+29,2,2,2,14,contemp only,+ lagged weather,muni mo yr yr#dep,ihs_tp_c10_numatten,.91282713,.49307692,.064128213,8.3784943,14062,0,1,1,0
+29,2,2,2,14,contemp only,+ lagged weather,muni mo yr yr#dep,ihs_tp_c5_numpat,-.38386974,.56277251,.49517283,8.3784943,14062,0,0,0,0
+29,2,2,2,14,contemp only,+ lagged weather,muni mo yr yr#dep,ihs_tp_c5_numatten,.29374099,.6050598,.6273399,8.3784943,14062,0,0,1,0
+29,2,2,2,14,contemp only,+ lagged weather,muni mo yr yr#dep,ihs_tp_c9_numpat,-.50126964,.49699074,.31316188,8.3784943,14062,0,0,0,0
+29,2,2,2,14,contemp only,+ lagged weather,muni mo yr yr#dep,ihs_tp_c9_numatten,-.093015544,.50612146,.85418522,8.3784943,14062,0,0,0,0
+30,2,2,2,19,contemp only,+ lagged weather,muni mo yr yr#dep,ihs_tp_c10_numpat,.43004584,.53631133,.42263475,6.7479024,13166,0,0,1,0
+30,2,2,2,19,contemp only,+ lagged weather,muni mo yr yr#dep,ihs_tp_c10_numatten,.6526044,.57184774,.25377816,6.7479024,13166,0,0,1,0
+30,2,2,2,19,contemp only,+ lagged weather,muni mo yr yr#dep,ihs_tp_c5_numpat,-.83932799,.70132697,.23139572,6.7479024,13166,0,0,0,0
+30,2,2,2,19,contemp only,+ lagged weather,muni mo yr yr#dep,ihs_tp_c5_numatten,-.29962263,.73907709,.68518275,6.7479024,13166,0,0,0,0
+30,2,2,2,19,contemp only,+ lagged weather,muni mo yr yr#dep,ihs_tp_c9_numpat,-.86953229,.58275908,.13567409,6.7479024,13166,0,0,0,0
+30,2,2,2,19,contemp only,+ lagged weather,muni mo yr yr#dep,ihs_tp_c9_numatten,-.44444981,.59217131,.45292795,6.7479024,13166,0,0,0,0
+31,2,3,1,9,contemp only,parsimonious,muni mo yr mo#dep trend,ihs_tp_c10_numpat,.99247694,.47996989,.03865977,16.467632,16912,1,1,1,1
+31,2,3,1,9,contemp only,parsimonious,muni mo yr mo#dep trend,ihs_tp_c10_numatten,1.1844,.5405795,.028453087,16.467632,16912,1,1,1,1
+31,2,3,1,9,contemp only,parsimonious,muni mo yr mo#dep trend,ihs_tp_c5_numpat,.55583274,.5160464,.28143626,16.467632,16912,0,0,1,1
+31,2,3,1,9,contemp only,parsimonious,muni mo yr mo#dep trend,ihs_tp_c5_numatten,.95404822,.59659666,.10978702,16.467632,16912,0,0,1,1
+31,2,3,1,9,contemp only,parsimonious,muni mo yr mo#dep trend,ihs_tp_c9_numpat,-.090467438,.45179877,.84129417,16.467632,16912,0,0,0,1
+31,2,3,1,9,contemp only,parsimonious,muni mo yr mo#dep trend,ihs_tp_c9_numatten,.00017405895,.4580968,.99969685,16.467632,16912,0,0,1,1
+32,2,3,1,14,contemp only,parsimonious,muni mo yr mo#dep trend,ihs_tp_c10_numpat,.77471864,.42855132,.070643596,13.972232,14124,0,1,1,1
+32,2,3,1,14,contemp only,parsimonious,muni mo yr mo#dep trend,ihs_tp_c10_numatten,.8781662,.47442412,.064167373,13.972232,14124,0,1,1,1
+32,2,3,1,14,contemp only,parsimonious,muni mo yr mo#dep trend,ihs_tp_c5_numpat,.68221927,.50564498,.17727078,13.972232,14124,0,0,1,1
+32,2,3,1,14,contemp only,parsimonious,muni mo yr mo#dep trend,ihs_tp_c5_numatten,.828421,.56065494,.13951619,13.972232,14124,0,0,1,1
+32,2,3,1,14,contemp only,parsimonious,muni mo yr mo#dep trend,ihs_tp_c9_numpat,-.1779017,.45202306,.69390023,13.972232,14124,0,0,0,1
+32,2,3,1,14,contemp only,parsimonious,muni mo yr mo#dep trend,ihs_tp_c9_numatten,-.01242782,.46733388,.97878432,13.972232,14124,0,0,0,1
+33,2,3,1,19,contemp only,parsimonious,muni mo yr mo#dep trend,ihs_tp_c10_numpat,.72929329,.38414016,.057629149,16.097866,13219,0,1,1,1
+33,2,3,1,19,contemp only,parsimonious,muni mo yr mo#dep trend,ihs_tp_c10_numatten,.83226472,.42186415,.048515346,16.097866,13219,1,1,1,1
+33,2,3,1,19,contemp only,parsimonious,muni mo yr mo#dep trend,ihs_tp_c5_numpat,.5771324,.45215642,.2018142,16.097866,13219,0,0,1,1
+33,2,3,1,19,contemp only,parsimonious,muni mo yr mo#dep trend,ihs_tp_c5_numatten,.68833286,.48865098,.15894191,16.097866,13219,0,0,1,1
+33,2,3,1,19,contemp only,parsimonious,muni mo yr mo#dep trend,ihs_tp_c9_numpat,-.23329718,.40370587,.56333905,16.097866,13219,0,0,0,1
+33,2,3,1,19,contemp only,parsimonious,muni mo yr mo#dep trend,ihs_tp_c9_numatten,-.015269887,.40186876,.96968991,16.097866,13219,0,0,0,1
+34,2,3,2,9,contemp only,parsimonious,muni mo yr yr#dep,ihs_tp_c10_numpat,.90021789,.56719363,.11248004,7.7715936,16910,0,0,1,0
+34,2,3,2,9,contemp only,parsimonious,muni mo yr yr#dep,ihs_tp_c10_numatten,1.2999868,.59692937,.029421674,7.7715936,16910,1,1,1,0
+34,2,3,2,9,contemp only,parsimonious,muni mo yr yr#dep,ihs_tp_c5_numpat,-.45460701,.63766313,.47589117,7.7715936,16910,0,0,0,0
+34,2,3,2,9,contemp only,parsimonious,muni mo yr yr#dep,ihs_tp_c5_numatten,.36175504,.70430642,.6075086,7.7715936,16910,0,0,1,0
+34,2,3,2,9,contemp only,parsimonious,muni mo yr yr#dep,ihs_tp_c9_numpat,-.36581337,.63582075,.56506109,7.7715936,16910,0,0,0,0
+34,2,3,2,9,contemp only,parsimonious,muni mo yr yr#dep,ihs_tp_c9_numatten,-.19144486,.66261232,.77263921,7.7715936,16910,0,0,0,0
+35,2,3,2,14,contemp only,parsimonious,muni mo yr yr#dep,ihs_tp_c10_numpat,.24184947,.49364385,.62418556,6.9073071,14124,0,0,1,0
+35,2,3,2,14,contemp only,parsimonious,muni mo yr yr#dep,ihs_tp_c10_numatten,.50150371,.52965838,.34371841,6.9073071,14124,0,0,1,0
+35,2,3,2,14,contemp only,parsimonious,muni mo yr yr#dep,ihs_tp_c5_numpat,-.67415249,.62679607,.28212714,6.9073071,14124,0,0,0,0
+35,2,3,2,14,contemp only,parsimonious,muni mo yr yr#dep,ihs_tp_c5_numatten,-.24578881,.67131811,.71426904,6.9073071,14124,0,0,0,0
+35,2,3,2,14,contemp only,parsimonious,muni mo yr yr#dep,ihs_tp_c9_numpat,-.77607435,.56311941,.1681508,6.9073071,14124,0,0,0,0
+35,2,3,2,14,contemp only,parsimonious,muni mo yr yr#dep,ihs_tp_c9_numatten,-.7931667,.60694087,.19127145,6.9073071,14124,0,0,0,0
+36,2,3,2,19,contemp only,parsimonious,muni mo yr yr#dep,ihs_tp_c10_numpat,.12988412,.63957828,.83907425,5.3258524,13224,0,0,1,0
+36,2,3,2,19,contemp only,parsimonious,muni mo yr yr#dep,ihs_tp_c10_numatten,.21578993,.68216169,.75175011,5.3258524,13224,0,0,1,0
+36,2,3,2,19,contemp only,parsimonious,muni mo yr yr#dep,ihs_tp_c5_numpat,-1.061852,.81804705,.19427602,5.3258524,13224,0,0,0,0
+36,2,3,2,19,contemp only,parsimonious,muni mo yr yr#dep,ihs_tp_c5_numatten,-.90597034,.89030492,.3088702,5.3258524,13224,0,0,0,0
+36,2,3,2,19,contemp only,parsimonious,muni mo yr yr#dep,ihs_tp_c9_numpat,-1.1611027,.70389938,.099039249,5.3258524,13224,0,1,0,0
+36,2,3,2,19,contemp only,parsimonious,muni mo yr yr#dep,ihs_tp_c9_numatten,-1.2370374,.76305157,.10498086,5.3258524,13224,0,0,0,0
+37,3,1,1,9,no coal lag,baseline,muni mo yr mo#dep trend,ihs_tp_c10_numpat,.93097371,.34819558,.0075017465,39.643768,16903,1,1,1,1
+37,3,1,1,9,no coal lag,baseline,muni mo yr mo#dep trend,ihs_tp_c10_numatten,1.0573589,.40707675,.009392052,39.643768,16903,1,1,1,1
+37,3,1,1,9,no coal lag,baseline,muni mo yr mo#dep trend,ihs_tp_c5_numpat,.83987468,.38496211,.029131137,39.643768,16903,1,1,1,1
+37,3,1,1,9,no coal lag,baseline,muni mo yr mo#dep trend,ihs_tp_c5_numatten,1.1392313,.45768613,.012806316,39.643768,16903,1,1,1,1
+37,3,1,1,9,no coal lag,baseline,muni mo yr mo#dep trend,ihs_tp_c9_numpat,.14646018,.30898088,.63549244,39.643768,16903,0,0,1,1
+37,3,1,1,9,no coal lag,baseline,muni mo yr mo#dep trend,ihs_tp_c9_numatten,.43293637,.31697631,.17199172,39.643768,16903,0,0,1,1
+38,3,1,1,14,no coal lag,baseline,muni mo yr mo#dep trend,ihs_tp_c10_numpat,1.0165273,.37242359,.0063431966,32.041473,14117,1,1,1,1
+38,3,1,1,14,no coal lag,baseline,muni mo yr mo#dep trend,ihs_tp_c10_numatten,1.1397345,.42389899,.007173223,32.041473,14117,1,1,1,1
+38,3,1,1,14,no coal lag,baseline,muni mo yr mo#dep trend,ihs_tp_c5_numpat,.89483917,.45169356,.047582787,32.041473,14117,1,1,1,1
+38,3,1,1,14,no coal lag,baseline,muni mo yr mo#dep trend,ihs_tp_c5_numatten,1.1029302,.51522511,.032300144,32.041473,14117,1,1,1,1
+38,3,1,1,14,no coal lag,baseline,muni mo yr mo#dep trend,ihs_tp_c9_numpat,.12984352,.37416947,.72857785,32.041473,14117,0,0,1,1
+38,3,1,1,14,no coal lag,baseline,muni mo yr mo#dep trend,ihs_tp_c9_numatten,.48108715,.39190814,.21961562,32.041473,14117,0,0,1,1
+39,3,1,1,19,no coal lag,baseline,muni mo yr mo#dep trend,ihs_tp_c10_numpat,.98114878,.33853495,.0037528721,40.496883,13213,1,1,1,1
+39,3,1,1,19,no coal lag,baseline,muni mo yr mo#dep trend,ihs_tp_c10_numatten,1.0959153,.38212419,.0041313311,40.496883,13213,1,1,1,1
+39,3,1,1,19,no coal lag,baseline,muni mo yr mo#dep trend,ihs_tp_c5_numpat,.73950809,.38325614,.053663831,40.496883,13213,0,1,1,1
+39,3,1,1,19,no coal lag,baseline,muni mo yr mo#dep trend,ihs_tp_c5_numatten,.89673102,.43065047,.037317723,40.496883,13213,1,1,1,1
+39,3,1,1,19,no coal lag,baseline,muni mo yr mo#dep trend,ihs_tp_c9_numpat,.060911302,.3173829,.84780693,40.496883,13213,0,0,1,1
+39,3,1,1,19,no coal lag,baseline,muni mo yr mo#dep trend,ihs_tp_c9_numatten,.44247976,.31776577,.16377969,40.496883,13213,0,0,1,1
+40,3,1,2,9,no coal lag,baseline,muni mo yr yr#dep,ihs_tp_c10_numpat,.57535666,.31811672,.070507906,21.561958,16901,0,1,1,1
+40,3,1,2,9,no coal lag,baseline,muni mo yr yr#dep,ihs_tp_c10_numatten,.93766105,.35232043,.0077819424,21.561958,16901,1,1,1,1
+40,3,1,2,9,no coal lag,baseline,muni mo yr yr#dep,ihs_tp_c5_numpat,-.12208962,.3736189,.74383748,21.561958,16901,0,0,0,1
+40,3,1,2,9,no coal lag,baseline,muni mo yr yr#dep,ihs_tp_c5_numatten,.36019608,.45123649,.42472985,21.561958,16901,0,0,1,1
+40,3,1,2,9,no coal lag,baseline,muni mo yr yr#dep,ihs_tp_c9_numpat,-.34143648,.32898507,.29934084,21.561958,16901,0,0,0,1
+40,3,1,2,9,no coal lag,baseline,muni mo yr yr#dep,ihs_tp_c9_numatten,.1360465,.33458588,.68429327,21.561958,16901,0,0,1,1
+41,3,1,2,14,no coal lag,baseline,muni mo yr yr#dep,ihs_tp_c10_numpat,.59561813,.31840566,.061396837,18.113211,14117,0,1,1,1
+41,3,1,2,14,no coal lag,baseline,muni mo yr yr#dep,ihs_tp_c10_numatten,.83619666,.36960924,.023673914,18.113211,14117,1,1,1,1
+41,3,1,2,14,no coal lag,baseline,muni mo yr yr#dep,ihs_tp_c5_numpat,-.21071494,.38861185,.58766371,18.113211,14117,0,0,0,1
+41,3,1,2,14,no coal lag,baseline,muni mo yr yr#dep,ihs_tp_c5_numatten,.15171374,.45491371,.73875684,18.113211,14117,0,0,1,1
+41,3,1,2,14,no coal lag,baseline,muni mo yr yr#dep,ihs_tp_c9_numpat,-.2723231,.32596582,.40347308,18.113211,14117,0,0,0,1
+41,3,1,2,14,no coal lag,baseline,muni mo yr yr#dep,ihs_tp_c9_numatten,.15303391,.34076479,.65336704,18.113211,14117,0,0,1,1
+42,3,1,2,19,no coal lag,baseline,muni mo yr yr#dep,ihs_tp_c10_numpat,.59863764,.30869856,.052473292,19.427515,13218,0,1,1,1
+42,3,1,2,19,no coal lag,baseline,muni mo yr yr#dep,ihs_tp_c10_numatten,.68678248,.37872759,.069771022,19.427515,13218,0,1,1,1
+42,3,1,2,19,no coal lag,baseline,muni mo yr yr#dep,ihs_tp_c5_numpat,-.23188843,.33216652,.48510906,19.427515,13218,0,0,0,1
+42,3,1,2,19,no coal lag,baseline,muni mo yr yr#dep,ihs_tp_c5_numatten,-.2252008,.40671137,.57977623,19.427515,13218,0,0,0,1
+42,3,1,2,19,no coal lag,baseline,muni mo yr yr#dep,ihs_tp_c9_numpat,-.14943643,.29351667,.6106652,19.427515,13218,0,0,0,1
+42,3,1,2,19,no coal lag,baseline,muni mo yr yr#dep,ihs_tp_c9_numatten,.14706288,.31376684,.63928324,19.427515,13218,0,0,1,1
+43,3,2,1,9,no coal lag,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c10_numpat,.8895148,.32752687,.0066105267,36.049152,16807,1,1,1,1
+43,3,2,1,9,no coal lag,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c10_numatten,.99055791,.38431868,.0099535491,36.049152,16807,1,1,1,1
+43,3,2,1,9,no coal lag,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c5_numpat,.86903292,.3657186,.017490374,36.049152,16807,1,1,1,1
+43,3,2,1,9,no coal lag,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c5_numatten,1.191077,.44270164,.0071350704,36.049152,16807,1,1,1,1
+43,3,2,1,9,no coal lag,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c9_numpat,.15703194,.28841218,.58611768,36.049152,16807,0,0,1,1
+43,3,2,1,9,no coal lag,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c9_numatten,.425751,.29640234,.15088981,36.049152,16807,0,0,1,1
+44,3,2,1,14,no coal lag,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c10_numpat,1.0803986,.36344421,.0029522469,28.854973,14061,1,1,1,1
+44,3,2,1,14,no coal lag,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c10_numatten,1.2047657,.41613513,.0037900051,28.854973,14061,1,1,1,1
+44,3,2,1,14,no coal lag,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c5_numpat,1.0518662,.44921136,.0192021,28.854973,14061,1,1,1,1
+44,3,2,1,14,no coal lag,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c5_numatten,1.3141772,.52130616,.011704462,28.854973,14061,1,1,1,1
+44,3,2,1,14,no coal lag,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c9_numpat,.24662456,.35597771,.48842943,28.854973,14061,0,0,1,1
+44,3,2,1,14,no coal lag,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c9_numatten,.60672295,.37840316,.10885143,28.854973,14061,0,0,1,1
+45,3,2,1,19,no coal lag,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c10_numpat,1.0312988,.33366394,.0019959728,37.297848,13161,1,1,1,1
+45,3,2,1,19,no coal lag,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c10_numatten,1.1469594,.37985891,.0025324645,37.297848,13161,1,1,1,1
+45,3,2,1,19,no coal lag,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c5_numpat,.87328833,.38503712,.023325389,37.297848,13161,1,1,1,1
+45,3,2,1,19,no coal lag,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c5_numatten,1.0765755,.4400259,.014420331,37.297848,13161,1,1,1,1
+45,3,2,1,19,no coal lag,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c9_numpat,.15109777,.30968252,.62561226,37.297848,13161,0,0,1,1
+45,3,2,1,19,no coal lag,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c9_numatten,.52993274,.31723827,.094829075,37.297848,13161,0,1,1,1
+46,3,2,2,9,no coal lag,+ lagged weather,muni mo yr yr#dep,ihs_tp_c10_numpat,.41827691,.29126951,.15098877,30.010998,16805,0,0,1,1
+46,3,2,2,9,no coal lag,+ lagged weather,muni mo yr yr#dep,ihs_tp_c10_numatten,.68445414,.30682591,.025697215,30.010998,16805,1,1,1,1
+46,3,2,2,9,no coal lag,+ lagged weather,muni mo yr yr#dep,ihs_tp_c5_numpat,-.077833638,.32123831,.80855352,30.010998,16805,0,0,0,1
+46,3,2,2,9,no coal lag,+ lagged weather,muni mo yr yr#dep,ihs_tp_c5_numatten,.28264582,.38609713,.46413264,30.010998,16805,0,0,1,1
+46,3,2,2,9,no coal lag,+ lagged weather,muni mo yr yr#dep,ihs_tp_c9_numpat,-.31052098,.28605559,.27768847,30.010998,16805,0,0,0,1
+46,3,2,2,9,no coal lag,+ lagged weather,muni mo yr yr#dep,ihs_tp_c9_numatten,.075460836,.29509196,.79816723,30.010998,16805,0,0,1,1
+47,3,2,2,14,no coal lag,+ lagged weather,muni mo yr yr#dep,ihs_tp_c10_numpat,.50056159,.2936945,.088313587,25.478209,14062,0,1,1,1
+47,3,2,2,14,no coal lag,+ lagged weather,muni mo yr yr#dep,ihs_tp_c10_numatten,.6663155,.32403296,.039751664,25.478209,14062,1,1,1,1
+47,3,2,2,14,no coal lag,+ lagged weather,muni mo yr yr#dep,ihs_tp_c5_numpat,-.11446139,.33358744,.73150623,25.478209,14062,0,0,0,1
+47,3,2,2,14,no coal lag,+ lagged weather,muni mo yr yr#dep,ihs_tp_c5_numatten,.1164206,.39222592,.76660377,25.478209,14062,0,0,1,1
+47,3,2,2,14,no coal lag,+ lagged weather,muni mo yr yr#dep,ihs_tp_c9_numpat,-.14243008,.29045799,.62387651,25.478209,14062,0,0,0,1
+47,3,2,2,14,no coal lag,+ lagged weather,muni mo yr yr#dep,ihs_tp_c9_numatten,.20547195,.30385584,.49890399,25.478209,14062,0,0,1,1
+48,3,2,2,19,no coal lag,+ lagged weather,muni mo yr yr#dep,ihs_tp_c10_numpat,.48712036,.28104478,.083051577,25.189905,13166,0,1,1,1
+48,3,2,2,19,no coal lag,+ lagged weather,muni mo yr yr#dep,ihs_tp_c10_numatten,.50927812,.33344251,.12667795,25.189905,13166,0,0,1,1
+48,3,2,2,19,no coal lag,+ lagged weather,muni mo yr yr#dep,ihs_tp_c5_numpat,-.24460226,.31052801,.43087342,25.189905,13166,0,0,0,1
+48,3,2,2,19,no coal lag,+ lagged weather,muni mo yr yr#dep,ihs_tp_c5_numatten,-.30617416,.37304583,.41179359,25.189905,13166,0,0,0,1
+48,3,2,2,19,no coal lag,+ lagged weather,muni mo yr yr#dep,ihs_tp_c9_numpat,-.135915,.27092794,.61590338,25.189905,13166,0,0,0,1
+48,3,2,2,19,no coal lag,+ lagged weather,muni mo yr yr#dep,ihs_tp_c9_numatten,.13280235,.28233996,.6380955,25.189905,13166,0,0,1,1
+49,3,3,1,9,no coal lag,parsimonious,muni mo yr mo#dep trend,ihs_tp_c10_numpat,.84355527,.35347104,.017010048,31.005104,16912,1,1,1,1
+49,3,3,1,9,no coal lag,parsimonious,muni mo yr mo#dep trend,ihs_tp_c10_numatten,.90836388,.40703043,.025635762,31.005104,16912,1,1,1,1
+49,3,3,1,9,no coal lag,parsimonious,muni mo yr mo#dep trend,ihs_tp_c5_numpat,.71285838,.38155898,.061723284,31.005104,16912,0,1,1,1
+49,3,3,1,9,no coal lag,parsimonious,muni mo yr mo#dep trend,ihs_tp_c5_numatten,.93018448,.44097131,.034910154,31.005104,16912,1,1,1,1
+49,3,3,1,9,no coal lag,parsimonious,muni mo yr mo#dep trend,ihs_tp_c9_numpat,.16764194,.3151108,.59471941,31.005104,16912,0,0,1,1
+49,3,3,1,9,no coal lag,parsimonious,muni mo yr mo#dep trend,ihs_tp_c9_numatten,.27386981,.31967667,.39160582,31.005104,16912,0,0,1,1
+50,3,3,1,14,no coal lag,parsimonious,muni mo yr mo#dep trend,ihs_tp_c10_numpat,.88859296,.37080741,.016558219,25.152908,14124,1,1,1,1
+50,3,3,1,14,no coal lag,parsimonious,muni mo yr mo#dep trend,ihs_tp_c10_numatten,.92910439,.40787211,.022730716,25.152908,14124,1,1,1,1
+50,3,3,1,14,no coal lag,parsimonious,muni mo yr mo#dep trend,ihs_tp_c5_numpat,.75328052,.43130562,.080722012,25.152908,14124,0,1,1,1
+50,3,3,1,14,no coal lag,parsimonious,muni mo yr mo#dep trend,ihs_tp_c5_numatten,.86924821,.48147836,.071016267,25.152908,14124,0,1,1,1
+50,3,3,1,14,no coal lag,parsimonious,muni mo yr mo#dep trend,ihs_tp_c9_numpat,.05510122,.37312356,.88259888,25.152908,14124,0,0,1,1
+50,3,3,1,14,no coal lag,parsimonious,muni mo yr mo#dep trend,ihs_tp_c9_numatten,.236394,.38691467,.54121816,25.152908,14124,0,0,1,1
+51,3,3,1,19,no coal lag,parsimonious,muni mo yr mo#dep trend,ihs_tp_c10_numpat,.86286861,.33427688,.0098429285,28.210649,13219,1,1,1,1
+51,3,3,1,19,no coal lag,parsimonious,muni mo yr mo#dep trend,ihs_tp_c10_numatten,.92915779,.37106052,.01227772,28.210649,13219,1,1,1,1
+51,3,3,1,19,no coal lag,parsimonious,muni mo yr mo#dep trend,ihs_tp_c5_numpat,.63449579,.37915778,.094241753,28.210649,13219,0,1,1,1
+51,3,3,1,19,no coal lag,parsimonious,muni mo yr mo#dep trend,ihs_tp_c5_numatten,.69497055,.41634339,.095072903,28.210649,13219,0,1,1,1
+51,3,3,1,19,no coal lag,parsimonious,muni mo yr mo#dep trend,ihs_tp_c9_numpat,-.0081779798,.32098785,.97967404,28.210649,13219,0,0,0,1
+51,3,3,1,19,no coal lag,parsimonious,muni mo yr mo#dep trend,ihs_tp_c9_numatten,.22777933,.32098889,.47794139,28.210649,13219,0,0,1,1
+52,3,3,2,9,no coal lag,parsimonious,muni mo yr yr#dep,ihs_tp_c10_numpat,.72697794,.32286185,.024343207,20.781412,16910,1,1,1,1
+52,3,3,2,9,no coal lag,parsimonious,muni mo yr yr#dep,ihs_tp_c10_numatten,.97507977,.35729,.006350765,20.781412,16910,1,1,1,1
+52,3,3,2,9,no coal lag,parsimonious,muni mo yr yr#dep,ihs_tp_c5_numpat,.12088915,.35288325,.73191786,20.781412,16910,0,0,1,1
+52,3,3,2,9,no coal lag,parsimonious,muni mo yr yr#dep,ihs_tp_c5_numatten,.50642425,.43254161,.24167493,20.781412,16910,0,0,1,1
+52,3,3,2,9,no coal lag,parsimonious,muni mo yr yr#dep,ihs_tp_c9_numpat,-.01766872,.31174859,.95480317,20.781412,16910,0,0,0,1
+52,3,3,2,9,no coal lag,parsimonious,muni mo yr yr#dep,ihs_tp_c9_numatten,.17699197,.33140069,.5932914,20.781412,16910,0,0,1,1
+53,3,3,2,14,no coal lag,parsimonious,muni mo yr yr#dep,ihs_tp_c10_numpat,.6675663,.31429222,.033667583,18.00926,14124,1,1,1,1
+53,3,3,2,14,no coal lag,parsimonious,muni mo yr yr#dep,ihs_tp_c10_numatten,.80489987,.35376602,.022891993,18.00926,14124,1,1,1,1
+53,3,3,2,14,no coal lag,parsimonious,muni mo yr yr#dep,ihs_tp_c5_numpat,-.0053577297,.35047564,.98780322,18.00926,14124,0,0,0,1
+53,3,3,2,14,no coal lag,parsimonious,muni mo yr yr#dep,ihs_tp_c5_numatten,.17686598,.41750902,.67184156,18.00926,14124,0,0,1,1
+53,3,3,2,14,no coal lag,parsimonious,muni mo yr yr#dep,ihs_tp_c9_numpat,-.025492445,.31067488,.93460292,18.00926,14124,0,0,0,1
+53,3,3,2,14,no coal lag,parsimonious,muni mo yr yr#dep,ihs_tp_c9_numatten,.079417877,.32391837,.8063181,18.00926,14124,0,0,1,1
+54,3,3,2,19,no coal lag,parsimonious,muni mo yr yr#dep,ihs_tp_c10_numpat,.71929717,.31784171,.023631541,18.507833,13224,1,1,1,1
+54,3,3,2,19,no coal lag,parsimonious,muni mo yr yr#dep,ihs_tp_c10_numatten,.81578094,.38452929,.03387931,18.507833,13224,1,1,1,1
+54,3,3,2,19,no coal lag,parsimonious,muni mo yr yr#dep,ihs_tp_c5_numpat,.058444779,.31453359,.85259056,18.507833,13224,0,0,1,1
+54,3,3,2,19,no coal lag,parsimonious,muni mo yr yr#dep,ihs_tp_c5_numatten,-.032526765,.37896034,.93160027,18.507833,13224,0,0,0,1
+54,3,3,2,19,no coal lag,parsimonious,muni mo yr yr#dep,ihs_tp_c9_numpat,.15951166,.30020362,.5951798,18.507833,13224,0,0,1,1
+54,3,3,2,19,no coal lag,parsimonious,muni mo yr yr#dep,ihs_tp_c9_numatten,.24979858,.31350157,.42556623,18.507833,13224,0,0,1,1
+55,4,1,1,9,contemp + gas lag,baseline,muni mo yr mo#dep trend,ihs_tp_c10_numpat,1.0053223,.39440948,.010805379,41.674866,16903,1,1,1,1
+55,4,1,1,9,contemp + gas lag,baseline,muni mo yr mo#dep trend,ihs_tp_c10_numatten,1.2522264,.45770568,.0062214327,41.674866,16903,1,1,1,1
+55,4,1,1,9,contemp + gas lag,baseline,muni mo yr mo#dep trend,ihs_tp_c5_numpat,.79819244,.44261485,.071332216,41.674866,16903,0,1,1,1
+55,4,1,1,9,contemp + gas lag,baseline,muni mo yr mo#dep trend,ihs_tp_c5_numatten,1.2002048,.53367829,.02451699,41.674866,16903,1,1,1,1
+55,4,1,1,9,contemp + gas lag,baseline,muni mo yr mo#dep trend,ihs_tp_c9_numpat,.00068058074,.36048225,.99849361,41.674866,16903,0,0,1,1
+55,4,1,1,9,contemp + gas lag,baseline,muni mo yr mo#dep trend,ihs_tp_c9_numatten,.41753906,.367208,.25551149,41.674866,16903,0,0,1,1
+56,4,1,1,14,contemp + gas lag,baseline,muni mo yr mo#dep trend,ihs_tp_c10_numpat,1.0022343,.40031022,.012292153,34.312645,14117,1,1,1,1
+56,4,1,1,14,contemp + gas lag,baseline,muni mo yr mo#dep trend,ihs_tp_c10_numatten,1.1851361,.45534614,.0092488872,34.312645,14117,1,1,1,1
+56,4,1,1,14,contemp + gas lag,baseline,muni mo yr mo#dep trend,ihs_tp_c5_numpat,.8704406,.49170011,.076682627,34.312645,14117,0,1,1,1
+56,4,1,1,14,contemp + gas lag,baseline,muni mo yr mo#dep trend,ihs_tp_c5_numatten,1.0989108,.56236547,.05069099,34.312645,14117,0,1,1,1
+56,4,1,1,14,contemp + gas lag,baseline,muni mo yr mo#dep trend,ihs_tp_c9_numpat,.030551249,.4103916,.94065696,34.312645,14117,0,0,1,1
+56,4,1,1,14,contemp + gas lag,baseline,muni mo yr mo#dep trend,ihs_tp_c9_numatten,.43442318,.43304017,.31576744,34.312645,14117,0,0,1,1
+57,4,1,1,19,contemp + gas lag,baseline,muni mo yr mo#dep trend,ihs_tp_c10_numpat,.95143598,.35009426,.0065746028,40.518154,13213,1,1,1,1
+57,4,1,1,19,contemp + gas lag,baseline,muni mo yr mo#dep trend,ihs_tp_c10_numatten,1.1140592,.39283371,.0045688702,40.518154,13213,1,1,1,1
+57,4,1,1,19,contemp + gas lag,baseline,muni mo yr mo#dep trend,ihs_tp_c5_numpat,.69237792,.40355384,.086216711,40.518154,13213,0,1,1,1
+57,4,1,1,19,contemp + gas lag,baseline,muni mo yr mo#dep trend,ihs_tp_c5_numatten,.86682767,.45546994,.057020959,40.518154,13213,0,1,1,1
+57,4,1,1,19,contemp + gas lag,baseline,muni mo yr mo#dep trend,ihs_tp_c9_numpat,-.034868691,.3404339,.9184199,40.518154,13213,0,0,0,1
+57,4,1,1,19,contemp + gas lag,baseline,muni mo yr mo#dep trend,ihs_tp_c9_numatten,.39532283,.34234408,.24819161,40.518154,13213,0,0,1,1
+58,4,1,2,9,contemp + gas lag,baseline,muni mo yr yr#dep,ihs_tp_c10_numpat,.59156638,.36665419,.10665378,23.291801,16901,0,0,1,1
+58,4,1,2,9,contemp + gas lag,baseline,muni mo yr yr#dep,ihs_tp_c10_numatten,1.1195092,.3906824,.0041632163,23.291801,16901,1,1,1,1
+58,4,1,2,9,contemp + gas lag,baseline,muni mo yr yr#dep,ihs_tp_c5_numpat,-.39028138,.47608632,.41234711,23.291801,16901,0,0,0,1
+58,4,1,2,9,contemp + gas lag,baseline,muni mo yr yr#dep,ihs_tp_c5_numatten,.25774616,.55347222,.64143783,23.291801,16901,0,0,1,1
+58,4,1,2,9,contemp + gas lag,baseline,muni mo yr yr#dep,ihs_tp_c9_numpat,-.55841202,.41129684,.17456329,23.291801,16901,0,0,0,1
+58,4,1,2,9,contemp + gas lag,baseline,muni mo yr yr#dep,ihs_tp_c9_numatten,.087922104,.39740914,.82490695,23.291801,16901,0,0,1,1
+59,4,1,2,14,contemp + gas lag,baseline,muni mo yr yr#dep,ihs_tp_c10_numpat,.5691672,.35231248,.10619855,21.640984,14117,0,0,1,1
+59,4,1,2,14,contemp + gas lag,baseline,muni mo yr yr#dep,ihs_tp_c10_numatten,.96193379,.39881977,.015867412,21.640984,14117,1,1,1,1
+59,4,1,2,14,contemp + gas lag,baseline,muni mo yr yr#dep,ihs_tp_c5_numpat,-.40647757,.46405175,.38106725,21.640984,14117,0,0,0,1
+59,4,1,2,14,contemp + gas lag,baseline,muni mo yr yr#dep,ihs_tp_c5_numatten,.048944809,.52338135,.92549324,21.640984,14117,0,0,1,1
+59,4,1,2,14,contemp + gas lag,baseline,muni mo yr yr#dep,ihs_tp_c9_numpat,-.45034224,.37572655,.23068723,21.640984,14117,0,0,0,1
+59,4,1,2,14,contemp + gas lag,baseline,muni mo yr yr#dep,ihs_tp_c9_numatten,.092921294,.38435891,.80896878,21.640984,14117,0,0,1,1
+60,4,1,2,19,contemp + gas lag,baseline,muni mo yr yr#dep,ihs_tp_c10_numpat,.57633322,.33302763,.083525509,22.948553,13218,0,1,1,1
+60,4,1,2,19,contemp + gas lag,baseline,muni mo yr yr#dep,ihs_tp_c10_numatten,.80429125,.39810297,.04335127,22.948553,13218,1,1,1,1
+60,4,1,2,19,contemp + gas lag,baseline,muni mo yr yr#dep,ihs_tp_c5_numpat,-.48040533,.39041612,.21851154,22.948553,13218,0,0,0,1
+60,4,1,2,19,contemp + gas lag,baseline,muni mo yr yr#dep,ihs_tp_c5_numatten,-.43619648,.46054584,.34357288,22.948553,13218,0,0,0,1
+60,4,1,2,19,contemp + gas lag,baseline,muni mo yr yr#dep,ihs_tp_c9_numpat,-.33668682,.32220176,.29604304,22.948553,13218,0,0,0,1
+60,4,1,2,19,contemp + gas lag,baseline,muni mo yr yr#dep,ihs_tp_c9_numatten,.086770266,.32908207,.79203141,22.948553,13218,0,0,1,1
+61,4,2,1,9,contemp + gas lag,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c10_numpat,.99086487,.36377326,.0064525213,41.300068,16807,1,1,1,1
+61,4,2,1,9,contemp + gas lag,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c10_numatten,1.1796197,.42339996,.0053352201,41.300068,16807,1,1,1,1
+61,4,2,1,9,contemp + gas lag,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c5_numpat,.88865012,.41039059,.030358871,41.300068,16807,1,1,1,1
+61,4,2,1,9,contemp + gas lag,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c5_numatten,1.2989472,.50293177,.0098016271,41.300068,16807,1,1,1,1
+61,4,2,1,9,contemp + gas lag,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c9_numpat,.089124709,.32808635,.785891,41.300068,16807,0,0,1,1
+61,4,2,1,9,contemp + gas lag,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c9_numatten,.45193699,.33605084,.17867462,41.300068,16807,0,0,1,1
+62,4,2,1,14,contemp + gas lag,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c10_numpat,1.0802398,.38202927,.0046893051,33.099693,14061,1,1,1,1
+62,4,2,1,14,contemp + gas lag,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c10_numatten,1.2430849,.43601248,.0043577785,33.099693,14061,1,1,1,1
+62,4,2,1,14,contemp + gas lag,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c5_numpat,1.0475875,.47483507,.027369065,33.099693,14061,1,1,1,1
+62,4,2,1,14,contemp + gas lag,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c5_numatten,1.3263096,.55202883,.016278571,33.099693,14061,1,1,1,1
+62,4,2,1,14,contemp + gas lag,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c9_numpat,.19141819,.3809714,.61535269,33.099693,14061,0,0,1,1
+62,4,2,1,14,contemp + gas lag,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c9_numatten,.58564085,.40633878,.14951052,33.099693,14061,0,0,1,1
+63,4,2,1,19,contemp + gas lag,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c10_numpat,1.0184352,.34004867,.0027447287,39.993855,13161,1,1,1,1
+63,4,2,1,19,contemp + gas lag,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c10_numatten,1.163106,.38504809,.0025221009,39.993855,13161,1,1,1,1
+63,4,2,1,19,contemp + gas lag,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c5_numpat,.85170084,.39565057,.031345472,39.993855,13161,1,1,1,1
+63,4,2,1,19,contemp + gas lag,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c5_numatten,1.0659137,.45322633,.01868104,39.993855,13161,1,1,1,1
+63,4,2,1,19,contemp + gas lag,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c9_numpat,.10390885,.32360309,.74813485,39.993855,13161,0,0,1,1
+63,4,2,1,19,contemp + gas lag,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c9_numatten,.50958365,.33244711,.12531865,39.993855,13161,0,0,1,1
+64,4,2,2,9,contemp + gas lag,+ lagged weather,muni mo yr yr#dep,ihs_tp_c10_numpat,.50800133,.31951925,.11185901,34.351822,16805,0,0,1,1
+64,4,2,2,9,contemp + gas lag,+ lagged weather,muni mo yr yr#dep,ihs_tp_c10_numatten,.90938103,.33550012,.0067177061,34.351822,16805,1,1,1,1
+64,4,2,2,9,contemp + gas lag,+ lagged weather,muni mo yr yr#dep,ihs_tp_c5_numpat,-.18801138,.39093247,.63056588,34.351822,16805,0,0,0,1
+64,4,2,2,9,contemp + gas lag,+ lagged weather,muni mo yr yr#dep,ihs_tp_c5_numatten,.31585976,.4625777,.49471724,34.351822,16805,0,0,1,1
+64,4,2,2,9,contemp + gas lag,+ lagged weather,muni mo yr yr#dep,ihs_tp_c9_numpat,-.38143873,.33743048,.25829861,34.351822,16805,0,0,0,1
+64,4,2,2,9,contemp + gas lag,+ lagged weather,muni mo yr yr#dep,ihs_tp_c9_numatten,.12003183,.33331898,.71876413,34.351822,16805,0,0,1,1
+65,4,2,2,14,contemp + gas lag,+ lagged weather,muni mo yr yr#dep,ihs_tp_c10_numpat,.56348401,.31299555,.071814217,31.564182,14062,0,1,1,1
+65,4,2,2,14,contemp + gas lag,+ lagged weather,muni mo yr yr#dep,ihs_tp_c10_numatten,.86128843,.34695524,.013049359,31.564182,14062,1,1,1,1
+65,4,2,2,14,contemp + gas lag,+ lagged weather,muni mo yr yr#dep,ihs_tp_c5_numpat,-.17902173,.38652077,.64324826,31.564182,14062,0,0,0,1
+65,4,2,2,14,contemp + gas lag,+ lagged weather,muni mo yr yr#dep,ihs_tp_c5_numatten,.15139326,.44397414,.73310685,31.564182,14062,0,0,1,1
+65,4,2,2,14,contemp + gas lag,+ lagged weather,muni mo yr yr#dep,ihs_tp_c9_numpat,-.19705446,.31981793,.53779835,31.564182,14062,0,0,0,1
+65,4,2,2,14,contemp + gas lag,+ lagged weather,muni mo yr yr#dep,ihs_tp_c9_numatten,.23686953,.33087206,.47405642,31.564182,14062,0,0,1,1
+66,4,2,2,19,contemp + gas lag,+ lagged weather,muni mo yr yr#dep,ihs_tp_c10_numpat,.5271818,.30077529,.079646133,31.306087,13166,0,1,1,1
+66,4,2,2,19,contemp + gas lag,+ lagged weather,muni mo yr yr#dep,ihs_tp_c10_numatten,.6686359,.3534402,.058518499,31.306087,13166,0,1,1,1
+66,4,2,2,19,contemp + gas lag,+ lagged weather,muni mo yr yr#dep,ihs_tp_c5_numpat,-.37703514,.34828714,.27901217,31.306087,13166,0,0,0,1
+66,4,2,2,19,contemp + gas lag,+ lagged weather,muni mo yr yr#dep,ihs_tp_c5_numatten,-.38788283,.40958777,.34363478,31.306087,13166,0,0,0,1
+66,4,2,2,19,contemp + gas lag,+ lagged weather,muni mo yr yr#dep,ihs_tp_c9_numpat,-.20604977,.28701928,.47282192,31.306087,13166,0,0,0,1
+66,4,2,2,19,contemp + gas lag,+ lagged weather,muni mo yr yr#dep,ihs_tp_c9_numatten,.14668025,.29045287,.61355507,31.306087,13166,0,0,1,1
+67,4,3,1,9,contemp + gas lag,parsimonious,muni mo yr mo#dep trend,ihs_tp_c10_numpat,.85495758,.39208645,.029217944,32.704987,16912,1,1,1,1
+67,4,3,1,9,contemp + gas lag,parsimonious,muni mo yr mo#dep trend,ihs_tp_c10_numatten,1.0260303,.45163774,.023098644,32.704987,16912,1,1,1,1
+67,4,3,1,9,contemp + gas lag,parsimonious,muni mo yr mo#dep trend,ihs_tp_c5_numpat,.68452948,.43232313,.11333609,32.704987,16912,0,0,1,1
+67,4,3,1,9,contemp + gas lag,parsimonious,muni mo yr mo#dep trend,ihs_tp_c5_numatten,.99348336,.50900483,.050960146,32.704987,16912,0,1,1,1
+67,4,3,1,9,contemp + gas lag,parsimonious,muni mo yr mo#dep trend,ihs_tp_c9_numpat,.0036619348,.36111307,.99190903,32.704987,16912,0,0,1,1
+67,4,3,1,9,contemp + gas lag,parsimonious,muni mo yr mo#dep trend,ihs_tp_c9_numatten,.20687786,.36757779,.57356167,32.704987,16912,0,0,1,1
+68,4,3,1,14,contemp + gas lag,parsimonious,muni mo yr mo#dep trend,ihs_tp_c10_numpat,.84084874,.39459899,.033097859,27.406612,14124,1,1,1,1
+68,4,3,1,14,contemp + gas lag,parsimonious,muni mo yr mo#dep trend,ihs_tp_c10_numatten,.93404144,.43495205,.0317568,27.406612,14124,1,1,1,1
+68,4,3,1,14,contemp + gas lag,parsimonious,muni mo yr mo#dep trend,ihs_tp_c5_numpat,.7322976,.46569729,.11584029,27.406612,14124,0,0,1,1
+68,4,3,1,14,contemp + gas lag,parsimonious,muni mo yr mo#dep trend,ihs_tp_c5_numatten,.86611009,.52264142,.097483374,27.406612,14124,0,1,1,1
+68,4,3,1,14,contemp + gas lag,parsimonious,muni mo yr mo#dep trend,ihs_tp_c9_numpat,-.056763582,.4054589,.88866127,27.406612,14124,0,0,0,1
+68,4,3,1,14,contemp + gas lag,parsimonious,muni mo yr mo#dep trend,ihs_tp_c9_numatten,.16343786,.42397839,.69987714,27.406612,14124,0,0,1,1
+69,4,3,1,19,contemp + gas lag,parsimonious,muni mo yr mo#dep trend,ihs_tp_c10_numpat,.80956864,.34285152,.018211951,30.460659,13219,1,1,1,1
+69,4,3,1,19,contemp + gas lag,parsimonious,muni mo yr mo#dep trend,ihs_tp_c10_numatten,.91685718,.37944317,.01567816,30.460659,13219,1,1,1,1
+69,4,3,1,19,contemp + gas lag,parsimonious,muni mo yr mo#dep trend,ihs_tp_c5_numpat,.59582371,.39682043,.13322769,30.460659,13219,0,0,1,1
+69,4,3,1,19,contemp + gas lag,parsimonious,muni mo yr mo#dep trend,ihs_tp_c5_numatten,.66721219,.43865186,.12824683,30.460659,13219,0,0,1,1
+69,4,3,1,19,contemp + gas lag,parsimonious,muni mo yr mo#dep trend,ihs_tp_c9_numpat,-.11035252,.34175283,.74676979,30.460659,13219,0,0,0,1
+69,4,3,1,19,contemp + gas lag,parsimonious,muni mo yr mo#dep trend,ihs_tp_c9_numatten,.16112943,.3442789,.63977021,30.460659,13219,0,0,1,1
+70,4,3,2,9,contemp + gas lag,parsimonious,muni mo yr yr#dep,ihs_tp_c10_numpat,.77251554,.38279602,.043582238,20.570337,16910,1,1,1,1
+70,4,3,2,9,contemp + gas lag,parsimonious,muni mo yr yr#dep,ihs_tp_c10_numatten,1.1332363,.40743044,.0054121204,20.570337,16910,1,1,1,1
+70,4,3,2,9,contemp + gas lag,parsimonious,muni mo yr yr#dep,ihs_tp_c5_numpat,-.065368846,.4545407,.88564813,20.570337,16910,0,0,0,1
+70,4,3,2,9,contemp + gas lag,parsimonious,muni mo yr yr#dep,ihs_tp_c5_numatten,.45368198,.53898782,.39993933,20.570337,16910,0,0,1,1
+70,4,3,2,9,contemp + gas lag,parsimonious,muni mo yr yr#dep,ihs_tp_c9_numpat,-.21807864,.40252572,.58797306,20.570337,16910,0,0,0,1
+70,4,3,2,9,contemp + gas lag,parsimonious,muni mo yr yr#dep,ihs_tp_c9_numatten,.059126854,.40798235,.88477004,20.570337,16910,0,0,1,1
+71,4,3,2,14,contemp + gas lag,parsimonious,muni mo yr yr#dep,ihs_tp_c10_numpat,.61635178,.35187811,.079841606,20.785666,14124,0,1,1,1
+71,4,3,2,14,contemp + gas lag,parsimonious,muni mo yr yr#dep,ihs_tp_c10_numatten,.86883801,.38784087,.025078461,20.785666,14124,1,1,1,1
+71,4,3,2,14,contemp + gas lag,parsimonious,muni mo yr yr#dep,ihs_tp_c5_numpat,-.17880125,.42722398,.67556787,20.785666,14124,0,0,0,1
+71,4,3,2,14,contemp + gas lag,parsimonious,muni mo yr yr#dep,ihs_tp_c5_numatten,.051895376,.49045566,.91573268,20.785666,14124,0,0,1,1
+71,4,3,2,14,contemp + gas lag,parsimonious,muni mo yr yr#dep,ihs_tp_c9_numpat,-.23133309,.3650687,.5262962,20.785666,14124,0,0,0,1
+71,4,3,2,14,contemp + gas lag,parsimonious,muni mo yr yr#dep,ihs_tp_c9_numatten,-.077422157,.37919089,.83821499,20.785666,14124,0,0,0,1
+72,4,3,2,19,contemp + gas lag,parsimonious,muni mo yr yr#dep,ihs_tp_c10_numpat,.71013528,.34267819,.038236577,21.354729,13224,1,1,1,1
+72,4,3,2,19,contemp + gas lag,parsimonious,muni mo yr yr#dep,ihs_tp_c10_numatten,.91732961,.4104917,.025436446,21.354729,13224,1,1,1,1
+72,4,3,2,19,contemp + gas lag,parsimonious,muni mo yr yr#dep,ihs_tp_c5_numpat,-.12728423,.36865449,.72989362,21.354729,13224,0,0,0,1
+72,4,3,2,19,contemp + gas lag,parsimonious,muni mo yr yr#dep,ihs_tp_c5_numatten,-.22833984,.4347012,.5993886,21.354729,13224,0,0,0,1
+72,4,3,2,19,contemp + gas lag,parsimonious,muni mo yr yr#dep,ihs_tp_c9_numpat,-.018741099,.32705837,.95430464,21.354729,13224,0,0,0,1
+72,4,3,2,19,contemp + gas lag,parsimonious,muni mo yr yr#dep,ihs_tp_c9_numatten,.14404541,.3314442,.66385335,21.354729,13224,0,0,1,1
+73,5,1,1,9,lag only,baseline,muni mo yr mo#dep trend,ihs_tp_c10_numpat,3.5385134,1.7239234,.040112045,3.1272755,16903,1,1,1,0
+73,5,1,1,9,lag only,baseline,muni mo yr mo#dep trend,ihs_tp_c10_numatten,3.2961144,1.7236539,.055839874,3.1272755,16903,0,1,1,0
+73,5,1,1,9,lag only,baseline,muni mo yr mo#dep trend,ihs_tp_c5_numpat,3.5805924,1.8945217,.058761735,3.1272755,16903,0,1,1,0
+73,5,1,1,9,lag only,baseline,muni mo yr mo#dep trend,ihs_tp_c5_numatten,3.6213117,1.9372481,.061580095,3.1272755,16903,0,1,1,0
+73,5,1,1,9,lag only,baseline,muni mo yr mo#dep trend,ihs_tp_c9_numpat,2.5299346,1.4076966,.072301365,3.1272755,16903,0,1,1,0
+73,5,1,1,9,lag only,baseline,muni mo yr mo#dep trend,ihs_tp_c9_numatten,1.8363932,1.1915073,.12325953,3.1272755,16903,0,0,1,0
+74,5,1,1,14,lag only,baseline,muni mo yr mo#dep trend,ihs_tp_c10_numpat,3.051028,1.5783631,.053232115,1.5160855,14117,0,1,1,0
+74,5,1,1,14,lag only,baseline,muni mo yr mo#dep trend,ihs_tp_c10_numatten,3.4854617,1.8192689,.05538312,1.5160855,14117,0,1,1,0
+74,5,1,1,14,lag only,baseline,muni mo yr mo#dep trend,ihs_tp_c5_numpat,3.4934652,1.9426991,.072136857,1.5160855,14117,0,1,1,0
+74,5,1,1,14,lag only,baseline,muni mo yr mo#dep trend,ihs_tp_c5_numatten,3.8122804,2.1022751,.069769077,1.5160855,14117,0,1,1,0
+74,5,1,1,14,lag only,baseline,muni mo yr mo#dep trend,ihs_tp_c9_numpat,1.5528271,1.1241742,.16718529,1.5160855,14117,0,0,1,0
+74,5,1,1,14,lag only,baseline,muni mo yr mo#dep trend,ihs_tp_c9_numatten,1.5607432,1.1266844,.16597506,1.5160855,14117,0,0,1,0
+75,5,1,1,19,lag only,baseline,muni mo yr mo#dep trend,ihs_tp_c10_numpat,2.482868,1.2925941,.054751724,1.581027,13213,0,1,1,0
+75,5,1,1,19,lag only,baseline,muni mo yr mo#dep trend,ihs_tp_c10_numatten,2.5349207,1.3705621,.064378694,1.581027,13213,0,1,1,0
+75,5,1,1,19,lag only,baseline,muni mo yr mo#dep trend,ihs_tp_c5_numpat,2.8965933,1.5734376,.065631367,1.581027,13213,0,1,1,0
+75,5,1,1,19,lag only,baseline,muni mo yr mo#dep trend,ihs_tp_c5_numatten,3.1442568,1.677411,.060865644,1.581027,13213,0,1,1,0
+75,5,1,1,19,lag only,baseline,muni mo yr mo#dep trend,ihs_tp_c9_numpat,1.1107966,.89955682,.2168951,1.581027,13213,0,0,1,0
+75,5,1,1,19,lag only,baseline,muni mo yr mo#dep trend,ihs_tp_c9_numatten,.88347626,.82192266,.28242409,1.581027,13213,0,0,1,0
+76,5,1,2,9,lag only,baseline,muni mo yr yr#dep,ihs_tp_c10_numpat,2.1004193,.91722959,.022023633,10.1699,16901,1,1,1,1
+76,5,1,2,9,lag only,baseline,muni mo yr yr#dep,ihs_tp_c10_numatten,1.8443227,.88956261,.038145147,10.1699,16901,1,1,1,1
+76,5,1,2,9,lag only,baseline,muni mo yr yr#dep,ihs_tp_c5_numpat,2.7244439,1.1132212,.014391034,10.1699,16901,1,1,1,1
+76,5,1,2,9,lag only,baseline,muni mo yr yr#dep,ihs_tp_c5_numatten,2.5554793,1.1667027,.028499359,10.1699,16901,1,1,1,1
+76,5,1,2,9,lag only,baseline,muni mo yr yr#dep,ihs_tp_c9_numpat,2.3912859,.94410408,.011313529,10.1699,16901,1,1,1,1
+76,5,1,2,9,lag only,baseline,muni mo yr yr#dep,ihs_tp_c9_numatten,2.6202836,1.0676377,.014116632,10.1699,16901,1,1,1,1
+77,5,1,2,14,lag only,baseline,muni mo yr yr#dep,ihs_tp_c10_numpat,2.669307,1.7248334,.12172494,2.8230116,14117,0,0,1,0
+77,5,1,2,14,lag only,baseline,muni mo yr yr#dep,ihs_tp_c10_numatten,2.0812771,1.5168766,.17003828,2.8230116,14117,0,0,1,0
+77,5,1,2,14,lag only,baseline,muni mo yr yr#dep,ihs_tp_c5_numpat,3.789593,2.2595248,.093510486,2.8230116,14117,0,1,1,0
+77,5,1,2,14,lag only,baseline,muni mo yr yr#dep,ihs_tp_c5_numatten,3.695982,2.3362987,.11365373,2.8230116,14117,0,0,1,0
+77,5,1,2,14,lag only,baseline,muni mo yr yr#dep,ihs_tp_c9_numpat,3.4376845,1.9948136,.084832259,2.8230116,14117,0,1,1,0
+77,5,1,2,14,lag only,baseline,muni mo yr yr#dep,ihs_tp_c9_numatten,3.7145581,2.1100926,.07834395,2.8230116,14117,0,1,1,0
+78,5,1,2,19,lag only,baseline,muni mo yr yr#dep,ihs_tp_c10_numpat,1.261772,1.1628025,.27787164,1.4838595,13218,0,0,1,0
+78,5,1,2,19,lag only,baseline,muni mo yr yr#dep,ihs_tp_c10_numatten,.58762127,1.0662693,.58156496,1.4838595,13218,0,0,1,0
+78,5,1,2,19,lag only,baseline,muni mo yr yr#dep,ihs_tp_c5_numpat,1.947777,1.4686124,.1847502,1.4838595,13218,0,0,1,0
+78,5,1,2,19,lag only,baseline,muni mo yr yr#dep,ihs_tp_c5_numatten,.93604213,1.2884218,.46753055,1.4838595,13218,0,0,1,0
+78,5,1,2,19,lag only,baseline,muni mo yr yr#dep,ihs_tp_c9_numpat,2.0608311,1.5072764,.1715454,1.4838595,13218,0,0,1,0
+78,5,1,2,19,lag only,baseline,muni mo yr yr#dep,ihs_tp_c9_numatten,1.7564527,1.4481868,.22518207,1.4838595,13218,0,0,1,0
+79,5,2,1,9,lag only,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c10_numpat,3.051614,1.5220404,.044968449,2.9962981,16807,1,1,1,0
+79,5,2,1,9,lag only,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c10_numatten,2.7681892,1.5384023,.071956649,2.9962981,16807,0,1,1,0
+79,5,2,1,9,lag only,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c5_numpat,3.1902547,1.7340651,.065804213,2.9962981,16807,0,1,1,0
+79,5,2,1,9,lag only,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c5_numatten,3.2645538,1.8061793,.070694312,2.9962981,16807,0,1,1,0
+79,5,2,1,9,lag only,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c9_numpat,2.1436405,1.2871431,.095827959,2.9962981,16807,0,1,1,0
+79,5,2,1,9,lag only,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c9_numatten,1.3992779,1.1093717,.20719188,2.9962981,16807,0,0,1,0
+80,5,2,1,14,lag only,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c10_numpat,2.9047709,1.4872892,.050812025,1.4839722,14061,0,1,1,0
+80,5,2,1,14,lag only,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c10_numatten,3.0785596,1.6337686,.059520308,1.4839722,14061,0,1,1,0
+80,5,2,1,14,lag only,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c5_numpat,3.4097731,1.8423218,.064198017,1.4839722,14061,0,1,1,0
+80,5,2,1,14,lag only,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c5_numatten,3.6166346,1.9506397,.063728258,1.4839722,14061,0,1,1,0
+80,5,2,1,14,lag only,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c9_numpat,1.3728611,1.0883825,.20717289,1.4839722,14061,0,0,1,0
+80,5,2,1,14,lag only,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c9_numatten,1.082032,1.0322649,.29454121,1.4839722,14061,0,0,1,0
+81,5,2,1,19,lag only,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c10_numpat,2.1734083,1.1005371,.048283856,2.0433185,13161,1,1,1,0
+81,5,2,1,19,lag only,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c10_numatten,2.0890741,1.1550541,.07050734,2.0433185,13161,0,1,1,0
+81,5,2,1,19,lag only,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c5_numpat,2.5561647,1.3403797,.056514744,2.0433185,13161,0,1,1,0
+81,5,2,1,19,lag only,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c5_numatten,2.7465465,1.4215599,.053351454,2.0433185,13161,0,1,1,0
+81,5,2,1,19,lag only,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c9_numpat,.78307515,.83161604,.34638175,2.0433185,13161,0,0,1,0
+81,5,2,1,19,lag only,+ lagged weather,muni mo yr mo#dep trend,ihs_tp_c9_numatten,.44986594,.7887398,.56843328,2.0433185,13161,0,0,1,0
+82,5,2,2,9,lag only,+ lagged weather,muni mo yr yr#dep,ihs_tp_c10_numpat,1.7341226,.76453179,.023316091,7.8591094,16805,1,1,1,0
+82,5,2,2,9,lag only,+ lagged weather,muni mo yr yr#dep,ihs_tp_c10_numatten,1.6138471,.77946091,.038408738,7.8591094,16805,1,1,1,0
+82,5,2,2,9,lag only,+ lagged weather,muni mo yr yr#dep,ihs_tp_c5_numpat,2.6396594,1.0014243,.0083913198,7.8591094,16805,1,1,1,0
+82,5,2,2,9,lag only,+ lagged weather,muni mo yr yr#dep,ihs_tp_c5_numatten,2.5860922,1.0679682,.015456313,7.8591094,16805,1,1,1,0
+82,5,2,2,9,lag only,+ lagged weather,muni mo yr yr#dep,ihs_tp_c9_numpat,2.1882396,.83937514,.0091342991,7.8591094,16805,1,1,1,0
+82,5,2,2,9,lag only,+ lagged weather,muni mo yr yr#dep,ihs_tp_c9_numatten,2.460639,.96879989,.011088931,7.8591094,16805,1,1,1,0
+83,5,2,2,14,lag only,+ lagged weather,muni mo yr yr#dep,ihs_tp_c10_numpat,1.6983237,1.1107523,.12626816,2.2060602,14062,0,0,1,0
+83,5,2,2,14,lag only,+ lagged weather,muni mo yr yr#dep,ihs_tp_c10_numatten,1.1652179,.99749255,.24274749,2.2060602,14062,0,0,1,0
+83,5,2,2,14,lag only,+ lagged weather,muni mo yr yr#dep,ihs_tp_c5_numpat,2.6584485,1.489158,.074228488,2.2060602,14062,0,1,1,0
+83,5,2,2,14,lag only,+ lagged weather,muni mo yr yr#dep,ihs_tp_c5_numatten,2.3441608,1.493451,.11650196,2.2060602,14062,0,0,1,0
+83,5,2,2,14,lag only,+ lagged weather,muni mo yr yr#dep,ihs_tp_c9_numpat,2.4376867,1.3388298,.068643458,2.2060602,14062,0,1,1,0
+83,5,2,2,14,lag only,+ lagged weather,muni mo yr yr#dep,ihs_tp_c9_numatten,2.4777858,1.3738713,.07130871,2.2060602,14062,0,1,1,0
+84,5,2,2,19,lag only,+ lagged weather,muni mo yr yr#dep,ihs_tp_c10_numpat,.77023762,.84912378,.3643555,2.4476025,13166,0,0,1,0
+84,5,2,2,19,lag only,+ lagged weather,muni mo yr yr#dep,ihs_tp_c10_numatten,.094652534,.82868761,.90906358,2.4476025,13166,0,0,1,0
+84,5,2,2,19,lag only,+ lagged weather,muni mo yr yr#dep,ihs_tp_c5_numpat,1.2749978,1.0511349,.22514032,2.4476025,13166,0,0,1,0
+84,5,2,2,19,lag only,+ lagged weather,muni mo yr yr#dep,ihs_tp_c5_numatten,.2635231,1.01881,.79589933,2.4476025,13166,0,0,1,0
+84,5,2,2,19,lag only,+ lagged weather,muni mo yr yr#dep,ihs_tp_c9_numpat,1.4731805,1.0688037,.16809671,2.4476025,13166,0,0,1,0
+84,5,2,2,19,lag only,+ lagged weather,muni mo yr yr#dep,ihs_tp_c9_numatten,1.2884754,1.0839497,.2345634,2.4476025,13166,0,0,1,0
+85,5,3,1,9,lag only,parsimonious,muni mo yr mo#dep trend,ihs_tp_c10_numpat,3.362514,1.6315032,.039303873,2.966821,16912,1,1,1,0
+85,5,3,1,9,lag only,parsimonious,muni mo yr mo#dep trend,ihs_tp_c10_numatten,3.1748099,1.65815,.055534601,2.966821,16912,0,1,1,0
+85,5,3,1,9,lag only,parsimonious,muni mo yr mo#dep trend,ihs_tp_c5_numpat,3.0496216,1.7104051,.074589245,2.966821,16912,0,1,1,0
+85,5,3,1,9,lag only,parsimonious,muni mo yr mo#dep trend,ihs_tp_c5_numatten,3.047039,1.7363628,.079286672,2.966821,16912,0,1,1,0
+85,5,3,1,9,lag only,parsimonious,muni mo yr mo#dep trend,ihs_tp_c9_numpat,2.5033872,1.3844858,.070579864,2.966821,16912,0,1,1,0
+85,5,3,1,9,lag only,parsimonious,muni mo yr mo#dep trend,ihs_tp_c9_numatten,1.8649743,1.17187,.11150801,2.966821,16912,0,0,1,0
+86,5,3,1,14,lag only,parsimonious,muni mo yr mo#dep trend,ihs_tp_c10_numpat,3.1811101,1.8176765,.080101587,1.1985152,14124,0,1,1,0
+86,5,3,1,14,lag only,parsimonious,muni mo yr mo#dep trend,ihs_tp_c10_numatten,3.5869558,2.0770922,.084183432,1.1985152,14124,0,1,1,0
+86,5,3,1,14,lag only,parsimonious,muni mo yr mo#dep trend,ihs_tp_c5_numpat,3.5001981,2.180481,.1084407,1.1985152,14124,0,0,1,0
+86,5,3,1,14,lag only,parsimonious,muni mo yr mo#dep trend,ihs_tp_c5_numatten,3.8569989,2.370976,.10378897,1.1985152,14124,0,0,1,0
+86,5,3,1,14,lag only,parsimonious,muni mo yr mo#dep trend,ihs_tp_c9_numpat,1.5654881,1.2719817,.21841736,1.1985152,14124,0,0,1,0
+86,5,3,1,14,lag only,parsimonious,muni mo yr mo#dep trend,ihs_tp_c9_numatten,1.5868844,1.2916723,.21924047,1.1985152,14124,0,0,1,0
+87,5,3,1,19,lag only,parsimonious,muni mo yr mo#dep trend,ihs_tp_c10_numpat,2.3964031,1.4045868,.087984495,1.4132752,13219,0,1,1,0
+87,5,3,1,19,lag only,parsimonious,muni mo yr mo#dep trend,ihs_tp_c10_numatten,2.4887998,1.5168427,.10084383,1.4132752,13219,0,0,1,0
+87,5,3,1,19,lag only,parsimonious,muni mo yr mo#dep trend,ihs_tp_c5_numpat,2.8798649,1.7616659,.10210366,1.4132752,13219,0,0,1,0
+87,5,3,1,19,lag only,parsimonious,muni mo yr mo#dep trend,ihs_tp_c5_numatten,3.2000711,1.9040103,.092821091,1.4132752,13219,0,1,1,0
+87,5,3,1,19,lag only,parsimonious,muni mo yr mo#dep trend,ihs_tp_c9_numpat,1.1096277,1.0114031,.27259016,1.4132752,13219,0,0,1,0
+87,5,3,1,19,lag only,parsimonious,muni mo yr mo#dep trend,ihs_tp_c9_numatten,.914253,.93157095,.32639062,1.4132752,13219,0,0,1,0
+88,5,3,2,9,lag only,parsimonious,muni mo yr yr#dep,ihs_tp_c10_numpat,2.1674953,.92104137,.018607147,8.4608841,16910,1,1,1,0
+88,5,3,2,9,lag only,parsimonious,muni mo yr yr#dep,ihs_tp_c10_numatten,1.8767502,.89622027,.036253523,8.4608841,16910,1,1,1,0
+88,5,3,2,9,lag only,parsimonious,muni mo yr yr#dep,ihs_tp_c5_numpat,2.5087149,1.0213795,.014041405,8.4608841,16910,1,1,1,0
+88,5,3,2,9,lag only,parsimonious,muni mo yr yr#dep,ihs_tp_c5_numatten,2.3390687,1.0461545,.025360094,8.4608841,16910,1,1,1,0
+88,5,3,2,9,lag only,parsimonious,muni mo yr yr#dep,ihs_tp_c9_numpat,2.2571373,.91752243,.013892352,8.4608841,16910,1,1,1,0
+88,5,3,2,9,lag only,parsimonious,muni mo yr yr#dep,ihs_tp_c9_numatten,2.4502785,1.0164474,.015924996,8.4608841,16910,1,1,1,0
+89,5,3,2,14,lag only,parsimonious,muni mo yr yr#dep,ihs_tp_c10_numpat,2.689193,1.6502593,.10319497,2.4869549,14124,0,0,1,0
+89,5,3,2,14,lag only,parsimonious,muni mo yr yr#dep,ihs_tp_c10_numatten,2.1053236,1.4638799,.15038285,2.4869549,14124,0,0,1,0
+89,5,3,2,14,lag only,parsimonious,muni mo yr yr#dep,ihs_tp_c5_numpat,3.144563,1.8208479,.084171742,2.4869549,14124,0,1,1,0
+89,5,3,2,14,lag only,parsimonious,muni mo yr yr#dep,ihs_tp_c5_numatten,2.8822808,1.7852962,.10642872,2.4869549,14124,0,0,1,0
+89,5,3,2,14,lag only,parsimonious,muni mo yr yr#dep,ihs_tp_c9_numpat,3.2015457,1.836548,.081291534,2.4869549,14124,0,1,1,0
+89,5,3,2,14,lag only,parsimonious,muni mo yr yr#dep,ihs_tp_c9_numatten,3.4176061,1.9032159,.072542138,2.4869549,14124,0,1,1,0
+90,5,3,2,19,lag only,parsimonious,muni mo yr yr#dep,ihs_tp_c10_numpat,1.1646345,.86878407,.18007183,2.5310478,13224,0,0,1,0
+90,5,3,2,19,lag only,parsimonious,muni mo yr yr#dep,ihs_tp_c10_numatten,1.0200595,.9126423,.26369554,2.5310478,13224,0,0,1,0
+90,5,3,2,19,lag only,parsimonious,muni mo yr yr#dep,ihs_tp_c5_numpat,1.2907819,.92071468,.16093476,2.5310478,13224,0,0,1,0
+90,5,3,2,19,lag only,parsimonious,muni mo yr yr#dep,ihs_tp_c5_numatten,.71785337,.88862169,.41918969,2.5310478,13224,0,0,1,0
+90,5,3,2,19,lag only,parsimonious,muni mo yr yr#dep,ihs_tp_c9_numpat,1.6420679,1.0640293,.12276908,2.5310478,13224,0,0,1,0
+90,5,3,2,19,lag only,parsimonious,muni mo yr yr#dep,ihs_tp_c9_numatten,1.7083174,1.1259121,.12919745,2.5310478,13224,0,0,1,0

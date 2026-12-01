@@ -1,0 +1,920 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user 12-core network, expiring  5 Jan 2027
+Serial number: 501909305473
+  Licensed to: IDB
+               Inter-American Development Bank
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do runnew_sls_wins.do 
+
+. do "127 DO_master_grid_levels.do" sls wins new
+
+. /* ////////////////////////////////////////////////////////////////////////
+> MASTER GRID — outcomes in levels, 2SLS and Poisson, forced sample identity
+> 
+> Usage:  do "127 DO_master_grid_levels.do" <est> <samp>
+>           <est>  = sls | pois
+>           <samp> = raw | wins
+> Run the four combinations as parallel jobs; combine with script 128.
+> 
+> SPECIFICATION
+>   1. Outcome in LEVELS only.
+>        2SLS    : tp_<outcome>            (per-capita rate, untransformed)
+>        Poisson : <outcome> raw count with exposure(totpop)
+>      The pollution regressor is also untransformed, matching form="level" in
+>      scripts 124/125. No IHS anywhere.
+>   2. Both estimators. Poisson is the control-function two-step of scripts
+>      116-120: linear first stage, residual entered in ppmlhdfe.
+>   3. Instrument families - every capacity/weighting definition tried so far,
+>      plus a NEW inverse-distance-weighted one:
+>        pk100     perc_cap_kw_*        time-varying shares, 100 km (PUBLISHED)
+>        pk50      b2_perc_cap_kw_*     time-varying shares, 50 km
+>        fx50      b2_fixcapgw_*        fixed buckets, 50 km (DOUBLE COUNTS)
+>        cl50      cl_*                 clean fixed split, GW, 50 km
+>        sh50      sh_*                 clean fixed split, shares, 50 km
+>        idw100    idw_*                NEW: sum over plants within 100 km of
+>                                       (clean fuel capacity / distance), GW/km
+> ,
+>                                       strictly time-invariant
+>        tot50     b2_fixcap_gw         total fixed capacity, 50 km
+>        idwtot100 idw_tot              NEW: IDW total capacity, 100 km
+>      x 5 flow combinations for the three-component families, 3 for the totals
+>      = 36 instrument specifications.
+>   4. Fixed effects: G1, G3, G4, G5, G6. G2 (the published set) is EXCLUDED.
+>   5. Pollution: satpm25_area and satpm25_pop.
+>   6. Samples: raw, and winsorized at the 1st/99th percentile (outcomes and th
+> e
+>      pollution regressor). Winsorizing replaces values, never drops rows, so
+>      both samples contain exactly the same observations by construction.
+>   7. FORCED SAMPLE IDENTITY. The dataset is cut once, up front, to the common
+>      support on which EVERY instrument family, control, outcome and pollution
+>      measure is non-missing, and every regression runs on that fixed set.
+>      nobs is recorded for every cell; script 128 asserts equality within each
+>      sample definition and flags any cell that deviates.
+>   8. Diagnostics per cell: Kleibergen-Paap rk Wald F, Hansen J + df + p, N,
+>      and for Poisson cells the control-function residual coefficient and p.
+> 
+> >>> WHAT FORCING SAMPLE IDENTITY COSTS <<<
+> The 50 km families exist for only 248 of 586 municipalities, so the common
+> support is 27,368 muni-months / 248 municipalities. The 100 km families
+> (pk100, idw100, idwtot100) are therefore evaluated on the 50 km sample rather
+> than on their natural 586-municipality one. That is the point - it makes the
+> families comparable - but pk100 results here are NOT comparable to script 121
+> ,
+> which ran the same instrument on 586 municipalities.
+> 
+> >>> POISSON STANDARD ERRORS ARE NAIVE <<<
+> The second step treats the first-stage residual as data. Insignificance is
+> therefore robust (correct SEs are larger); significance is not established
+> without a bootstrap.
+> 
+> Output: satpm25_master_<est>_<samp>.dta / .csv
+> 
+> Created: 2026-09-10
+> ///////////////////////////////////////////////////////////////////////// */
+. 
+. clear all
+
+. set more off
+
+. set maxvar 50000
+
+
+. 
+. local est  "`1'"
+
+. local samp "`2'"
+
+. local fsel "`3'"
+
+. if "`est'"=="" local est "sls"
+
+. if "`samp'"=="" local samp "raw"
+
+. if "`fsel'"=="" local fsel "all"
+
+. assert inlist("`est'","sls","pois")
+
+. assert inlist("`samp'","raw","wins")
+
+. assert inlist("`fsel'","all","new")
+
+. 
+. * family subset. spec_id always increments over the FULL family list, so ids
+. * stay comparable with runs that used a different subset.
+. if "`fsel'"=="all" local famsel "pk100 pk50 fx50 cl50 sh50 idw100 tot50 idwto
+> t100 idw50 idwtot50"
+
+. if "`fsel'"=="new" local famsel "idw50 idwtot50"
+
+. local tag "`fsel'"
+
+. 
+. global datadir "C:\Users\PABLOORD\OneDrive - Inter-American Development Bank 
+> Group\Documents\30_Papers\EDE - Air pollution and health\Data"
+
+. global outdir  "C:\Users\PABLOORD\OneDrive - Inter-American Development Bank 
+> Group\Documents\30_Papers\EDE - Air pollution and health\Code\02_analysis\01_
+> main_regressions"
+
+. 
+. di as result "=========== MASTER GRID | estimator=`est' | sample=`samp' =====
+> ======"
+=========== MASTER GRID | estimator=sls | sample=wins ===========
+
+. 
+. 
+. ///// 1. Clean plant capacity, 50 km aggregates, and the NEW 100 km IDW /////
+> 
+. use "$datadir\16. Installed_capacity\kw_effect_capacity_2000_2018.dta", clear
+(Data with the effective capacity in kW, for each pp)
+
+. drop if _fillin==1
+(26,248 observations deleted)
+
+. gen byte m_gas    = (effect_cap_kw_gas>0    & !missing(effect_cap_kw_gas))
+
+. gen byte m_coal   = (effect_cap_kw_coal>0   & !missing(effect_cap_kw_coal))
+
+. gen byte m_diesel = (effect_cap_kw_diesel>0 & !missing(effect_cap_kw_diesel))
+
+. collapse (sum) n_gas=m_gas n_coal=m_coal n_diesel=m_diesel ///
+>          (median) cap_kw_stable=effect_cap_kw, by(pp)
+
+. gen n_tot = n_gas + n_coal + n_diesel
+
+. drop if n_tot==0
+(199 observations deleted)
+
+. drop if missing(cap_kw_stable) | cap_kw_stable<=0
+(0 observations deleted)
+
+. gen capf_gas    = cap_kw_stable*(n_gas   /n_tot)
+
+. gen capf_coal   = cap_kw_stable*(n_coal  /n_tot)
+
+. gen capf_diesel = cap_kw_stable*(n_diesel/n_tot)
+
+. tempfile ppclean
+
+. save `ppclean'
+file C:\Users\PABLOORD\AppData\Local\Temp\ST_3898_000002.tmp saved as .dta
+    format
+
+. 
+. use "$datadir\8. Muni_temp_gen\1.Buffer_from_stata\1.GIS\muni_pp.dta", clear
+
+. keep muni_id pp pp_dist
+
+. merge m:1 pp using `ppclean', gen(mf)
+(variable pp was str17, now str33 to accommodate using data's values)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                           188
+        from master                       162  (mf==1)
+        from using                         26  (mf==2)
+
+    Matched                             3,058  (mf==3)
+    -----------------------------------------
+
+. keep if mf==3
+(188 observations deleted)
+
+. drop mf
+
+. assert pp_dist > 0          // minimum observed is 2.26 km; guard the inversi
+> on
+
+. 
+.         // 50 km clean split
+. preserve
+
+. keep if pp_dist<=50
+(2,235 observations deleted)
+
+. collapse (sum) cl_gas=capf_gas cl_coal=capf_coal cl_diesel=capf_diesel ///
+>         cl_tot=cap_kw_stable, by(muni_id)
+
+. foreach v in cl_gas cl_coal cl_diesel cl_tot {
+  2.         replace `v' = `v'/1000000
+  3. }
+(130 real changes made)
+(144 real changes made)
+(64 real changes made)
+(250 real changes made)
+
+. gen sh_gas    = cl_gas   /cl_tot if cl_tot>0
+
+. gen sh_coal   = cl_coal  /cl_tot if cl_tot>0
+
+. gen sh_diesel = cl_diesel/cl_tot if cl_tot>0
+
+. tempfile clean50
+
+. save `clean50'
+file C:\Users\PABLOORD\AppData\Local\Temp\ST_3898_000004.tmp saved as .dta
+    format
+
+. restore
+
+. 
+.         // NEW: inverse-distance-weighted capacity within 50 km, GW per km
+. preserve
+
+. keep if pp_dist<=50
+(2,235 observations deleted)
+
+. gen idw50_gas    = capf_gas     /pp_dist
+
+. gen idw50_coal   = capf_coal    /pp_dist
+
+. gen idw50_diesel = capf_diesel  /pp_dist
+
+. gen idw50_tot    = cap_kw_stable/pp_dist
+
+. collapse (sum) idw50_gas idw50_coal idw50_diesel idw50_tot, by(muni_id)
+
+. foreach v in idw50_gas idw50_coal idw50_diesel idw50_tot {
+  2.         replace `v' = `v'/1000000
+  3. }
+(130 real changes made)
+(144 real changes made)
+(64 real changes made)
+(250 real changes made)
+
+. tempfile idw50
+
+. save `idw50'
+file C:\Users\PABLOORD\AppData\Local\Temp\ST_3898_000006.tmp saved as .dta
+    format
+
+. restore
+
+. 
+.         // NEW: inverse-distance-weighted capacity within 100 km, GW per km
+. keep if pp_dist<=100
+(0 observations deleted)
+
+. gen idw_gas    = capf_gas     /pp_dist
+
+. gen idw_coal   = capf_coal    /pp_dist
+
+. gen idw_diesel = capf_diesel  /pp_dist
+
+. gen idw_tot    = cap_kw_stable/pp_dist
+
+. collapse (sum) idw_gas idw_coal idw_diesel idw_tot, by(muni_id)
+
+. foreach v in idw_gas idw_coal idw_diesel idw_tot {
+  2.         replace `v' = `v'/1000000
+  3. }
+(453 real changes made)
+(410 real changes made)
+(176 real changes made)
+(591 real changes made)
+
+. tempfile idw100
+
+. save `idw100'
+file C:\Users\PABLOORD\AppData\Local\Temp\ST_3898_000007.tmp saved as .dta
+    format
+
+. 
+. 
+. ///// 2. Assemble, then CUT ONCE to the common support /////
+> 
+. use "$datadir\10. Rips\data_for_analysis_satpm25_9_18.dta", clear
+(Analysis panel + satellite PM2.5 (V6.GL.03), 586 munis x 120 months)
+
+. merge m:1 muni_id using `clean50', gen(m1) keep(master match)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                        40,560
+        from master                    40,560  (m1==1)
+        from using                          0  (m1==2)
+
+    Matched                            29,760  (m1==3)
+    -----------------------------------------
+
+. merge m:1 muni_id using `idw100', gen(m2) keep(master match)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            70,320  (m2==3)
+    -----------------------------------------
+
+. merge m:1 muni_id using `idw50',  gen(m3) keep(master match)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                        40,560
+        from master                    40,560  (m3==1)
+        from using                          0  (m3==2)
+
+    Matched                            29,760  (m3==3)
+    -----------------------------------------
+
+. xtset muni_id2 monyr
+
+Panel variable: muni_id2 (strongly balanced)
+ Time variable: monyr, 01jan2009 to 01dec2018, but with gaps
+         Delta: 1 day
+
+. gen sms_tot    = ms_tot/1000
+
+. gen l1_sms_tot = l1_ms_tot/1000
+
+. 
+. cap drop region
+
+. gen region = .
+(70,320 missing values generated)
+
+. replace region = 1 if dep==5
+(6,000 real changes made)
+
+. replace region = 2 if inlist(dep,8,13,20,23,44,47)
+(11,160 real changes made)
+
+. replace region = 3 if inlist(dep,11,15,17,25,73)
+(30,600 real changes made)
+
+. replace region = 4 if inlist(dep,50,54,68,85)
+(16,440 real changes made)
+
+. replace region = 5 if inlist(dep,19,76)
+(5,040 real changes made)
+
+. replace region = 6 if missing(region)
+(1,080 real changes made)
+
+. 
+. global outs c10_numpat c10_numatten c5_numpat c5_numatten ///
+> c9_numpat c9_numatten c11a_numpat c11a_numatten
+
+. 
+. global xvars_sat c.muni_rain##c.muni_rain c.pp_rain##c.pp_rain ///
+> c.munimotemp##c.munimotemp c.ppmotemp##c.ppmotemp ///
+> perc_avail_kw scarp coal_aus coal_safrica inatgas vc_* ///
+> elec_dem_gwh demgwh urbpop rurpop totexp_pc
+
+. 
+.         // common support: every instrument family, control, outcome, PM meas
+> ure
+. gen byte cs = !missing(perc_cap_kw_gas, perc_cap_kw_coal, perc_cap_kw_diesel)
+>  ///
+>         & !missing(b2_perc_cap_kw_gas, b2_perc_cap_kw_coak, b2_perc_cap_kw_di
+> esel) ///
+>         & !missing(b2_fixcapgw_gas, b2_fixcapgw_coal, b2_fixcapgw_diesel) ///
+>         & !missing(cl_gas, cl_coal, cl_diesel) ///
+>         & !missing(sh_gas, sh_coal, sh_diesel) ///
+>         & !missing(b2_fixcap_gw, idw_gas, idw_coal, idw_diesel, idw_tot) ///
+>         & !missing(sms_tot, l1_sms_tot) ///
+>         & !missing(satpm25_area, satpm25_pop, totpop)
+
+. foreach v of global outs {
+  2.         replace cs = 0 if missing(`v') | missing(tp_`v')
+  3. }
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+
+. foreach v in muni_rain pp_rain munimotemp ppmotemp perc_avail_kw scarp ///
+>         coal_aus coal_safrica inatgas elec_dem_gwh demgwh urbpop rurpop totex
+> p_pc {
+  2.         replace cs = 0 if missing(`v')
+  3. }
+(40 real changes made)
+(1 real change made)
+(8 real changes made)
+(14 real changes made)
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+(0 real changes made)
+(24 real changes made)
+
+. foreach v of varlist vc_* {
+  2.         replace cs = 0 if missing(`v')
+  3. }
+(0 real changes made)
+(0 real changes made)
+
+. keep if cs
+(42,952 observations deleted)
+
+.         // IDW-50 comes from the same <=50 km plant-muni pairs as the cl_* fa
+> mily,
+.         // which is already part of the common support, so adding it must not
+>  change
+.         // the sample. Verified rather than assumed:
+. assert !missing(idw50_gas, idw50_coal, idw50_diesel, idw50_tot)
+
+. di as result "COMMON SUPPORT: " _N " observations"
+COMMON SUPPORT: 27368 observations
+
+. distinct muni_id2
+
+          |        Observations
+          |      total   distinct
+----------+----------------------
+ muni_id2 |      27368        248
+
+. global NREF = _N
+
+. 
+. 
+. ///// 3. Winsorize if requested (replaces values; never drops rows) /////
+> 
+. if "`samp'"=="wins" {
+.         di as result "--- winsorizing outcomes and pollution at p1/p99 ---"
+--- winsorizing outcomes and pollution at p1/p99 ---
+.         foreach v of global outs {
+  2.                 foreach y in `v' tp_`v' {
+  3.                         qui sum `y', detail
+  4.                         local lo = r(p1)
+  5.                         local hi = r(p99)
+  6.                         qui replace `y' = `lo' if `y'<`lo'
+  7.                         qui replace `y' = `hi' if `y'>`hi' & !missing(`y')
+  8.                 }
+  9.         }
+.         foreach y in satpm25_area satpm25_pop {
+  2.                 qui sum `y', detail
+  3.                 local lo = r(p1)
+  4.                 local hi = r(p99)
+  5.                 qui replace `y' = `lo' if `y'<`lo'
+  6.                 qui replace `y' = `hi' if `y'>`hi' & !missing(`y')
+  7.         }
+.         assert _N == $NREF
+.         di as result "  rows after winsorizing: " _N " (unchanged, as require
+> d)"
+  rows after winsorizing: 27368 (unchanged, as required)
+. }
+
+. 
+. 
+. ///// 4. Specification components /////
+> 
+. global feG1 i.muni_id2 i.month i.year
+
+. global feG3 i.muni_id2 i.month i.year i.year#i.dep
+
+. global feG4 i.muni_id2 i.month#i.dep i.year#i.dep
+
+. global feG5 i.muni_id2 i.month#i.region i.year#i.region
+
+. global feG6 i.muni_id2 i.month#i.dep i.year#i.region
+
+. global felabG1 "muni mo yr"
+
+. global felabG3 "muni mo yr yr#dep"
+
+. global felabG4 "muni mo#dep yr#dep"
+
+. global felabG5 "muni mo#region yr#region"
+
+. global felabG6 "muni mo#dep yr#region"
+
+. global felist G1 G3 G4 G5 G6
+
+. 
+. global ivlab1 "full (contemp+lag)"
+
+. global ivlab2 "contemp only"
+
+. global ivlab3 "no coal lag"
+
+. global ivlab4 "contemp + gas lag"
+
+. global ivlab5 "lag only"
+
+. 
+. global fams pk100 pk50 fx50 cl50 sh50 idw100 tot50 idwtot100 idw50 idwtot50
+
+. global flab_pk100     "perc_cap_kw 100km (published)"
+
+. global flab_pk50      "perc_cap_kw 50km"
+
+. global flab_fx50      "fixcapgw buckets 50km (dbl-count)"
+
+. global flab_cl50      "clean fixed split GW 50km"
+
+. global flab_sh50      "clean fixed shares 50km"
+
+. global flab_idw100    "IDW capacity 100km (NEW)"
+
+. global flab_tot50     "total fixed capacity 50km"
+
+. global flab_idwtot100 "IDW total capacity 100km (NEW)"
+
+. global flab_idw50     "IDW capacity 50km (NEW)"
+
+. global flab_idwtot50  "IDW total capacity 50km (NEW)"
+
+. 
+. 
+. ///// 5. Run /////
+> 
+. tempname pf
+
+. postfile `pf' spec_id str9 estimator str6 sample str10 family str34 fam_label
+>  ///
+>         iv_set str24 iv_label str4 fe_set str36 fe_label str14 pm_measure ///
+>         str16 outcome str6 condition ///
+>         coef se pval cf_b cf_se cf_p kpf hansenj hansendf hansenp n_excl nobs
+>  nmuni ///
+>         using "$outdir/satpm25_master_`est'_`samp'_`tag'.dta", replace
+(file C:\Users\PABLOORD\OneDrive - Inter-American Development Bank
+    Group\Documents\30_Papers\EDE - Air pollution and
+    health\Code\02_analysis\01_main_regressions/satpm25_master_sls_wins_new.d
+    > ta not found)
+
+. 
+. local spec_id = 0
+
+. local t0 = c(current_time)
+
+. di as result "grid started `t0'"
+grid started 21:58:50
+
+. 
+. foreach F of global fams {
+  2. 
+.         if "`F'"=="pk100" {
+  3.                 local V1 "perc_cap_kw_gas"
+  4.                 local V2 "perc_cap_kw_coal"
+  5.                 local V3 "perc_cap_kw_diesel"
+  6.                 local nset = 5
+  7.         }
+  8.         if "`F'"=="pk50" {
+  9.                 local V1 "b2_perc_cap_kw_gas"
+ 10.                 local V2 "b2_perc_cap_kw_coak"
+ 11.                 local V3 "b2_perc_cap_kw_diesel"
+ 12.                 local nset = 5
+ 13.         }
+ 14.         if "`F'"=="fx50" {
+ 15.                 local V1 "b2_fixcapgw_gas"
+ 16.                 local V2 "b2_fixcapgw_coal"
+ 17.                 local V3 "b2_fixcapgw_diesel"
+ 18.                 local nset = 5
+ 19.         }
+ 20.         if "`F'"=="cl50" {
+ 21.                 local V1 "cl_gas"
+ 22.                 local V2 "cl_coal"
+ 23.                 local V3 "cl_diesel"
+ 24.                 local nset = 5
+ 25.         }
+ 26.         if "`F'"=="sh50" {
+ 27.                 local V1 "sh_gas"
+ 28.                 local V2 "sh_coal"
+ 29.                 local V3 "sh_diesel"
+ 30.                 local nset = 5
+ 31.         }
+ 32.         if "`F'"=="idw100" {
+ 33.                 local V1 "idw_gas"
+ 34.                 local V2 "idw_coal"
+ 35.                 local V3 "idw_diesel"
+ 36.                 local nset = 5
+ 37.         }
+ 38.         if "`F'"=="tot50" {
+ 39.                 local V1 "b2_fixcap_gw"
+ 40.                 local nset = 3
+ 41.         }
+ 42.         if "`F'"=="idwtot100" {
+ 43.                 local V1 "idw_tot"
+ 44.                 local nset = 3
+ 45.         }
+ 46.         if "`F'"=="idw50" {
+ 47.                 local V1 "idw50_gas"
+ 48.                 local V2 "idw50_coal"
+ 49.                 local V3 "idw50_diesel"
+ 50.                 local nset = 5
+ 51.         }
+ 52.         if "`F'"=="idwtot50" {
+ 53.                 local V1 "idw50_tot"
+ 54.                 local nset = 3
+ 55.         }
+ 56. 
+.                 // is this family in the requested subset?
+.         local dofam = 0
+ 57.         foreach x of local famsel {
+ 58.                 if "`F'"=="`x'" local dofam = 1
+ 59.         }
+ 60. 
+.         if `nset'==5 {
+ 61.                 local iv1 "c.(`V1' `V2' `V3')#c.sms_tot c.(`V1' `V2' `V3')
+> #c.l1_sms_tot"
+ 62.                 local iv2 "c.(`V1' `V2' `V3')#c.sms_tot"
+ 63.                 local iv3 "c.(`V1' `V2' `V3')#c.sms_tot c.`V1'#c.l1_sms_to
+> t c.`V3'#c.l1_sms_tot"
+ 64.                 local iv4 "c.(`V1' `V2' `V3')#c.sms_tot c.`V1'#c.l1_sms_to
+> t"
+ 65.                 local iv5 "c.(`V1' `V2' `V3')#c.l1_sms_tot"
+ 66.         }
+ 67.         else {
+ 68.                 local iv1 "c.`V1'#c.sms_tot c.`V1'#c.l1_sms_tot"
+ 69.                 local iv2 "c.`V1'#c.sms_tot"
+ 70.                 local iv3 "c.`V1'#c.l1_sms_tot"
+ 71.         }
+ 72. 
+. forvalues i = 1/`nset' {
+ 73. foreach g of global felist {
+ 74. foreach PM in satpm25_area satpm25_pop {
+ 75. 
+.         local spec_id = `spec_id' + 1
+ 76.         if `dofam'==0 continue
+ 77. 
+.         local ivlabnow "${ivlab`i'}"
+ 78.         if (`nset'==3 & `i'==3) {
+ 79.                 local ivlabnow "lag only"
+ 80.         }
+ 81. 
+.                 // linear first stage: diagnostics, and the CF residual for P
+> oisson
+.         local kpf = .
+ 82.         local jj  = .
+ 83.         local jdf = .
+ 84.         local jp  = .
+ 85.         cap qui ivreghdfe tp_c10_numpat $xvars_sat (`PM' = `iv`i''), ///
+>                 a(${fe`g'}) cluster(muni_id2)
+ 86.         if _rc==0 {
+ 87.                 local kpf = e(rkf)
+ 88.                 if missing(`kpf') local kpf = e(widstat)
+ 89.                 local jj  = e(j)
+ 90.                 local jdf = e(jdf)
+ 91.                 local jp  = e(jp)
+ 92.         }
+ 93. 
+.         local fsok = 0
+ 94.         if "`est'"=="pois" {
+ 95.                 cap drop cf_resid
+ 96.                 cap qui reghdfe `PM' $xvars_sat `iv`i'', absorb(${fe`g'}) 
+> residuals(cf_resid)
+ 97.                 local fsok = (_rc==0)
+ 98.         }
+ 99. 
+.         foreach v of global outs {
+100. 
+.                 local cond = substr("`v'", 1, strpos("`v'","_")-1)
+101.                 local ok = 0
+102. 
+.                 if "`est'"=="sls" {
+103.                         cap qui ivreghdfe tp_`v' $xvars_sat (`PM' = `iv`i'
+> '), ///
+>                                 a(${fe`g'}) cluster(muni_id2)
+104.                         if (_rc==0 & !missing(_se[`PM']) & _se[`PM']>0) {
+105.                                 local ok = 1
+106.                                 local b   = _b[`PM']
+107.                                 local se  = _se[`PM']
+108.                                 local cb  = .
+109.                                 local cse = .
+110.                                 local cp  = .
+111.                                         // outcome-specific overid; first 
+> stage is common
+.                                 local jj2  = e(j)
+112.                                 local jdf2 = e(jdf)
+113.                                 local jp2  = e(jp)
+114.                                 local nn   = e(N)
+115.                         }
+116.                 }
+117.                 else {
+118.                         if `fsok' {
+119.                                 cap qui ppmlhdfe `v' `PM' cf_resid $xvars_
+> sat, ///
+>                                         absorb(${fe`g'}) exposure(totpop) clu
+> ster(muni_id2)
+120.                                 if (_rc==0 & !missing(_se[`PM']) & _se[`PM
+> ']>0) {
+121.                                         local ok = 1
+122.                                         local b   = _b[`PM']
+123.                                         local se  = _se[`PM']
+124.                                         local cb  = _b[cf_resid]
+125.                                         local cse = _se[cf_resid]
+126.                                         local cp  = 2*normal(-abs(`cb'/`cs
+> e'))
+127.                                         local nn  = e(N)
+128.                                 }
+129.                         }
+130.                                 // Hansen J is the SAME linear model as th
+> e sls job; script 128
+.                                 // merges it in per outcome rather than re-es
+> timating it here.
+.                         local jj2  = .
+131.                         local jdf2 = .
+132.                         local jp2  = .
+133.                 }
+134. 
+.                 local nm = .
+135.                 if `ok' {
+136.                         cap qui distinct muni_id2 if e(sample)
+137.                         if _rc==0 local nm = r(ndistinct)
+138.                         local p = 2*normal(-abs(`b'/`se'))
+139.                         post `pf' (`spec_id') ("`est'") ("`samp'") ("`F'")
+>  ("${flab_`F'}") ///
+>                                 (`i') ("`ivlabnow'") ("`g'") ("${felab`g'}") 
+> ("`PM'") ///
+>                                 ("`v'") ("`cond'") ///
+>                                 (`b') (`se') (`p') (`cb') (`cse') (`cp') ///
+>                                 (`kpf') (`jj2') (`jdf2') (`jp2') (`jdf2'+1) (
+> `nn') (`nm')
+140.                 }
+141.                 else {
+142.                         post `pf' (`spec_id') ("`est'") ("`samp'") ("`F'")
+>  ("${flab_`F'}") ///
+>                                 (`i') ("`ivlabnow'") ("`g'") ("${felab`g'}") 
+> ("`PM'") ///
+>                                 ("`v'") ("`cond'") ///
+>                                 (.) (.) (.) (.) (.) (.) ///
+>                                 (`kpf') (`jj2') (`jdf2') (`jp2') (`jdf2'+1) (
+> .) (.)
+143.                 }
+144.         }
+145.         di as text "`est'/`samp' spec `spec_id'/440 (`F' iv`i' `g' `PM') "
+>  c(current_time)
+146. }
+147. }
+148. }
+149. }
+sls/wins spec 361/440 (idw50 iv1 G1 satpm25_area) 21:59:17
+sls/wins spec 362/440 (idw50 iv1 G1 satpm25_pop) 21:59:41
+sls/wins spec 363/440 (idw50 iv1 G3 satpm25_area) 22:00:08
+sls/wins spec 364/440 (idw50 iv1 G3 satpm25_pop) 22:00:38
+sls/wins spec 365/440 (idw50 iv1 G4 satpm25_area) 22:01:09
+sls/wins spec 366/440 (idw50 iv1 G4 satpm25_pop) 22:01:37
+sls/wins spec 367/440 (idw50 iv1 G5 satpm25_area) 22:02:02
+sls/wins spec 368/440 (idw50 iv1 G5 satpm25_pop) 22:02:27
+sls/wins spec 369/440 (idw50 iv1 G6 satpm25_area) 22:02:53
+sls/wins spec 370/440 (idw50 iv1 G6 satpm25_pop) 22:03:18
+sls/wins spec 371/440 (idw50 iv2 G1 satpm25_area) 22:03:40
+sls/wins spec 372/440 (idw50 iv2 G1 satpm25_pop) 22:04:02
+sls/wins spec 373/440 (idw50 iv2 G3 satpm25_area) 22:04:28
+sls/wins spec 374/440 (idw50 iv2 G3 satpm25_pop) 22:05:01
+sls/wins spec 375/440 (idw50 iv2 G4 satpm25_area) 22:05:39
+sls/wins spec 376/440 (idw50 iv2 G4 satpm25_pop) 22:06:14
+sls/wins spec 377/440 (idw50 iv2 G5 satpm25_area) 22:06:52
+sls/wins spec 378/440 (idw50 iv2 G5 satpm25_pop) 22:07:15
+sls/wins spec 379/440 (idw50 iv2 G6 satpm25_area) 22:07:37
+sls/wins spec 380/440 (idw50 iv2 G6 satpm25_pop) 22:08:04
+sls/wins spec 381/440 (idw50 iv3 G1 satpm25_area) 22:08:29
+sls/wins spec 382/440 (idw50 iv3 G1 satpm25_pop) 22:08:52
+sls/wins spec 383/440 (idw50 iv3 G3 satpm25_area) 22:09:18
+sls/wins spec 384/440 (idw50 iv3 G3 satpm25_pop) 22:09:43
+sls/wins spec 385/440 (idw50 iv3 G4 satpm25_area) 22:10:07
+sls/wins spec 386/440 (idw50 iv3 G4 satpm25_pop) 22:10:30
+sls/wins spec 387/440 (idw50 iv3 G5 satpm25_area) 22:10:54
+sls/wins spec 388/440 (idw50 iv3 G5 satpm25_pop) 22:11:20
+sls/wins spec 389/440 (idw50 iv3 G6 satpm25_area) 22:11:43
+sls/wins spec 390/440 (idw50 iv3 G6 satpm25_pop) 22:12:05
+sls/wins spec 391/440 (idw50 iv4 G1 satpm25_area) 22:12:27
+sls/wins spec 392/440 (idw50 iv4 G1 satpm25_pop) 22:12:48
+sls/wins spec 393/440 (idw50 iv4 G3 satpm25_area) 22:13:12
+sls/wins spec 394/440 (idw50 iv4 G3 satpm25_pop) 22:13:35
+sls/wins spec 395/440 (idw50 iv4 G4 satpm25_area) 22:13:59
+sls/wins spec 396/440 (idw50 iv4 G4 satpm25_pop) 22:14:23
+sls/wins spec 397/440 (idw50 iv4 G5 satpm25_area) 22:14:46
+sls/wins spec 398/440 (idw50 iv4 G5 satpm25_pop) 22:15:09
+sls/wins spec 399/440 (idw50 iv4 G6 satpm25_area) 22:15:33
+sls/wins spec 400/440 (idw50 iv4 G6 satpm25_pop) 22:15:55
+sls/wins spec 401/440 (idw50 iv5 G1 satpm25_area) 22:16:16
+sls/wins spec 402/440 (idw50 iv5 G1 satpm25_pop) 22:16:37
+sls/wins spec 403/440 (idw50 iv5 G3 satpm25_area) 22:17:03
+sls/wins spec 404/440 (idw50 iv5 G3 satpm25_pop) 22:17:26
+sls/wins spec 405/440 (idw50 iv5 G4 satpm25_area) 22:17:49
+sls/wins spec 406/440 (idw50 iv5 G4 satpm25_pop) 22:18:12
+sls/wins spec 407/440 (idw50 iv5 G5 satpm25_area) 22:18:33
+sls/wins spec 408/440 (idw50 iv5 G5 satpm25_pop) 22:18:55
+sls/wins spec 409/440 (idw50 iv5 G6 satpm25_area) 22:19:17
+sls/wins spec 410/440 (idw50 iv5 G6 satpm25_pop) 22:19:39
+sls/wins spec 411/440 (idwtot50 iv1 G1 satpm25_area) 22:19:59
+sls/wins spec 412/440 (idwtot50 iv1 G1 satpm25_pop) 22:20:18
+sls/wins spec 413/440 (idwtot50 iv1 G3 satpm25_area) 22:20:40
+sls/wins spec 414/440 (idwtot50 iv1 G3 satpm25_pop) 22:21:02
+sls/wins spec 415/440 (idwtot50 iv1 G4 satpm25_area) 22:21:26
+sls/wins spec 416/440 (idwtot50 iv1 G4 satpm25_pop) 22:21:48
+sls/wins spec 417/440 (idwtot50 iv1 G5 satpm25_area) 22:22:09
+sls/wins spec 418/440 (idwtot50 iv1 G5 satpm25_pop) 22:22:29
+sls/wins spec 419/440 (idwtot50 iv1 G6 satpm25_area) 22:22:52
+sls/wins spec 420/440 (idwtot50 iv1 G6 satpm25_pop) 22:23:14
+sls/wins spec 421/440 (idwtot50 iv2 G1 satpm25_area) 22:23:35
+sls/wins spec 422/440 (idwtot50 iv2 G1 satpm25_pop) 22:23:55
+sls/wins spec 423/440 (idwtot50 iv2 G3 satpm25_area) 22:24:15
+sls/wins spec 424/440 (idwtot50 iv2 G3 satpm25_pop) 22:24:37
+sls/wins spec 425/440 (idwtot50 iv2 G4 satpm25_area) 22:25:00
+sls/wins spec 426/440 (idwtot50 iv2 G4 satpm25_pop) 22:25:22
+sls/wins spec 427/440 (idwtot50 iv2 G5 satpm25_area) 22:25:44
+sls/wins spec 428/440 (idwtot50 iv2 G5 satpm25_pop) 22:26:06
+sls/wins spec 429/440 (idwtot50 iv2 G6 satpm25_area) 22:26:28
+sls/wins spec 430/440 (idwtot50 iv2 G6 satpm25_pop) 22:26:48
+sls/wins spec 431/440 (idwtot50 iv3 G1 satpm25_area) 22:27:07
+sls/wins spec 432/440 (idwtot50 iv3 G1 satpm25_pop) 22:27:26
+sls/wins spec 433/440 (idwtot50 iv3 G3 satpm25_area) 22:27:48
+sls/wins spec 434/440 (idwtot50 iv3 G3 satpm25_pop) 22:28:09
+sls/wins spec 435/440 (idwtot50 iv3 G4 satpm25_area) 22:28:30
+sls/wins spec 436/440 (idwtot50 iv3 G4 satpm25_pop) 22:28:53
+sls/wins spec 437/440 (idwtot50 iv3 G5 satpm25_area) 22:29:15
+sls/wins spec 438/440 (idwtot50 iv3 G5 satpm25_pop) 22:29:35
+sls/wins spec 439/440 (idwtot50 iv3 G6 satpm25_area) 22:29:57
+sls/wins spec 440/440 (idwtot50 iv3 G6 satpm25_pop) 22:30:15
+
+. 
+. postclose `pf'
+
+. 
+. 
+. ///// 6. Local N-identity check and export /////
+> 
+. use "$outdir/satpm25_master_`est'_`samp'_`tag'.dta", clear
+
+. gen sig05 = (pval<0.05) if !missing(pval)
+
+. gen pos   = (coef>0)    if !missing(coef)
+
+. 
+. di as result _n "=== N-IDENTITY CHECK within `est'/`samp' ==="
+
+=== N-IDENTITY CHECK within sls/wins ===
+
+. qui sum nobs, detail
+
+. local modeN = r(p50)
+
+. gen byte n_flag = (nobs != `modeN') if !missing(nobs)
+
+. di "  modal N = `modeN'"
+  modal N = 27368
+
+. count if n_flag==1
+  0
+
+. di "  cells deviating from modal N: " r(N) " of " _N
+  cells deviating from modal N: 0 of 640
+
+. if r(N)>0 {
+.         di as error "  >>> N DIFFERS IN SOME CELLS - listing families/FE invo
+> lved <<<"
+.         table (family) (fe_set) if n_flag==1, statistic(frequency)
+. }
+
+. count if missing(nobs)
+  0
+
+. di "  cells that failed to estimate: " r(N)
+  cells that failed to estimate: 0
+
+. 
+. save "$outdir/satpm25_master_`est'_`samp'_`tag'.dta", replace
+file C:\Users\PABLOORD\OneDrive - Inter-American Development Bank
+    Group\Documents\30_Papers\EDE - Air pollution and
+    health\Code\02_analysis\01_main_regressions/satpm25_master_sls_wins_new.d
+    > ta saved
+
+. export delimited using "$outdir/satpm25_master_`est'_`samp'_`tag'.csv", repla
+> ce
+(file C:\Users\PABLOORD\OneDrive - Inter-American Development Bank
+    Group\Documents\30_Papers\EDE - Air pollution and
+    health\Code\02_analysis\01_main_regressions/satpm25_master_sls_wins_new.c
+    > sv not found)
+file C:\Users\PABLOORD\OneDrive - Inter-American Development Bank Group\Documen
+> ts\30_Papers\EDE - Air pollution and health\Code\02_analysis\01_main_regressi
+> ons/satpm25_master_sls_wins_new.csv saved
+
+. di as result _n "DONE `est'/`samp': `=_N' rows. started `t0', finished " c(cu
+> rrent_time)
+
+DONE sls/wins: 640 rows. started 21:58:50, finished 22:30:15
+
+. 
+end of do-file
+
+. 
+end of do-file

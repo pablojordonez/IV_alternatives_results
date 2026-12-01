@@ -1,0 +1,312 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user 12-core network, expiring  5 Jan 2027
+Serial number: 501909305473
+  Licensed to: IDB
+               Inter-American Development Bank
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do C:/Users/PABLOORD/AppData/Local/Temp/claude/c--Users-PABLOORD-OneDrive---I
+> nter-American-Development-Bank-Group-Documents-30-Papers-EDE---Air-pollution-
+> and-health/fa47ee00-75c0-4f9a-8d1f-f353deaa12f4/scratchpad/shdiag.do 
+
+. capture restore, not
+
+. clear all
+
+. set more off
+
+. global datadir "C:\Users\PABLOORD\OneDrive - Inter-American Development Bank 
+> Group\Documents\30_Papers\EDE - Air pollution and health\Data"
+
+. global sc "C:\Users\PABLOORD\AppData\Local\Temp\claude\c--Users-PABLOORD-OneD
+> rive---Inter-American-Development-Bank-Group-Documents-30-Papers-EDE---Air-po
+> llution-and-health\fa47ee00-75c0-4f9a-8d1f-f353deaa12f4\scratchpad"
+
+. capture log close
+
+. log using "$sc\shdiag.log", replace text
+-------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  C:\Users\PABLOORD\AppData\Local\Temp\claude\c--Users-PABLOORD-OneD
+> rive---Inter-American-Development-Bank-Group-Documents-30-Papers-EDE---Air-po
+> llution-and-health\fa47ee00-75c0-4f9a-8d1f-f353deaa12f4\scratchpad\shdiag.log
+  log type:  text
+ opened on:   9 Sep 2026, 17:25:44
+
+. 
+. * rebuild clean 50km capacity (same as script 124)
+. use "$datadir\16. Installed_capacity\kw_effect_capacity_2000_2018.dta", clear
+(Data with the effective capacity in kW, for each pp)
+
+. drop if _fillin==1
+(26,248 observations deleted)
+
+. gen byte m_gas    = (effect_cap_kw_gas>0    & !missing(effect_cap_kw_gas))
+
+. gen byte m_coal   = (effect_cap_kw_coal>0   & !missing(effect_cap_kw_coal))
+
+. gen byte m_diesel = (effect_cap_kw_diesel>0 & !missing(effect_cap_kw_diesel))
+
+. collapse (sum) n_gas=m_gas n_coal=m_coal n_diesel=m_diesel (median) cap_kw_st
+> able=effect_cap_kw, by(pp)
+
+. gen n_tot = n_gas + n_coal + n_diesel
+
+. drop if n_tot==0
+(199 observations deleted)
+
+. drop if missing(cap_kw_stable) | cap_kw_stable<=0
+(0 observations deleted)
+
+. gen capf_gas = cap_kw_stable*(n_gas/n_tot)
+
+. gen capf_coal = cap_kw_stable*(n_coal/n_tot)
+
+. gen capf_diesel = cap_kw_stable*(n_diesel/n_tot)
+
+. tempfile ppclean
+
+. save `ppclean'
+file C:\Users\PABLOORD\AppData\Local\Temp\ST_aab0_000001.tmp saved as .dta
+    format
+
+. use "$datadir\8. Muni_temp_gen\1.Buffer_from_stata\1.GIS\muni_pp.dta", clear
+
+. keep muni_id pp pp_dist
+
+. merge m:1 pp using `ppclean', gen(mfuel)
+(variable pp was str17, now str33 to accommodate using data's values)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                           188
+        from master                       162  (mfuel==1)
+        from using                         26  (mfuel==2)
+
+    Matched                             3,058  (mfuel==3)
+    -----------------------------------------
+
+. keep if mfuel==3
+(188 observations deleted)
+
+. keep if pp_dist<=50
+(2,235 observations deleted)
+
+. gen cl_gas = capf_gas
+
+. gen cl_coal = capf_coal
+
+. gen cl_diesel = capf_diesel
+
+. gen cl_tot = cap_kw_stable
+
+. collapse (sum) cl_gas cl_coal cl_diesel cl_tot, by(muni_id)
+
+. foreach v in cl_gas cl_coal cl_diesel cl_tot {
+  2.         replace `v' = `v'/1000000
+  3. }
+(130 real changes made)
+(144 real changes made)
+(64 real changes made)
+(250 real changes made)
+
+. gen sh_gas = cl_gas/cl_tot
+
+. gen sh_coal = cl_coal/cl_tot
+
+. gen sh_diesel = cl_diesel/cl_tot
+
+. gen byte singlefuel = (sh_gas==1 | sh_coal==1 | sh_diesel==1)
+
+. di "=== municipality-level capacity structure within 50 km ==="
+=== municipality-level capacity structure within 50 km ===
+
+. count
+  250
+
+. count if singlefuel
+  183
+
+. di "-- capacity size of single-fuel vs mixed munis (GW) --"
+-- capacity size of single-fuel vs mixed munis (GW) --
+
+. tabstat cl_tot, by(singlefuel) stat(n mean p50 min max)
+
+Summary for variables: cl_tot
+Group variable: singlefuel 
+
+singlefuel |         N      Mean       p50       Min       Max
+-----------+--------------------------------------------------
+         0 |        67  .8685821      .463      .302     1.809
+         1 |       183  .2157049      .224      .013      .918
+-----------+--------------------------------------------------
+     Total |       250   .390676       .32      .013     1.809
+--------------------------------------------------------------
+
+. di "-- how concentrated is total capacity? --"
+-- how concentrated is total capacity? --
+
+. sum cl_tot, detail
+
+                        (sum) cl_tot
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%         .013           .013
+ 5%         .013           .013
+10%        .0215           .013       Obs                 250
+25%         .224           .013       Sum of wgt.         250
+
+50%          .32                      Mean            .390676
+                        Largest       Std. dev.      .4406906
+75%         .404          1.809
+90%         .836          1.809       Variance       .1942082
+95%        1.809          1.809       Skewness       2.372268
+99%        1.809          1.809       Kurtosis       8.006423
+
+. tempfile clean50
+
+. save `clean50'
+file C:\Users\PABLOORD\AppData\Local\Temp\ST_aab0_000002.tmp saved as .dta
+    format
+
+. 
+. use "$datadir\10. Rips\data_for_analysis_satpm25_9_18.dta", clear
+(Analysis panel + satellite PM2.5 (V6.GL.03), 586 munis x 120 months)
+
+. merge m:1 muni_id using `clean50', gen(mcl) keep(master match)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                        40,560
+        from master                    40,560  (mcl==1)
+        from using                          0  (mcl==2)
+
+    Matched                            29,760  (mcl==3)
+    -----------------------------------------
+
+. keep if b2_fixcap_gw>0 & !missing(b2_fixcap_gw)
+(42,865 observations deleted)
+
+. xtset muni_id2 monyr
+
+Panel variable: muni_id2 (unbalanced)
+ Time variable: monyr, 01jan2009 to 01dec2018, but with gaps
+         Delta: 1 day
+
+. gen sms_tot = ms_tot/1000
+
+. gen l1_sms_tot = l1_ms_tot/1000
+
+. cap drop region
+
+. gen region = .
+(27,455 missing values generated)
+
+. replace region = 1 if dep==5
+(1,080 real changes made)
+
+. replace region = 2 if inlist(dep,8,13,20,23,44,47)
+(4,800 real changes made)
+
+. replace region = 3 if inlist(dep,11,15,17,25,73)
+(13,680 real changes made)
+
+. replace region = 4 if inlist(dep,50,54,68,85)
+(5,375 real changes made)
+
+. replace region = 5 if inlist(dep,19,76)
+(2,520 real changes made)
+
+. replace region = 6 if missing(region)
+(0 real changes made)
+
+. global xvars_sat c.muni_rain##c.muni_rain c.pp_rain##c.pp_rain c.munimotemp##
+> c.munimotemp c.ppmotemp##c.ppmotemp perc_avail_kw scarp coal_aus coal_safrica
+>  inatgas vc_* elec_dem_gwh demgwh urbpop rurpop totexp_pc
+
+. global feG2 i.muni_id2 i.month i.year i.month#i.dep c.tmy#i.dep
+
+. di "=== munis in estimation sample, single-fuel share ==="
+=== munis in estimation sample, single-fuel share ===
+
+. preserve
+
+. bysort muni_id2: keep if _n==1
+(27,207 observations deleted)
+
+. tab singlefuel
+
+ singlefuel |      Freq.     Percent        Cum.
+------------+-----------------------------------
+          0 |         67       27.02       27.02
+          1 |        181       72.98      100.00
+------------+-----------------------------------
+      Total |        248      100.00
+
+. restore
+
+. 
+. di "=== SHARES placebo, G2 IHS: full vs EXCLUDING single-fuel munis ==="
+=== SHARES placebo, G2 IHS: full vs EXCLUDING single-fuel munis ===
+
+. local ivsh "c.(sh_gas sh_coal sh_diesel)#c.sms_tot c.(sh_gas sh_coal sh_diese
+> l)#c.l1_sms_tot"
+
+. qui ivreghdfe ihs_tp_c11a_numpat $xvars_sat (ihs_satpm25_area = `ivsh'), a($f
+> eG2) cluster(muni_id2)
+
+. di "  ALL munis      placebo b=" %8.4f _b[ihs_satpm25_area] " se=" %7.4f _se[
+> ihs_satpm25_area] " p=" %7.4f 2*normal(-abs(_b[ihs_satpm25_area]/_se[ihs_satp
+> m25_area])) " F=" %6.1f e(rkf) " N=" e(N)
+  ALL munis      placebo b= -0.9361 se= 0.2999 p= 0.0018 F=  80.8 N=27368
+
+. qui ivreghdfe ihs_tp_c11a_numpat $xvars_sat (ihs_satpm25_area = `ivsh') if si
+> nglefuel==0, a($feG2) cluster(muni_id2)
+
+. di "  MIXED-fuel only placebo b=" %8.4f _b[ihs_satpm25_area] " se=" %7.4f _se
+> [ihs_satpm25_area] " p=" %7.4f 2*normal(-abs(_b[ihs_satpm25_area]/_se[ihs_sat
+> pm25_area])) " F=" %6.1f e(rkf) " N=" e(N)
+  MIXED-fuel only placebo b= -0.5568 se= 0.5101 p= 0.2750 F=  25.6 N=7974
+
+. di "=== and the LEVELS version for contrast ==="
+=== and the LEVELS version for contrast ===
+
+. local ivcl "c.(cl_gas cl_coal cl_diesel)#c.sms_tot c.(cl_gas cl_coal cl_diese
+> l)#c.l1_sms_tot"
+
+. qui ivreghdfe ihs_tp_c11a_numpat $xvars_sat (ihs_satpm25_area = `ivcl'), a($f
+> eG2) cluster(muni_id2)
+
+. di "  ALL munis      placebo b=" %8.4f _b[ihs_satpm25_area] " se=" %7.4f _se[
+> ihs_satpm25_area] " p=" %7.4f 2*normal(-abs(_b[ihs_satpm25_area]/_se[ihs_satp
+> m25_area])) " F=" %6.1f e(rkf)
+  ALL munis      placebo b=  0.6684 se= 0.5535 p= 0.2272 F=  26.2
+
+. log close
+      name:  <unnamed>
+       log:  C:\Users\PABLOORD\AppData\Local\Temp\claude\c--Users-PABLOORD-OneD
+> rive---Inter-American-Development-Bank-Group-Documents-30-Papers-EDE---Air-po
+> llution-and-health\fa47ee00-75c0-4f9a-8d1f-f353deaa12f4\scratchpad\shdiag.log
+  log type:  text
+ closed on:   9 Sep 2026, 17:25:54
+-------------------------------------------------------------------------------
+
+. 
+end of do-file
