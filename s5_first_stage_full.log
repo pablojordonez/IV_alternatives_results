@@ -1,0 +1,237 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user 12-core network, expiring  5 Jan 2027
+Serial number: 501909305473
+  Licensed to: IDB
+               Inter-American Development Bank
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do s5_first_stage_full.do 
+
+. * s5_first_stage_full.do -- first stage of WashU PM2.5 (5 km buffer) on therm
+> al-inversion days, FULL panel.
+. *   User request 2026-11-28: same grid as s5_first_stage_prelim.do (fixed 202
+> 6-11-25, unchanged), run on all
+. *   109 ERA5 months (2009-12..2018-12) after the download completed. Only hea
+> der and output names differ.
+. * Grid, fixed before running (every cell is reported):
+. *   instruments (one per regression, just-identified): inv_days_06, inv_days_
+> 12, weak_days_06, weak_days_12,
+. *     under the spec rule (elevation) and option 2 (_g, ERA5 ground)         
+>                 -> 8
+. *   FE: F1 muni+ym, F2 muni+dep#ym, F3 muni#calmonth+ym, F4 muni#calmonth+dep
+> #ym (as 03_first_stage_diag_controls.do)
+. *   controls: C0 = $wx (as the project's first-stage scripts)
+. *   clustering: two-way (muni, ym) and muni only
+. *   samples: all; elevation <1000, 1000-2000, >2000 m; metro areas Bogota (+1
+> 4 Sabana munis), Aburra (10),
+. *     Cali (+Yumbo, Jamundi, Palmira, Candelaria), Bucaramanga (+Floridablanc
+> a, Giron, Piedecuesta)
+. * With one instrument and one endogenous regressor, the Montiel Olea-Pflueger
+>  effective F equals the
+. *   cluster-robust Wald F = (b/se)^2; reported as F (it is also F_eff).
+. * Reads panel_windows.dta (not modified) and explore_alt_iv/inversions_monthl
+> y.dta.
+. * Output: UpwindFireIV_data/explore_alt_iv/first_stage_full.csv
+. clear all
+
+. set more off
+
+. global data "C:/Users/PABLOORD/UpwindFireIV_data/data/final"
+
+. global x    "C:/Users/PABLOORD/UpwindFireIV_data/explore_alt_iv"
+
+. 
+. use "$x/inversions_monthly.dta", clear
+
+. gen str7 m2 = string(year(dofc(month)), "%4.0f") + "-" + string(month(dofc(mo
+> nth)), "%02.0f")
+
+. drop month
+
+. rename m2 month
+
+. keep muni_id month inv_days_06 inv_days_12 weak_days_06 weak_days_12 ///
+>      inv_days_06_g inv_days_12_g weak_days_06_g weak_days_12_g inv_ndays
+
+. tempfile inv
+
+. save `inv'
+file C:\Users\PABLOORD\AppData\Local\Temp\ST_92d8_000001.tmp saved as .dta
+    format
+
+. 
+. use muni_id month cod_dpto elev_m pm25_washu_buf5 tbin_* precip_mm rh_mean ws
+> pd_lev wsec_* ///
+>     using "$data/panel_windows.dta", clear
+
+. merge 1:1 muni_id month using `inv', keep(master match)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                           121,176  (_merge==3)
+    -----------------------------------------
+
+. tab _merge
+
+   Matching result from |
+                  merge |      Freq.     Percent        Cum.
+------------------------+-----------------------------------
+            Matched (3) |    121,176      100.00      100.00
+------------------------+-----------------------------------
+                  Total |    121,176      100.00
+
+. gen ym = monthly(month, "YM")
+
+. format ym %tm
+
+. gen cm = month(dofm(ym))
+
+. encode muni_id, gen(muni_n)
+
+. encode cod_dpto, gen(dep_n)
+
+. 
+. global wx "tbin_lt15 tbin_15_18 tbin_18_21 tbin_24_27 tbin_27_30 tbin_ge30 pr
+> ecip_mm rh_mean wspd_lev wsec_N wsec_NE wsec_E wsec_SE wsec_S wsec_SW wsec_W 
+> wsec_NW"
+
+. global Z "inv_days_06 inv_days_12 weak_days_06 weak_days_12 inv_days_06_g inv
+> _days_12_g weak_days_06_g weak_days_12_g"
+
+. egen nmiss = rowmiss(pm25_washu_buf5 $wx $Z)
+
+. gen byte cs = _merge == 3 & nmiss == 0
+
+. tab cs
+
+         cs |      Freq.     Percent        Cum.
+------------+-----------------------------------
+          0 |        216        0.18        0.18
+          1 |    120,960       99.82      100.00
+------------+-----------------------------------
+      Total |    121,176      100.00
+
+. quietly levelsof ym if cs
+
+. di "panel months in sample: " r(r)
+panel months in sample: 108
+
+. 
+. gen byte s_all = cs
+
+. gen byte s_lo  = cs & elev_m < 1000
+
+. gen byte s_mid = cs & elev_m >= 1000 & elev_m <= 2000
+
+. gen byte s_hi  = cs & elev_m > 2000
+
+. gen byte s_bog = cs & inlist(muni_id, "11001", "25126", "25175", "25214", "25
+> 269", "25286", "25377", "25430") ///
+>                     | cs & inlist(muni_id, "25473", "25740", "25754", "25758"
+> , "25785", "25799", "25817", "25899")
+
+. gen byte s_abu = cs & inlist(muni_id, "05001", "05079", "05088", "05129", "05
+> 212", "05266", "05308", "05360", "05380") ///
+>                     | cs & muni_id == "05631"
+
+. gen byte s_cal = cs & inlist(muni_id, "76001", "76130", "76364", "76520", "76
+> 892")
+
+. gen byte s_buc = cs & inlist(muni_id, "68001", "68276", "68307", "68547")
+
+. 
+. local fe1 "muni_n ym"
+
+. local fe2 "muni_n dep_n#ym"
+
+. local fe3 "muni_n#cm ym"
+
+. local fe4 "muni_n#cm dep_n#ym"
+
+. tempname pf
+
+. postfile `pf' str4 sample str3 fe str6 clus str16 z double(b se F p N N_muni 
+> N_ym mean_pm mean_z sd_z nz) ///
+>     using "$x/first_stage_full.dta", replace
+(file C:/Users/PABLOORD/UpwindFireIV_data/explore_alt_iv/first_stage_full.dta
+    not found)
+
+. foreach s in all lo mid hi bog abu cal buc {
+  2.     foreach z of global Z {
+  3.         quietly summarize `z' if s_`s'
+  4.         local mz = r(mean)
+  5.         local sz = r(sd)
+  6.         quietly count if s_`s' & `z' > 0 & !missing(`z')
+  7.         local nz = r(N)
+  8.         foreach f in 1 2 3 4 {
+  9.             foreach c in tw mu {
+ 10.                 local vce = cond("`c'" == "tw", "cluster muni_n ym", "clus
+> ter muni_n")
+ 11.                 capture quietly reghdfe pm25_washu_buf5 `z' $wx if s_`s', 
+> absorb(`fe`f'') vce(`vce')
+ 12.                 if _rc | missing(_se[`z']) | _se[`z'] == 0 {
+ 13.                     post `pf' ("`s'") ("F`f'") ("`c'") ("`z'") (.) (.) (.)
+>  (.) (.) (.) (.) (.) (`mz') (`sz') (`nz')
+ 14.                     continue
+ 15.                 }
+ 16.                 local b = _b[`z']
+ 17.                 local se = _se[`z']
+ 18.                 local N = e(N)
+ 19.                 quietly summarize pm25_washu_buf5 if e(sample)
+ 20.                 local mpm = r(mean)
+ 21.                 local nm = .
+ 22.                 local nt = .
+ 23.                 if "`c'" == "tw" {
+ 24.                     local nm = e(N_clust1)
+ 25.                     local nt = e(N_clust2)
+ 26.                 }
+ 27.                 else local nm = e(N_clust)
+ 28.                 quietly test `z'
+ 29.                 post `pf' ("`s'") ("F`f'") ("`c'") ("`z'") (`b') (`se') (r
+> (F)) (r(p)) (`N') (`nm') (`nt') (`mpm') (`mz') (`sz') (`nz')
+ 30.             }
+ 31.         }
+ 32.     }
+ 33.     di "`s' done $S_TIME"
+ 34. }
+all done 22:26:12
+lo done 22:26:37
+mid done 22:26:55
+hi done 22:27:07
+bog done 22:27:11
+abu done 22:27:14
+cal done 22:27:18
+buc done 22:27:21
+
+. postclose `pf'
+
+. use "$x/first_stage_full.dta", clear
+
+. export delimited using "$x/first_stage_full.csv", replace
+(file C:/Users/PABLOORD/UpwindFireIV_data/explore_alt_iv/first_stage_full.csv
+    not found)
+file C:/Users/PABLOORD/UpwindFireIV_data/explore_alt_iv/first_stage_full.csv sa
+> ved
+
+. erase "$x/first_stage_full.dta"
+
+. 
+end of do-file

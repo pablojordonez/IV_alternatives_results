@@ -1,0 +1,459 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Unlimited-user 12-core network, expiring  5 Jan 2027
+Serial number: 501909305473
+  Licensed to: IDB
+               Inter-American Development Bank
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do w4_climate_controls.do 
+
+. * w4_climate_controls.do -- step 2 for the wind-direction index: add ENSO and
+>  rainfall controls (user request 2026-11-28).
+. * Design and reading rules fixed before running.
+. * Control sets (all include W0 = tbin_*, precip_mm, rh_mean, wspd_lev, as in 
+> w1/w3):
+. *   C0  W0 only (baseline, re-run on this sample)
+. *   C1  W0 + ENSO: municipality-specific slopes on MEI(t) and on mean MEI(t-1
+> ..t-3), absorbed as muni#c.mei,
+. *       muni#c.mei_l3. (A national MEI alone is collinear with the year-month
+>  FE.) MEI from the parent project,
+. *       Data/2. Data for pp since 2000/River_flow/ENSO_MEI.csv (MEI v2, 2000-
+> 2018).
+. *   C2  W0 + rainfall: CHIRPS precip_mm at t-1, t-2 and t+1 (same municipalit
+> y).
+. *   C3  C1 + C2.
+. * Index: split-sample department x sector coefficients (same seed 20261128 an
+> d halves as w1/w3), RE-ESTIMATED under
+. *   each control set and FE, applied to monthly and sub-period shares (wind_t
+> hirds.dta).
+. * For each control set x FE (F1-F4):
+. *   FS   PM2.5 on z_cur                                   (two-way and muni c
+> lustering)
+. *   MA   PM2.5 on z_cur + z_ln (next month days 1-10) + z_lf (next month days
+>  11-end)
+. *   RF   six health outcomes on z_cur: linear IHS (both clusterings), Poisson
+>  counts exposure(totpop) (two-way)
+. * Common sample: 2010-03..2018-11 (t-2 rainfall and next-month winds availabl
+> e), San Andres/Providencia excluded.
+. * Reading rules (two-way clustering, 5%):
+. *   regime persists under a control set if z_lf is significantly positive in 
+> >= 2 of the 4 FE (as w3);
+. *   placebo passes if no placebo RF (c11a, c19, c12; linear and Poisson) is s
+> ignificant (as the project's rule).
+. * Output: UpwindFireIV_data/explore_alt_iv/wind_climate_controls.csv
+. clear all
+
+. set more off
+
+. global data "C:/Users/PABLOORD/UpwindFireIV_data/data/final"
+
+. global x    "C:/Users/PABLOORD/UpwindFireIV_data/explore_alt_iv"
+
+. global proj "C:/Users/PABLOORD/OneDrive - Inter-American Development Bank Gro
+> up/Documents/30_Papers/EDE - Air pollution and health"
+
+. local S "N NE E SE S SW W NW"
+
+. local outs "c10 c9 c5 c11a c19 c12"
+
+. 
+. * ---- MEI ----
+. import delimited using "$proj/Data/2. Data for pp since 2000/River_flow/ENSO_
+> MEI.csv", clear varnames(1)
+(encoding automatically selected: ISO-8859-1)
+(13 vars, 19 obs)
+
+. reshape long mei_, i(year) j(mo)
+(j = 1 2 3 4 5 6 7 8 9 10 11 12)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations               19   ->   228         
+Number of variables                  13   ->   3           
+j variable (12 values)                    ->   mo
+xij variables:
+                 mei_1 mei_2 ... mei_12   ->   mei_
+-----------------------------------------------------------------------------
+
+. rename mei_ mei
+
+. gen ym = ym(year, mo)
+
+. format ym %tm
+
+. tsset ym
+
+Time variable: ym, 2000m1 to 2018m12
+        Delta: 1 month
+
+. gen double mei_l3 = (L1.mei + L2.mei + L3.mei) / 3
+(3 missing values generated)
+
+. keep ym mei mei_l3
+
+. tempfile mei
+
+. save `mei'
+file C:\Users\PABLOORD\AppData\Local\Temp\ST_726c_000001.tmp saved as .dta
+    format
+
+. 
+. * ---- sub-period wind shares with next-month windows ----
+. use "$x/wind_thirds.dta", clear
+
+. gen ym = monthly(month, "YM")
+
+. format ym %tm
+
+. encode muni_id, gen(mtmp)
+
+. xtset mtmp ym
+
+Panel variable: mtmp (strongly balanced)
+ Time variable: ym, 2009m12 to 2018m12
+         Delta: 1 month
+
+. foreach s of local S {
+  2.     gen double ln_`s' = F.wsec_`s'_p1
+  3.     gen double lf_`s' = (F.nsteps_p2 * F.wsec_`s'_p2 + F.nsteps_p3 * F.wse
+> c_`s'_p3) / (F.nsteps_p2 + F.nsteps_p3)
+  4. }
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+(1,122 missing values generated)
+
+. keep muni_id month ln_* lf_*
+
+. tempfile th
+
+. save `th'
+file C:\Users\PABLOORD\AppData\Local\Temp\ST_726c_000002.tmp saved as .dta
+    format
+
+. 
+. * ---- health ----
+. local hv ""
+
+. foreach y of local outs {
+  2.     local hv "`hv' `y'_numpat ihs_tp_`y'_numpat"
+  3. }
+
+. use muni_id month totpop `hv' using "$data/health_full.dta", clear
+(Total number of patientes for c10 diseases, per muni/month)
+
+. tempfile h
+
+. save `h'
+file C:\Users\PABLOORD\AppData\Local\Temp\ST_726c_000003.tmp saved as .dta
+    format
+
+. 
+. * ---- panel ----
+. use muni_id month cod_dpto pm25_washu_buf5 tbin_* precip_mm rh_mean wspd_lev 
+> wsec_* using "$data/panel_windows.dta", clear
+
+. merge 1:1 muni_id month using `th', keep(master match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                           121,176  
+    -----------------------------------------
+
+. merge 1:1 muni_id month using `h', keep(master match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                           121,176  
+    -----------------------------------------
+
+. gen ym = monthly(month, "YM")
+
+. format ym %tm
+
+. merge m:1 ym using `mei', keep(master match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                           121,176  
+    -----------------------------------------
+
+. gen cm = month(dofm(ym))
+
+. encode muni_id, gen(muni_n)
+
+. encode cod_dpto, gen(dep_n)
+
+. xtset muni_n ym
+
+Panel variable: muni_n (strongly balanced)
+ Time variable: ym, 2010m1 to 2018m12
+         Delta: 1 month
+
+. gen double precip_l1 = L1.precip_mm
+(1,122 missing values generated)
+
+. gen double precip_l2 = L2.precip_mm
+(2,244 missing values generated)
+
+. gen double precip_f1 = F1.precip_mm
+(1,122 missing values generated)
+
+. 
+. global W0 "tbin_lt15 tbin_15_18 tbin_18_21 tbin_24_27 tbin_27_30 tbin_ge30 pr
+> ecip_mm rh_mean wspd_lev"
+
+. global Znat "wsec_N wsec_NE wsec_E wsec_SE wsec_S wsec_SW wsec_W wsec_NW"
+
+. egen nmiss = rowmiss(pm25_washu_buf5 $W0 $Znat ln_* lf_* mei mei_l3 precip_l1
+>  precip_l2 precip_f1 totpop `hv')
+
+. gen byte cs = nmiss == 0 & !inlist(muni_id, "88001", "88564")
+
+. tab cs
+
+         cs |      Freq.     Percent        Cum.
+------------+-----------------------------------
+          0 |      3,576        2.95        2.95
+          1 |    117,600       97.05      100.00
+------------+-----------------------------------
+      Total |    121,176      100.00
+
+. distinct muni_id if cs
+
+         |        Observations
+         |      total   distinct
+---------+----------------------
+ muni_id |     117600       1120
+
+. quietly levelsof ym if cs
+
+. di "months in sample: " r(r)
+months in sample: 105
+
+. summarize ym if cs, format
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+          ym |    117,600      2014m7    30.30964     2010m3    2018m11
+
+. 
+. * halves exactly as w1/w3
+. set seed 20261128
+
+. preserve
+
+. use muni_id cod_dpto using "$data/panel_windows.dta", clear
+
+. duplicates drop
+
+Duplicates in terms of all variables
+
+(120,054 observations deleted)
+
+. encode muni_id, gen(muni_n)
+
+. encode cod_dpto, gen(dep_n)
+
+. keep muni_n dep_n
+
+. duplicates drop
+
+Duplicates in terms of all variables
+
+(0 observations are duplicates)
+
+. gen double u = runiform()
+
+. bysort dep_n (u): gen byte half = _n > _N / 2
+
+. keep muni_n half
+
+. tempfile hv2
+
+. save `hv2'
+file C:\Users\PABLOORD\AppData\Local\Temp\ST_726c_000005.tmp saved as .dta
+    format
+
+. restore
+
+. merge m:1 muni_n using `hv2', nogenerate
+(label muni_n already defined)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                           121,176  
+    -----------------------------------------
+
+. 
+. * control sets: X = added regressors, A = added absorbed slopes
+. local X0 ""
+
+. local A0 ""
+
+. local X1 ""
+
+. local A1 "muni_n#c.mei muni_n#c.mei_l3"
+
+. local X2 "precip_l1 precip_l2 precip_f1"
+
+. local A2 ""
+
+. local X3 "precip_l1 precip_l2 precip_f1"
+
+. local A3 "muni_n#c.mei muni_n#c.mei_l3"
+
+. 
+. local fe1 "muni_n ym"
+
+. local fe2 "muni_n dep_n#ym"
+
+. local fe3 "muni_n#cm ym"
+
+. local fe4 "muni_n#cm dep_n#ym"
+
+. quietly levelsof dep_n if cs, local(deps)
+
+. 
+. tempname pf
+
+. postfile `pf' str2 ctrl str3 fe str3 clus str4 model str6 var str5 y byte pla
+> cebo double(b se p N) ///
+>     using "$x/wind_climate_controls.dta", replace
+(file
+    C:/Users/PABLOORD/UpwindFireIV_data/explore_alt_iv/wind_climate_controls.
+    > dta not found)
+
+. foreach k in 0 1 2 3 {
+  2.     foreach f in 1 2 3 4 {
+  3.         local ab "`fe`f'' `A`k''"
+  4.         foreach s of local S {
+  5.             quietly gen double b_`s' = .
+  6.         }
+  7.         foreach hh in 0 1 {
+  8.             quietly reghdfe pm25_washu_buf5 c.($Znat)#i.dep_n $W0 `X`k'' i
+> f cs & half == `hh', absorb(`ab') vce(cluster muni_n)
+  9.             foreach s of local S {
+ 10.                 foreach d of local deps {
+ 11.                     capture local bb = _b[`d'.dep_n#c.wsec_`s']
+ 12.                     if _rc capture local bb = _b[c.wsec_`s'#`d'.dep_n]
+ 13.                     if _rc local bb = 0
+ 14.                     quietly replace b_`s' = `bb' if dep_n == `d' & half ==
+>  1 - `hh'
+ 15.                 }
+ 16.             }
+ 17.         }
+ 18.         foreach v in cur ln lf {
+ 19.             quietly gen double z_`v' = 0
+ 20.         }
+ 21.         foreach s of local S {
+ 22.             quietly replace z_cur = z_cur + b_`s' * wsec_`s'
+ 23.             quietly replace z_ln = z_ln + b_`s' * ln_`s'
+ 24.             quietly replace z_lf = z_lf + b_`s' * lf_`s'
+ 25.         }
+ 26.         foreach c in tw mu {
+ 27.             local vce = cond("`c'" == "tw", "cluster muni_n ym", "cluster 
+> muni_n")
+ 28.             quietly reghdfe pm25_washu_buf5 z_cur $W0 `X`k'' if cs, absorb
+> (`ab') vce(`vce')
+ 29.             post `pf' ("C`k'") ("F`f'") ("`c'") ("FS") ("z_cur") ("pm25") 
+> (0) (_b[z_cur]) (_se[z_cur]) ///
+>                 (2*ttail(e(df_r), abs(_b[z_cur]/_se[z_cur]))) (e(N))
+ 30.             quietly reghdfe pm25_washu_buf5 z_cur z_ln z_lf $W0 `X`k'' if 
+> cs, absorb(`ab') vce(`vce')
+ 31.             foreach v in z_cur z_ln z_lf {
+ 32.                 post `pf' ("C`k'") ("F`f'") ("`c'") ("MA") ("`v'") ("pm25"
+> ) (0) (_b[`v']) (_se[`v']) ///
+>                     (2*ttail(e(df_r), abs(_b[`v']/_se[`v']))) (e(N))
+ 33.             }
+ 34.             foreach y of local outs {
+ 35.                 local pl = inlist("`y'", "c11a", "c19", "c12")
+ 36.                 quietly reghdfe ihs_tp_`y'_numpat z_cur $W0 `X`k'' if cs, 
+> absorb(`ab') vce(`vce')
+ 37.                 post `pf' ("C`k'") ("F`f'") ("`c'") ("RFl") ("z_cur") ("`y
+> '") (`pl') (_b[z_cur]) (_se[z_cur]) ///
+>                     (2*ttail(e(df_r), abs(_b[z_cur]/_se[z_cur]))) (e(N))
+ 38.             }
+ 39.         }
+ 40.         foreach y of local outs {
+ 41.             local pl = inlist("`y'", "c11a", "c19", "c12")
+ 42.             capture quietly ppmlhdfe `y'_numpat z_cur $W0 `X`k'' if cs, ab
+> sorb(`ab') exposure(totpop) vce(cluster muni_n ym)
+ 43.             if _rc {
+ 44.                 post `pf' ("C`k'") ("F`f'") ("tw") ("RFp") ("z_cur") ("`y'
+> ") (`pl') (.) (.) (.) (.)
+ 45.                 continue
+ 46.             }
+ 47.             post `pf' ("C`k'") ("F`f'") ("tw") ("RFp") ("z_cur") ("`y'") (
+> `pl') (_b[z_cur]) (_se[z_cur]) ///
+>                 (2*normal(-abs(_b[z_cur]/_se[z_cur]))) (e(N))
+ 48.         }
+ 49.         drop b_* z_*
+ 50.         di "C`k' F`f' done $S_TIME"
+ 51.     }
+ 52. }
+C0 F1 done 23:52:34
+C0 F2 done 23:53:26
+C0 F3 done 23:54:16
+C0 F4 done 23:55:10
+C1 F1 done 00:35:16
+C1 F2 done 01:20:32
+C1 F3 done 02:13:29
+C1 F4 done 02:41:22
+C2 F1 done 02:42:21
+C2 F2 done 02:43:23
+C2 F3 done 02:44:22
+C2 F4 done 02:45:27
+C3 F1 done 03:26:16
+C3 F2 done 04:12:44
+C3 F3 done 05:06:52
+C3 F4 done 05:35:57
+
+. postclose `pf'
+
+. use "$x/wind_climate_controls.dta", clear
+
+. export delimited using "$x/wind_climate_controls.csv", replace
+(file
+    C:/Users/PABLOORD/UpwindFireIV_data/explore_alt_iv/wind_climate_controls.
+    > csv not found)
+file C:/Users/PABLOORD/UpwindFireIV_data/explore_alt_iv/wind_climate_controls.c
+> sv saved
+
+. erase "$x/wind_climate_controls.dta"
+
+. 
+end of do-file
